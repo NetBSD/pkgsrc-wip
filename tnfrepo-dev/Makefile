@@ -1,10 +1,10 @@
 #	$NetBSD$
 
-DISTNAME=	tnfrepo-0.0a20250823.dev151
+DISTNAME=	tnfrepo-0.0a20250823.dev153
 PKGNAME=	${DISTNAME}
 CATEGORIES=	sysutils
 HG_REPO=	https://hg.mumble.net/campbell/tnfrepo
-HG_TAG=		a94e38cfc24695a147b993cf87957cb44f7aaf7a
+HG_TAG=		72b6a85091f477c8d6617d9ba2ff71c7bf32ae45
 
 MAINTAINER=	riastradh@NetBSD.org
 HOMEPAGE=	https://hg.mumble.net/campbell/tnfrepo
