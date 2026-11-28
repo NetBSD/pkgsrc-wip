@@ -854,7 +854,6 @@ SUBDIR+=	eduke32
 SUBDIR+=	efgallery
 SUBDIR+=	efibootmgr
 SUBDIR+=	efl
-SUBDIR+=	eflite
 SUBDIR+=	efltk
 SUBDIR+=	eic
 SUBDIR+=	eiskaltdcpp
