@@ -6313,7 +6313,6 @@ SUBDIR+=	yakuake
 SUBDIR+=	yamlfmt
 SUBDIR+=	yamusic-tui-git
 SUBDIR+=	yap
-SUBDIR+=	yasr
 SUBDIR+=	yaupspe
 SUBDIR+=	yayamlls
 SUBDIR+=	yder
