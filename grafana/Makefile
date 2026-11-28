@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.155 2026/10/28 05:58:11 wiz Exp $
 
-DISTNAME=	grafana-13.3.1
+DISTNAME=	grafana-13.3.2
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=grafana/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
@@ -71,15 +71,12 @@ CONF_FILES+=	${PREFIX}/share/grafana/conf/sample.ini \
 		${PKG_SYSCONFDIR}/grafana.conf
 
 # These are replaced in go.mod (patched), so not listed in go-modules.mk.
-GO_MODULE_FILES+=	github.com/coreos/go-systemd/v22/@v/v22.7.0.zip
 GO_MODULE_FILES+=	k8s.io/apiserver/@v/v0.37.1.zip
-GO_MODULE_EXTRACT+=	github.com_coreos_go-systemd_v22_@v_v22.7.0.zip
 GO_MODULE_EXTRACT+=	k8s.io_apiserver_@v_v0.37.1.zip
 
 post-extract:
 	${FIND} ${WRKDIR}/linux -type f -a -exec ${CHMOD} -x "{}" \;
 	cd ${FILESDIR} && ${PAX} -rw replaced_mods ${WRKSRC}/
-	mv ${WRKDIR}/github.com/coreos/go-systemd/v22@* ${WRKDIR}/github.com/coreos/go-systemd/v22
 	mv ${WRKDIR}/k8s.io/apiserver@* ${WRKDIR}/k8s.io/apiserver
 
 # These commands come from Makefile, build-go target.
