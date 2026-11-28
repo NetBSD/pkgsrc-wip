@@ -867,7 +867,6 @@ SUBDIR+=	elegent
 SUBDIR+=	elementary-calculator
 SUBDIR+=	elementary-code
 SUBDIR+=	elfhash-git
-SUBDIR+=	elinks
 SUBDIR+=	elinks-dev
 SUBDIR+=	elinks-libmm
 SUBDIR+=	elixir-cross-ref
