@@ -1,6 +1,0 @@
-$NetBSD: distinfo,v 1.1 2025/12/08 07:25:22 vins Exp $
-
-BLAKE2s (edbrowse-3.8.19.tar.gz) = 5ca266fceaaf1e73ad774bb99bc9058ef8441b4a150094b0171edec3f55c9c12
-SHA512 (edbrowse-3.8.19.tar.gz) = f29919b43f31f3fc93b58fd19d77c5402bbc6ef728c71fd7d61bda0ba014fdd861457568b0c7dd770d1ec512249891a008ab9c09a0294301c8ce804bf2bea034
-Size (edbrowse-3.8.19.tar.gz) = 1637838 bytes
-SHA1 (patch-src_html.c) = 1da25b39e761fbf007b78b64946f6df20f6a0a46
