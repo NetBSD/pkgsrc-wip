@@ -86,9 +86,11 @@ Suggested package updates
 	o libgtk-java-2.10.2
 	o libinput-1.31.1
 	o libressl-2.3.1
+	o licasa-0.9.8
 	o lightdm-1.32
 	o lives-2.8.2
 	o lucene-4.5.0
+	o maki-0.7.4
 	o man-1.6f
 	o mcwm-20130209.2
 	o meta-tracker-1.4.0
@@ -158,6 +160,7 @@ Suggested package updates
 	o vidalia-devel-0.3.3
 	o virtualbox-7.2
 	o weston-15.0
+	o whisper.cpp-1.9.6
 	o wkhtmltopdf-0.12.4
 	o xaralx-bin-0.7.1692
 	o xdg-desktop-portal-1.19.1
