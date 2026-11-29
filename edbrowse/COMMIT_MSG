@@ -1,0 +1,126 @@
+www/edbrowse: Update edbrowse to version 3.8.15
+
+Update prepared in wip by adr
+
+3.8.19
+
+<div id=xyz> creates a link window.xyz to the div element,
+iff that element is linked into the tree, and the id is not a reserved word,
+and that name isn't being used as a variable for some other purpose.
+Use this feature for getElementById, it satisfies it 99.5% of the time.
+
+Add a test that uses edbrowse tracing, along with comments to describe the process.
+
+Reverse the css shorthand, so that setting margin sets its four
+constituents, and getting margin puts those four pieces back into one string.
+
+Move the node invisible test into C, which makes rendering faster.
+Move the node css injection test into C, which makes rendering faster.
+Also, we can get rid of a truckload of confusing code in css,
+that tried to anticipate these injections, it's much easier to determine
+them at render time.
+
+Make NamedNodeMap a proper class with the correct methods,
+and use it in the attribute system.
+
+make NodeList a proper class and wrap it around childNodes.
+
+Make DOMTokenList a proper class and use it in the classList system.
+
+Move most of the DOM classes from shared.js into startwindow.js,
+so that users can muck with those classes and their prototypes if they
+feel they must. Modernize the classses along the way.
+
+Create many self-contained tests in the tests directory, and a runscript
+to run them.
+
+Implement assigned css properties in an array like structure.
+Implement getPropertyValue, setProperty, removeProperty.
+
+shadowroot, and styles wholly contained within a shadowRoot.
+
+custom element connectedCallback and disconnectedCallback functions.
+
+:r (reply) feature in irc.
+
+Most of the Range class.
+
+Arguments that are passed to the callback function on setTimeout and setInterval.
+
+3.8.18
+
+The if (input field) command to bring a textarea inline.
+
+Plugin renders a page through headless chrome,
+then hands the html back to edbrowse.
+
+Bu and Bd, go up to the top or down to the bottom of a block
+that is defined by indentation. This is for python programming.
+
+build proper classes instead of just functions that stand in as classes.
+These classes extend other classes, as directed by the DOM.
+class HTMLElement extends Element extends Node etc.
+
+Implement HTMLCollection, and let the getElements functions use these
+collections to present live data to the user.
+
+Restructure selectors and options to be more dynamic, as js changes options underneat us.
+
+3.8.17
+
+Fix some makefile issues, and warnings across different compilers.
+
+Support custom Elements and the CustomElementRegistry.
+
+Make html parsing more efficient, so it isn't quadratic in a file
+containing thousands of hyperlinks, which is not unusual.
+
+Customize the text decorationmarkup symbols in your config file.
+tdmarks = **+@__~~
+
+Support aria heading attributes:
+role=heading aria-level=1 presents like h1
+
+replace the earlier deminimizer, which has become out of date, with
+https://github.com/beautifier/js-beautify
+
+Basic support for javascript modules.
+
+3.8.16
+
+Use strict js in shared.js and startwindow.js
+
+Append .html or .txt after running a rendering plugin.
+
+Put standard plugins in the plugins directory, for the user.
+
+Optimize the performance of the http cache.
+
+the a:text c:text and i:text commands.
+
+Expand variables in the prompt string.
+
+Support placing the edbrowse config file at $XDG_CONFIG_HOME/edbrowse/ebrc.
+We still fall back to $HOME/.ebrc if it's not there and use $HOME/.ebrc to
+create the initial file.
+
+include = relative-path now taken relative to the invoking config file,
+like cpp and m4 and everything else in unix.
+include = directory, include all files in that directory.
+
+Download css files in parallel. Like the javascript files.
+Subject to the jsbg flag.
+
+More secure handling of temp files; there's no need to manually add the sticky
+bit to a custom directory any more.
+
+Mutation observers call their functions as microtasks.
+
+Run html scripts (not deferred or async) when you see them, not after browse.
+
+Implement some of the css shorthand properties, such as margin.
+
+Transliterate <em>, and other tags, into concise punctuation
+that indicates the meaning of the tag.
+
+Implement <details> open and close.
