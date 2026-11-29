@@ -30,8 +30,9 @@ BUILDLINK_TRANSFORM+=	rm:-lpthread rm:-Wall \
 			opt:-ldl:${BUILDLINK_LDADD.dl:Q} \
 			opt:-lopenssl:${BUILDLINK_LDADD.openssl:Q}
 
-LDFLAGS+=	-lcurl -lodbc -lpcre2-8 -lqjs -lreadline -ltermcap
-MAKE_FLAGS+=		QUICKJS_PKG=quickjs-ng
+LDFLAGS+=	-lcurl -lodbc -lpcre2-8 -lqjs -lreadline -ltermcap \
+			-lssl -lcrypto
+MAKE_FLAGS+=	QUICKJS_PKG=quickjs-ng
 
 DOCDIR=			share/doc/${PKGBASE}
 
