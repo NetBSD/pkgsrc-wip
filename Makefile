@@ -2414,7 +2414,6 @@ SUBDIR+=	mendexk
 SUBDIR+=	menumaker
 SUBDIR+=	mepo
 SUBDIR+=	mes-nyacc
-SUBDIR+=	mesa
 SUBDIR+=	mescc-tools
 SUBDIR+=	meta-tracker
 SUBDIR+=	metal
