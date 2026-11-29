@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.372 2026/11/15 07:39:40 wiz Exp $
 
-DISTNAME=	rustc-1.100.0-src
+DISTNAME=	rustc-1.100.1-src
 PKGNAME=	${DISTNAME:S/rustc/rust/:S/-src//}
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/
