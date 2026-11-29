@@ -1,0 +1,22 @@
+# $NetBSD$
+
+GO_MODULE_FILES+=	github.com/davecgh/go-spew/@v/v1.1.0.mod
+GO_MODULE_FILES+=	github.com/davecgh/go-spew/@v/v1.1.1.mod
+GO_MODULE_FILES+=	github.com/davecgh/go-spew/@v/v1.1.1.zip
+GO_MODULE_FILES+=	github.com/intel/tfortools/@v/v0.2.0.mod
+GO_MODULE_FILES+=	github.com/intel/tfortools/@v/v0.2.0.zip
+GO_MODULE_FILES+=	github.com/keltia/archive/@v/v0.9.1.mod
+GO_MODULE_FILES+=	github.com/keltia/archive/@v/v0.9.1.zip
+GO_MODULE_FILES+=	github.com/klauspost/compress/@v/v1.10.10.mod
+GO_MODULE_FILES+=	github.com/klauspost/compress/@v/v1.10.10.zip
+GO_MODULE_FILES+=	github.com/pkg/errors/@v/v0.8.1.mod
+GO_MODULE_FILES+=	github.com/pkg/errors/@v/v0.9.1.mod
+GO_MODULE_FILES+=	github.com/pkg/errors/@v/v0.9.1.zip
+GO_MODULE_FILES+=	github.com/pmezard/go-difflib/@v/v1.0.0.mod
+GO_MODULE_FILES+=	github.com/pmezard/go-difflib/@v/v1.0.0.zip
+GO_MODULE_FILES+=	github.com/proglottis/gpgme/@v/v0.1.1.mod
+GO_MODULE_FILES+=	github.com/proglottis/gpgme/@v/v0.1.1.zip
+GO_MODULE_FILES+=	github.com/stretchr/objx/@v/v0.1.0.mod
+GO_MODULE_FILES+=	github.com/stretchr/objx/@v/v0.1.0.zip
+GO_MODULE_FILES+=	github.com/stretchr/testify/@v/v1.3.0.mod
+GO_MODULE_FILES+=	github.com/stretchr/testify/@v/v1.3.0.zip
