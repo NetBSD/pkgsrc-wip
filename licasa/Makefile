@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	licasa-0.9.7
+DISTNAME=	licasa-0.9.8
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sanxchep/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

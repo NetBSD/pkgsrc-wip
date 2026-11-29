@@ -1,6 +1,6 @@
 $NetBSD$
 
-BLAKE2s (licasa-0.9.7.tar.gz) = 87730881e1dce646ef68c60e1eb4003eb9646ccc898a8ac8f04175aab763e098
-SHA512 (licasa-0.9.7.tar.gz) = 5ab49cf349a619770d8e567de927feef5eaad666c8bcd9336bbe4a2d808de8c8029c9b114aa199ca1df0751632738af08aad731d390ba99b052bd4d6cc3e26b7
-Size (licasa-0.9.7.tar.gz) = 25041135 bytes
+BLAKE2s (licasa-0.9.8.tar.gz) = 5c10cea4f7a2c7e8490cd196583736fd6778edf52017a0859016ced2395c018d
+SHA512 (licasa-0.9.8.tar.gz) = 8eab0b9cd638d3d2588f53afb5555a4eb2adf4609f5e0f7bc0064fa35a71cc691b561a5c1b003bc924df097ab2756cf7644cd6687b7a9a2b3445db453937d813
+Size (licasa-0.9.8.tar.gz) = 25055772 bytes
 SHA1 (patch-tests_tst__lifecycle__platform.cpp) = 69f75b7f9a82b7e775704491125114b8e5a305c9
