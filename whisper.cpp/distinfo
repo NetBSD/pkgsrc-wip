@@ -1,5 +1,5 @@
 $NetBSD$
 
-BLAKE2s (whisper.cpp-1.9.5.tar.gz) = 994d4fb781a64cbd13a1d30e4b95f7097a5306246f670bb498b6bb002b8d33b8
-SHA512 (whisper.cpp-1.9.5.tar.gz) = 2948873d9fb86c676d45b9fce6ba2c6a056062583c481113b737cba9d16835954d9407743a987a8065b89e55baff01862385d1831bfbd091540e9058305c888a
-Size (whisper.cpp-1.9.5.tar.gz) = 9626464 bytes
+BLAKE2s (whisper.cpp-1.9.6.tar.gz) = 3e2676a4d7f76627bad3f2fbbfd8eaeb6a30732d7bcaccc15ba819913b266a72
+SHA512 (whisper.cpp-1.9.6.tar.gz) = 2576b6233eb7486ac87f56a267a9ecbf45f16e9eb037d77465f85ad5bdf0f85c350dce8e510e1260b562f5bd04c8dc4dc671ac5b3a2065f9213fcc27b1e302d8
+Size (whisper.cpp-1.9.6.tar.gz) = 10064959 bytes
