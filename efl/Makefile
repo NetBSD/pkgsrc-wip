@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 0.3 2018/09/07 20:03:10 andyb Exp $
 
-DISTNAME=	efl-1.28.1
+DISTNAME=	efl-1.29.0
 CATEGORIES=	x11
 MASTER_SITES=	https://download.enlightenment.org/rel/libs/efl/
 EXTRACT_SUFX=	.tar.xz
@@ -51,6 +51,7 @@ MESON_ARGS+=		-Dsystemd=false
 MESON_ARGS+=		-Dv4l2=false
 MESON_ARGS+=		-Deeze=false
 MESON_ARGS+=		-Dinput=false
+MESON_ARGS+=		-Dpipewire=false
 .else
 PLIST.linux=		yes
 EFLLIBS+=		eeze
@@ -115,6 +116,7 @@ MESON_ARGS+=			-Dopengl=base
 .include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../print/libspectre/buildlink3.mk"
 .include "../../print/poppler-cpp/buildlink3.mk"
+.include "../../security/gpgmepp/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../sysutils/dbus/buildlink3.mk"
 .if ${OPSYS} == "Linux"
