@@ -1,0 +1,47 @@
+@comment $NetBSD$
+share/color/icc/CGATS21_CRPC1.icc
+share/color/icc/CGATS21_CRPC2.icc
+share/color/icc/CGATS21_CRPC3.icc
+share/color/icc/CGATS21_CRPC4.icc
+share/color/icc/CGATS21_CRPC5.icc
+share/color/icc/CGATS21_CRPC6.icc
+share/color/icc/CGATS21_CRPC7.icc
+share/color/icc/GRACoL2006_Coated1v2.icc
+share/color/icc/GRACoL2013UNC_CRPC3.icc
+share/color/icc/GRACoL2013_CRPC6.icc
+share/color/icc/ISO22028-3_RIMM-RGB-exCR.icc
+share/color/icc/ISOcoated_v2_to_PSOcoated_v3_DeviceLink.icc
+share/color/icc/JapanColor2011Coated.icc
+share/color/icc/PSO_Coated_300_NPscreen_ISO12647_eci.icc
+share/color/icc/PSO_Coated_NPscreen_ISO12647_eci.icc
+share/color/icc/PSO_Coated_v3_Glossy_laminate.icc
+share/color/icc/PSO_Coated_v3_Matte_laminate.icc
+share/color/icc/PSO_LWC_Improved_eci.icc
+share/color/icc/PSO_LWC_Standard_eci.icc
+share/color/icc/PSO_MFC_Paper_eci.icc
+share/color/icc/PSO_SNP_Paper_eci.icc
+share/color/icc/PSO_Uncoated_ISO12647_eci.icc
+share/color/icc/PSO_Uncoated_NPscreen_ISO12647_eci.icc
+share/color/icc/PSOcoated_v3.icc
+share/color/icc/PSOcoated_v3_to_ISOcoated_v2_DeviceLink.icc
+share/color/icc/PSOsc-b_paper_v3_FOGRA54.icc
+share/color/icc/PSOuncoated_v3_FOGRA52.icc
+share/color/icc/PSR_LWC_PLUS_V2_PT.icc
+share/color/icc/PSR_LWC_STD_V2_PT.icc
+share/color/icc/PSR_SC_PLUS_V2_PT.icc
+share/color/icc/PSR_SC_STD_V2_PT.icc
+share/color/icc/PrintWide2020 - Idealliance.icc
+share/color/icc/SC_paper_eci.icc
+share/color/icc/SWOP2006_Coated3v2.icc
+share/color/icc/SWOP2006_Coated5v2.icc
+share/color/icc/SWOP2013C3_CRPC5.icc
+share/color/icc/XCMYK 2017.icc
+share/color/icc/eciRGB_v2.icc
+share/color/icc/eciRGB_v2_ICCv4.icc
+share/color/icc/linear_RIMM-RGB_v4.icc
+share/color/icc/sRGB.icm
+share/color/icc/sRGB_ICC_v4_Appearance.icc
+share/color/icc/sRGB_IEC61966-2-1_black_scaled.icc
+share/color/icc/sRGB_IEC61966-2-1_no_black_scaling.icc
+share/color/icc/sRGB_v4_ICC_preference.icc
+share/color/icc/sRGB_v4_ICC_preference_displayclass.icc
