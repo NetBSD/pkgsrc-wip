@@ -1,0 +1,21 @@
+===========================================================================
+$NetBSD$
+
+.NET under Linux emulation (NetBSD)
+
+Workarounds for known .NET limitations under emulation:
+
+1.  Set DOTNET_EnableWriteXorExecute=0
+    Without this, tools that map executable memory (e.g. "dotnet new")
+    crash with a segmentation fault because W^X double mapping is not
+    fully emulated.  Example:
+
+      export DOTNET_EnableWriteXorExecute=0
+
+2.  Insufficient stack for in-proc MSBuild
+    "dotnet build" and "dotnet run" can fail with
+    System.InsufficientExecutionStackException.  This is an emulation
+    limitation, not a missing library.  You can still verify the setup
+    with "dotnet --info" and "dotnet MSBuild.dll -version".
+
+===========================================================================
