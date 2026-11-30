@@ -5856,7 +5856,6 @@ SUBDIR+=	tnfrepo-dev
 SUBDIR+=	tnt
 SUBDIR+=	tnt-ham
 SUBDIR+=	todotxt-git
-SUBDIR+=	tofu-ls
 SUBDIR+=	tolua++
 SUBDIR+=	tome
 SUBDIR+=	tome2
