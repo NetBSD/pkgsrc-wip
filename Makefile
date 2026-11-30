@@ -5787,7 +5787,6 @@ SUBDIR+=	terraform-provider-libvirt
 SUBDIR+=	terraform-provider-oci
 SUBDIR+=	terraform-provider-postgresql
 SUBDIR+=	terraform-provider-random3
-SUBDIR+=	terraform-provider-scaleway
 SUBDIR+=	terraform-provider-time
 SUBDIR+=	terraform-provider-tls
 SUBDIR+=	terrascan
