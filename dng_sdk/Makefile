@@ -15,9 +15,10 @@ COMMENT=	Adobe DNG SDK with meson build system
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
-INSTALLATION_DIRS=	include
+INSTALLATION_DIRS=	bin include
 
 post-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/output/dng_sdk/source/dng_validate ${DESTDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/dng_sdk/source/*.h ${DESTDIR}${PREFIX}/include
 	${INSTALL_DATA} ${WRKSRC}/dng_sdk/projects/meson/RawEnvironment.h ${DESTDIR}${PREFIX}/include
 

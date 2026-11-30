@@ -1,4 +1,5 @@
 @comment $NetBSD$
+bin/dng_validate
 include/RawEnvironment.h
 include/dng_1d_function.h
 include/dng_1d_table.h
