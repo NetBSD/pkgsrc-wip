@@ -5779,7 +5779,6 @@ SUBDIR+=	terraform-provider-flux
 SUBDIR+=	terraform-provider-gandi
 SUBDIR+=	terraform-provider-github
 SUBDIR+=	terraform-provider-google
-SUBDIR+=	terraform-provider-hcloud
 SUBDIR+=	terraform-provider-http
 SUBDIR+=	terraform-provider-kafka
 SUBDIR+=	terraform-provider-kubectl
