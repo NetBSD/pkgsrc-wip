@@ -18,7 +18,7 @@ USE_TOOLS+=	gmake
 WRKSRC=		${WRKDIR}/JankyBorders-${PKGVERSION_NOREV}
 
 # This program uses APIs that only exist on macOS.
-ONLY_FOR_PLATFORM= Darwin-2[3-9].*-*
+ONLY_FOR_PLATFORM=	Darwin-2[3-9].*-*
 
 # Upstream makeefile lacks an install target.
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
