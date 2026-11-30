@@ -766,7 +766,6 @@ SUBDIR+=	divecmd
 SUBDIR+=	diveintopython
 SUBDIR+=	divoom
 SUBDIR+=	dlib
-SUBDIR+=	dlib-cpp
 SUBDIR+=	dlt-daemon
 SUBDIR+=	dlt-viewer
 SUBDIR+=	dma
