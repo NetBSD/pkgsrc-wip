@@ -4,7 +4,7 @@ DISTNAME=	burp-3.2.0
 CATEGORIES=	sysutils archivers
 MASTER_SITES=	${MASTER_SITE_GITHUB:=grke/}
 GITHUB_PROJECT=	burp
-GITHUB_TAG=	3.2.0
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://burp.grke.net/
@@ -30,13 +30,17 @@ SUBST_SED.dirs+=	-e 's,@sbindir@,${PREFIX}/sbin,'
 SUBST_SED.dirs+=	-e 's,@sysconfdir@,${PKG_SYSCONFDIR}/libexec/burp,'
 SUBST_VARS.dirs=	PKG_SYSCONFDIR
 
+MAKE_ENV+=	LDADD=${LDFLAGS:Q}
+MAKE_ENV+=	AM_LDFLAGS=${LDFLAGS:Q}
+
 BUILD_DEFS+=	VARBASE
 
 REPLACE_SH+=	configs/certs/CA/burp_ca.in \
 		configs/server/notify_script \
 		configs/server/timer_script
+REPLACE_BASH+=	configs/server/backup_tool_script.in
 
-USE_TOOLS+=	autoreconf autoconf automake pkg-config
+USE_TOOLS+=	autoreconf autoconf automake pkg-config bash:run
 USE_LIBTOOL=	yes
 
 pre-configure:
