@@ -2839,7 +2839,6 @@ SUBDIR+=	openshot-qt
 SUBDIR+=	opensips
 SUBDIR+=	openssl
 SUBDIR+=	openssl110
-SUBDIR+=	opensubdiv
 SUBDIR+=	opensurge
 SUBDIR+=	opentmux
 SUBDIR+=	opentomb
