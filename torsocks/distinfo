@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2021/10/26 11:07:04 nia Exp $
+
+BLAKE2s (torsocks-v2.5.0.tar.gz) = 36a74753c936a8ae9065ae78e5c3ee510c6e667f382fcdfc968fd9eaff186464
+SHA512 (torsocks-v2.5.0.tar.gz) = dcf4d4d817eb79e52930afff12915eb040b8fc7acd75ec60f28e0d06528cf011b20968ae6ea9bcb3dc51aebe26f88e89fc53d0630487e9216371ed7f71d25773
+Size (torsocks-v2.5.0.tar.gz) = 122020 bytes
+SHA1 (patch-src_lib_torsocks.c) = 18b7aa88c0d455a7a53e1d1db1ec19a7f1324290

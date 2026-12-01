@@ -5869,6 +5869,7 @@ SUBDIR+=	torcs
 SUBDIR+=	torque2d
 SUBDIR+=	torque3d
 SUBDIR+=	torrentzip
+SUBDIR+=	torsocks
 SUBDIR+=	torsocks-git
 SUBDIR+=	tortunnel
 SUBDIR+=	tosview

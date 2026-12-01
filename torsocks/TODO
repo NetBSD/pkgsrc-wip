@@ -1,0 +1,26 @@
+https://gitlab.torproject.org/tpo/core/torsocks/-/work_items/40036
+
+--- socketpair.lo ---
+In file included from socketpair.c:22:
+torsocks.h:75:49: warning: argument 4 of type 'int[2]' with mismatched bound [-Warray-parameter=]
+   75 |         int domain, int type, int protocol, int sv[2]
+      |                                             ~~~~^~~~~
+torsocks.h:329:63: note: in expansion of macro 'LIBC_SOCKETPAIR_SIG'
+  329 |                 LIBC_SOCKETPAIR_RET_TYPE LIBC_SOCKETPAIR_NAME(LIBC_SOCKETPAIR_SIG)
+      |                                                               ^~~~~~~~~~~~~~~~~~~
+socketpair.c:48:1: note: in expansion of macro 'LIBC_SOCKETPAIR_DECL'
+   48 | LIBC_SOCKETPAIR_DECL
+      | ^~~~~~~~~~~~~~~~~~~~
+In file included from ../../src/common/compat.h:249,
+                 from ../../src/common/log.h:28,
+                 from socketpair.c:20:
+/usr/include/sys/socket.h:650:35: note: previously declared as 'int *'
+  650 | int     socketpair(int, int, int, int *);
+      |                                   ^~~~~
+--- getaddrinfo.lo ---
+getaddrinfo.c: In function 'tsocks_getaddrinfo':
+getaddrinfo.c:77:37: error: 'AI_V4MAPPED' undeclared (first use in this function)
+   77 |                         .ai_flags = AI_V4MAPPED | AI_ADDRCONFIG,
+      |                                     ^~~~~~~~~~~
+getaddrinfo.c:77:37: note: each undeclared identifier is reported only once for each function it appears in
+*** [getaddrinfo.lo] Error code 1
