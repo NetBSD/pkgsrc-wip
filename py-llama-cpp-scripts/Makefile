@@ -1,6 +1,6 @@
 # $NetBSD$
 
-.include "../../wip/llama.cpp/Makefile.common"
+.include "../../misc/llama.cpp/Makefile.common"
 
 PKGNAME=	${PYPKGPREFIX}-llama-cpp-scripts-${LLAMA_VERSION}
 CATEGORIES=	devel
