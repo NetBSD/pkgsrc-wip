@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.87 2026/11/14 22:02:09 wiz Exp $
 
-DISTNAME=	rust-1.100.0
+DISTNAME=	rust-1.100.1
 PKGNAME=	${DISTNAME:S/rust/rust-bin/1}
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/
