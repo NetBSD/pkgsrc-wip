@@ -1,9 +1,0 @@
-$NetBSD$
-
-BLAKE2s (burp-3.2.0.tar.gz) = 1f79d602e34f4d03b2052fbd5853b054ad571afd0b59c7a802f65bbdd9f55766
-SHA512 (burp-3.2.0.tar.gz) = 13affe243f1bb50460ae6bcece580a18718acb01695e2ef804ce519335a733f02c6a89d5c3263963794ff3714a0c693dd8a2f69ae43774088c3b2c63570162df
-Size (burp-3.2.0.tar.gz) = 550673 bytes
-SHA1 (patch-Makefile.am) = 158b6411d87d7c8cacaccdfbb4747244d24e54a9
-SHA1 (patch-manpages_bedup.8.in) = 97e2f4c182bebc2f5126c099e5ba124eafa257f1
-SHA1 (patch-manpages_burp.8.in) = 64ca86fa1390f015f0ffce716fa5a7e077d8f4b0
-SHA1 (patch-manpages_burp__ca.8.in) = 5caa025a214554314b7b7689001ccea8932f8ff2
