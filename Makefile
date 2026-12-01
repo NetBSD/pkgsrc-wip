@@ -2663,6 +2663,7 @@ SUBDIR+=	netwib
 SUBDIR+=	netwmpager
 SUBDIR+=	netwox
 SUBDIR+=	netx
+SUBDIR+=	neverest
 SUBDIR+=	newsboat
 SUBDIR+=	newsboat213
 SUBDIR+=	newsboat233

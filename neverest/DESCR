@@ -1,0 +1,19 @@
+CLI to synchronize mails, contacts and calendars.
+
+Features
+
+ - Mail, contacts and calendars over IMAP, Gmail, Microsoft Graph, CardDAV,
+   CalDAV and the Google APIs
+ - One local pimdir store the offline frontends read, every account and kind
+   in it
+ - Two-way, one-way or migration syncs, picked by an account's sources and
+   targets
+ - Three-way merge of cards and events, a real conflict parked for a decision,
+   never lost
+ - Retention: a removed item keeps its body in the store until a purge you
+   schedule
+ - Queued writes of himalaya, cardamum and calendula applied offline,
+   sends included
+ - Search index of the store kept current for the frontends to query
+ - JSON output of every result and of a sync's progress, described by neverest
+   json-schema

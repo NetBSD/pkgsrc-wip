@@ -1,0 +1,6 @@
+@comment $NetBSD$
+bin/neverest
+share/bash-completion/completions/neverest
+share/examples/neverest/config.sample.toml
+share/fish/vendor_completions.d/neverest.fish
+share/zsh/site-functions/_neverest
