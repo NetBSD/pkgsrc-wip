@@ -4,4 +4,4 @@ BLAKE2s (LibRaw-0.22.3.tar.gz) = e8738e64d233412ff624c9c390f48bc203fae23cb3731dc
 SHA512 (LibRaw-0.22.3.tar.gz) = 69d463ffc896b7226807a9e926308dba1c0579e4e9bc759ceabba39eb5bdfe98091a4a7402b992b754fdc7a232bdfc2d4b1bae863fe7a689da8d019e5ae2e4f0
 Size (LibRaw-0.22.3.tar.gz) = 1689119 bytes
 SHA1 (patch-libraw__r.pc.in) = 6e5057a9cbdfba5782a7f6fd7c9f49333b4fb920
-SHA1 (patch-src_utils_read__utils.cpp) = 6e469cc98c58c3c59c0bc4abe80c68d2a5e7828d
+SHA1 (patch-src_utils_read__utils.cpp) = d69130fc4ffece610b71966b7f320595e3442d1f
