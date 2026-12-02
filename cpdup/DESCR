@@ -1,3 +1,4 @@
-Make an exact (local or remote) mirror copy of a file or directory,
-creating and deleting files and directories as necessary.  UTimes,
-hardlinks, softlinks, devices, permissions, and flags are mirrored.
+Utility to make an exact mirror copy of the source in the destination, creating
+and deleting files and directories as necessary. utimes, hardlinks, softlinks,
+devices, permissions and flags are mirrored. Remote copying is supported over
+ssh sessions.
