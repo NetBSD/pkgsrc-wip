@@ -17,7 +17,7 @@ FORTIFY_SUPPORTED=	no
 
 MAINTAINER=		thatguy@jeff-frasca.name
 HOMEPAGE=		https://vim-classic.org/
-LICENSE=		vim-license
+LICENSE=		vim-license OR gnu-gpl-v2
 
 CONFLICTS+=		vim-kde-[0-9]*
 
