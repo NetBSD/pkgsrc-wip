@@ -1,5 +1,5 @@
 $NetBSD: distinfo,v 1.35 2015/09/11 01:21:57 tnn Exp $
 
-BLAKE2s (llvm-project-23.1.6.src.tar.xz) = 4b9089db7bf37f6480006f23d700c7fb93c538eaf07e69e657d8cdf6e944246a
-SHA512 (llvm-project-23.1.6.src.tar.xz) = 03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d43369a9b17c10f00325c08d874776df6679a3bee77ce50110408748a3f661372f1fdfbce6
-Size (llvm-project-23.1.6.src.tar.xz) = 179172364 bytes
+BLAKE2s (llvm-project-23.1.7.src.tar.xz) = d5432b40daee88be8254b17cef65876ed69b1d58bd5d60792ba6f56f0d2dfa92
+SHA512 (llvm-project-23.1.7.src.tar.xz) = 5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d589bc3e207554e32ee5a5a5b11f20e1dd506428126c2fd6b0832457aea4b7d1ba61687a
+Size (llvm-project-23.1.7.src.tar.xz) = 179158188 bytes
