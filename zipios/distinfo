@@ -1,6 +1,6 @@
 $NetBSD: distinfo,v 1.1.1.1 2011/05/12 12:20:42 ryo-on Exp $
 
-RMD160 (zipios++_0.1.5.9+cvs.2007.04.28.orig.tar.gz) = 8f29b7b4b5ffb33651b9051e4847616fc74a8d4b
-SHA512 (zipios++_0.1.5.9+cvs.2007.04.28.orig.tar.gz) = 36570ac26bc84c00990e6d56be6d1b0e5447110f6960ba80e63af8345f5e86e2eec758bca43b5f3781971188a609a66d3a6ce009456d641c237705e0a013b8b9
-Size (zipios++_0.1.5.9+cvs.2007.04.28.orig.tar.gz) = 501625 bytes
-SHA1 (patch-Makefile.in) = ad672d327982b995129e55e436d5f169dd3b2393
+BLAKE2s (Zipios-2.3.4.tar.gz) = 1e39504e6a8384f45fa41da30f789771559f85f96e03c14bcb8aea0d8bfc5fd6
+SHA512 (Zipios-2.3.4.tar.gz) = 1587ef5832f76a741e163faefe15fd1a92ac077309fc48e8ab8973baf9a4198d2e76cac0d853e9fd37adb888c58f2359798ea40fc5960ebd90f63a8e6172c55e
+Size (Zipios-2.3.4.tar.gz) = 347009 bytes
+SHA1 (patch-cmake_CMakeLists.txt) = 3f623636f5765e319ee40cdcfc5198d210172e82

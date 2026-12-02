@@ -1,0 +1,15 @@
+$NetBSD$
+
+Fix installation path
+
+--- cmake/CMakeLists.txt.orig	2026-11-30 03:57:16.349601096 +0000
++++ cmake/CMakeLists.txt
+@@ -22,7 +22,7 @@ install(
+         ZipIosConfig.cmake
+ 
+     DESTINATION
+-        share/cmake/ZipIos
++        lib/cmake/ZipIos
+ )
+ 
+ # vim: ts=4 sw=4 et nocindent

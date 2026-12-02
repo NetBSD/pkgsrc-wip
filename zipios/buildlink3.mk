@@ -5,7 +5,7 @@ BUILDLINK_TREE+=	zipios
 .if !defined(ZIPIOS_BUILDLINK3_MK)
 ZIPIOS_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.zipios+=	zipios>=0.1.5.9.2007.04.28
+BUILDLINK_API_DEPENDS.zipios+=	zipios>=2.3.4
 BUILDLINK_PKGSRCDIR.zipios?=	../../wip/zipios
 .endif	# ZIPIOS_BUILDLINK3_MK
 
