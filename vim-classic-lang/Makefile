@@ -4,7 +4,7 @@ PKGNAME=	vim-classic-lang-${VIM_VERSION}.${VIM_PATCHLEVEL}
 
 .include "../../wip/vim-classic-share/Makefile.common"
 
-COMMENT=	Language files for the vim-classic editor (vi clone)
+COMMENT=	Language files for the Vim Classic editor (vi clone)
 
 DEPENDS+=	vim-classic-share-${VIM_VERSION}.${VIM_PATCHLEVEL}{,nb*}:../../wip/vim-classic-share
 

@@ -7,8 +7,8 @@
 DISTNAME=		vim-classic-${VIM_VERSION}.${VIM_PATCHLEVEL}
 CATEGORIES=		editors
 MASTER_SITES=		https://git.sr.ht/~sircmpwn/vim-classic/archive/
-DISTFILES=		v8.3.0.tar.gz
-EXTRACT_OPTS_TAR=	-s /v8.3.0/8.3.0/
+DISTFILES=		v${PKGVERSION_NOREV}${EXTRACT_SUFX}
+EXTRACT_OPTS_TAR=	-s /v${PKGVERSION_NOREV}/${PKGVERSION_NOREV}/
 
 # vim disables it, sometimes unsuccessfully.
 FORTIFY_SUPPORTED=	no
@@ -17,7 +17,7 @@ FORTIFY_SUPPORTED=	no
 
 MAINTAINER=		thatguy@jeff-frasca.name
 HOMEPAGE=		https://vim-classic.org/
-LICENSE=		vim-license OR gnu-gpl-v2
+LICENSE=		vim-license
 
 CONFLICTS+=		vim-kde-[0-9]*
 
@@ -39,10 +39,6 @@ CONFIGURE_ARGS+=	${VIM_EXTRA_OPTS}
 CONFIGURE_ARGS+=	--enable-multibyte
 CONFIGURE_ARGS+=	--enable-cscope
 
-PATCH_ARGS=		-d ${WRKDIR}/${DISTNAME} --forward --quiet \
-				-E ${PATCH_STRIP:Q}
-PATCH_DIST_ARGS=	-d ${WRKDIR}/${DISTNAME} --forward --quiet \
-				-E ${PATCH_DIST_STRIP:Q}
 PATCHDIR=		${.CURDIR}/../../wip/vim-classic-share/patches
 DISTINFO_FILE?=		${.CURDIR}/../../wip/vim-classic-share/distinfo
 

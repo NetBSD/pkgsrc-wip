@@ -1,13 +1,13 @@
 # $NetBSD: $
 
-COMMENT=		Vim-Classic editor (vi clone) without GUI
+COMMENT=		Vim Classic text editor (vi clone)
 
 .include		"../../wip/vim-classic-share/Makefile.common"
 
 DEPENDS+=		vim-classic-share-${VIM_VERSION}.${VIM_PATCHLEVEL}{,nb*}:../../wip/vim-classic-share
 
 CONFLICTS+=		vim-[0-9]* vim-gtk-[0-9]* vim-gtk2-[0-9]* vim-motif-[0-9]*
-CONFLICTS+=		vim-xaw-[0-9]* vim-kde-[0-9]*
+CONFLICTS+=		vim-xaw-[0-9]*
 
 CONFIGURE_ARGS+=	--enable-gui=no --without-x
 CONFIGURE_ARGS+=	--with-tlib=${BUILDLINK_LIBNAME.termcap}

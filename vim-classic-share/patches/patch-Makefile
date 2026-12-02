@@ -1,12 +1,12 @@
-$NetBSD: $
+$NetBSD$
 
 Handle Xaw support appropiately.
 
 Fix GNUmakeism by not depending on $< in non-suffix rules.
 
---- src/Makefile.orig	2026-06-03 10:43:57.910250937 -0700
-+++ src/Makefile	2026-06-03 10:41:42.141184327 -0700
-@@ -2406,7 +2406,7 @@
+--- Makefile.orig	2026-11-20 09:12:12.000000000 +0000
++++ Makefile
+@@ -2402,7 +2402,7 @@ installrtbase: $(HELPSOURCE)/vim.1 $(DEST_VIM) $(DEST_
  		mv -f tags tags.dist; fi
  	@echo generating help tags
  	-@cd $(HELPSOURCE); if test -z "$(CROSS_COMPILING)"; then \
@@ -15,7 +15,7 @@ Fix GNUmakeism by not depending on $< in non-suffix rules.
  	cd $(HELPSOURCE); \
  		files=`ls *.txt tags`; \
  		files="$$files `ls *.??x tags-?? 2>/dev/null || true`"; \
-@@ -2549,35 +2549,35 @@
+@@ -2545,35 +2545,35 @@ installtools: $(TOOLS) $(DESTDIR)$(exec_prefix) $(DEST
  	      fi
  	-chmod $(FILEMOD) $(DEST_TOOLS)/*
  # replace the path in some tools

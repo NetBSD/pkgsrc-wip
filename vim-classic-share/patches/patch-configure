@@ -1,10 +1,11 @@
-$NetBSD: $
+$NetBSD$
 
-use the right shell and avoid a non-portable construct
+Use the right shell and avoid a non-portable construct.
 Needed to configure on SunOS-5.9/sparc.
 
---- src/configure.orig	2018-07-27 21:16:51.000000000 +0000
-+++ src/configure
+
+--- configure.orig	2026-11-20 09:12:12.000000000 +0000
++++ configure
 @@ -1,7 +1,8 @@
  #! /bin/sh
  # run the automatically generated configure script
