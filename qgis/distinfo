@@ -1,8 +1,8 @@
 $NetBSD: distinfo,v 1.87 2026/02/02 10:54:45 gdt Exp $
 
-BLAKE2s (qgis-snapshot/qgis-4.2.3.tar.gz) = b8c070d9978627a05ffe895ddf3e64a523e57be6ba8eacb6f961e656712a5596
-SHA512 (qgis-snapshot/qgis-4.2.3.tar.gz) = 2c17ade97af45685b447f2df6e0e62736842da50801065495a2ea1197f4e8ecdd6ecb666b8b74c3ed8aa84c24036751773cb5c3eef43ea4a5f9e2448ac349583
-Size (qgis-snapshot/qgis-4.2.3.tar.gz) = 242223514 bytes
+BLAKE2s (qgis-snapshot/qgis-4.4.0.tar.gz) = b11977a05b42ce439b8d149fe2cca66a53a5f1ec20d8cac31dc12ab807ecfcac
+SHA512 (qgis-snapshot/qgis-4.4.0.tar.gz) = d6b77f99115b8e2216849e7fa653ed0874645640193d2b3248051ce97c093cdaa2588fe543a6a4180965937bc7c1e5ba528b1be87d5a6df7af8b11c72186f4c1
+Size (qgis-snapshot/qgis-4.4.0.tar.gz) = 254678171 bytes
 SHA1 (patch-cmake_FindQwt.cmake) = 245463bc44fb4f2cb4aa61a8b86931e95e4ac820
 SHA1 (patch-external_nmea_tok.c) = 94b9ce398787170250fc5fbd8835d7d7fa1cd013
 SHA1 (patch-src_crssync_CMakeLists.txt) = 7269ba6dce3ca41f5d63d36ffc02ffc6d0cea5d8

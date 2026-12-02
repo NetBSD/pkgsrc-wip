@@ -1,8 +1,8 @@
 # $NetBSD: Makefile,v 1.267 2026/02/06 10:04:56 wiz Exp $
 
 # This package tracks the current qgis stable branch.
-MINOR=		2
-MICRO=		3
+MINOR=		4
+MICRO=		0
 DISTNAME=	qgis-4.${MINOR}.${MICRO}
 CATEGORIES=	geography
 #MASTER_SITES=	https://qgis.org/downloads/
@@ -88,6 +88,9 @@ CMAKE_CONFIGURE_ARGS+=		-DWITH_BINDINGS:BOOL=TRUE
 # pkgsrc-provided versions.
 CMAKE_CONFIGURE_ARGS+=		-DWITH_INTERNAL_MARKUPSAFE=FALSE
 CMAKE_CONFIGURE_ARGS+=		-DWITH_INTERNAL_NLOHMANN_JSON=OFF
+
+# qt6-wayland - omit for now
+CMAKE_CONFIGURE_ARGS+=		-DWITH_WAYLAND=OFF
 
 # \todo One of
 #    - find/package qwt6-qt6 and re-enable
