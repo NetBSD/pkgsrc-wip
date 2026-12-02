@@ -1,0 +1,15 @@
+CLI to manage calendars
+
+Features
+
+ - Unified API for calendars and events, the same on every backend
+ - Protocol-specific APIs exposing the full surface of CalDAV, Google Calendar,
+   Microsoft Graph and vdir
+ - Local stores: vdir and pimdir, the offline store Neverest syncs
+ - One query language to search the events of the pimdir store
+ - Agenda: a month or a year drawn as cal(1) does, the events of its days listed
+   under it
+ - REPL and MCP server running commands over a connection kept for the session
+ - JSON output of every command, described by calendula json-schema
+ - TLS via Rustls (rustls-ring default, rustls-aws) or Native TLS (native-tls),
+   client certificates included
