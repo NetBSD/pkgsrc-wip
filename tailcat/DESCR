@@ -1,15 +1,12 @@
-Tailcat is a remix of Tailscale open source pieces to act like netcat, but
-over Tailscale's data plane, without Tailscale's control plane. Tailscale's
-data plane (magicsock, internally) gives you point-to-point
-WireGuard-encrypted tunnels between two machines with DERP as the
-NAT-hole-punching communication side channel and the ultimate
-relay-of-last-resort if NAT traversal fails. Instead of using the Tailscale
-control plane, all tailcat connection metadata is exchanged out of band,
-however you want.
+Tailcat is a remix of Tailscale open source pieces that acts like netcat
+over Tailscale's data plane, without Tailscale's control plane. The data
+plane gives point-to-point WireGuard-encrypted tunnels between two
+machines, with DERP as the NAT traversal side channel and the relay of
+last resort when NAT traversal fails. Instead of the control plane,
+tailcat exchanges all connection metadata out of band, however you want.
 
-The tailcat CLI (in cmd/tailcat) is built on the tailcat Go library
-(importable as github.com/tailscale/tailcat).
+Besides piping stdin/stdout, it can serve ports, run a built-in SSH and
+SFTP server, transfer files and act as an exit node.
 
-You don't need a Tailscale account, root/admin access on the machine (it
-doesn't alter your machine's routing tables, DNS, etc.). It's just a
-userspace library and CLI tool.
+It needs no Tailscale account and no root access, and it does not touch
+the machine's routing tables or DNS: it runs entirely in userspace.
