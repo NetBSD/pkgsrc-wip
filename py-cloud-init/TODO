@@ -1,7 +1,35 @@
 Ref.
   https://bugs.launchpad.net/cloud-init/+bug/2006065
 
+Make cloudinitlocal run before NETWORKING, find out why that breaks
+OpenStack/ConfigDrive, and then fix it.
+
+Cloud Config modules to check:
+ * SSH
+ * Users and Groups
+ * Timezone
+ * Update Etc Hosts
+ * Update Hostname
+ * Set Hostname
+ * Disk Setup
+ * CA Certificates
+ * Mounts
+ * NTP
+ * Locale
+
 Make the settings.py hacks less hacky.
+
+Install rc.d scripts that implement the following stages.
+  Detect: dsidentify.tmpl
+  Local: cloudinitlocal.tmpl
+  Network: cloudinit.tmpl
+  Config: cloudconfig.tmpl
+  Final: cloudfinal.tmpl
+Currently we install the custom NetBSD install scripts that come with
+cloud-init but cloudinitlocal doesn't work, so look at what the
+template provides and decide what to do about all the breakage.
+
+Create DMI test cases for NetBSD.
 
 Find out why EC2 instance data isn't being cached / stored.
 

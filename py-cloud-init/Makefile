@@ -39,6 +39,12 @@ MESON_ARGS+=	-Ddownstream_version=${PKGVERSION}
 
 REPLACE_PYTHON=	scripts/cloud-id scripts/cloud-init
 
+REQD_FILES+=	${PREFIX}/share/examples/rc.d/cloudconfig /etc/rc.d/cloudconfig
+REQD_FILES+=	${PREFIX}/share/examples/rc.d/cloudfinal /etc/rc.d/cloudfinal
+REQD_FILES+=	${PREFIX}/share/examples/rc.d/cloudinit /etc/rc.d/cloudinit
+REQD_FILES+=	${PREFIX}/share/examples/rc.d/cloudinitlocal /etc/rc.d/cloudinitlocal
+REQD_FILES+=	${PREFIX}/share/examples/rc.d/dsidentify /etc/rc.d/dsidentify
+
 post-install:
 	${FIND} ${DESTDIR}${INSTDIR} -name '*.orig' | ${XARGS} ${RM} -f
 

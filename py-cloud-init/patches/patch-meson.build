@@ -11,3 +11,27 @@ $NetBSD$
  
  pymod = import('python')
  python = pymod.find_installation('python3')
+@@ -242,6 +242,23 @@ elif init_system == 'sysvinit_openbsd'
+   meson.add_install_script('/usr/sbin/rcctl', 'enable', 'cloudinit')
+   meson.add_install_script('/usr/sbin/rcctl', 'enable', 'cloudconfig')
+   meson.add_install_script('/usr/sbin/rcctl', 'enable', 'cloudfinal')
++elif init_system == 'sysvinit_netbsd'
++  rcd_templates = run_command(find, 'sysvinit/netbsd', '-name', '*.tmpl', check: true)
++  foreach template : rcd_templates.stdout().strip().split('\n')
++    custom_target(
++      input: template,
++      output: '@BASENAME@',
++      command: [
++        render_tmpl,
++        '@INPUT@',
++        meson.current_build_dir() / '@OUTPUT@',
++      ],
++      install: true,
++      install_dir: get_option('prefix') / 'share' / 'examples' / 'rc.d',
++      install_mode: 'r-xr-xr-x',
++      install_tag: 'sysvinit',
++    )
++  endforeach
+ endif
+ 
+ custom_target(

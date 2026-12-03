@@ -1,0 +1,13 @@
+$NetBSD$
+
+--- sysvinit/netbsd/dsidentify.tmpl.orig	2026-07-27 14:56:24.000000000 +0000
++++ sysvinit/netbsd/dsidentify.tmpl
+@@ -15,7 +15,7 @@ start_dsidentify()
+       warn "cloud-init disabled by cloud-init.disabled file"
+       exit 0
+     fi
+-    {{prefix}}/lib/cloud-init/ds-identify
++    {{prefix}}/libexec/cloud-init/ds-identify
+ }
+ 
+ load_rc_config $name

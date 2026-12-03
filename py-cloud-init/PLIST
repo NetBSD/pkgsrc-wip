@@ -665,4 +665,9 @@ share/doc/cloud-init/examples/user-script.txt
 share/doc/cloud-init/status.txt
 share/doc/cloud-init/userdata.txt
 share/doc/cloud-init/var-lib-cloud.txt
+share/examples/rc.d/cloudconfig
+share/examples/rc.d/cloudfinal
+share/examples/rc.d/cloudinit
+share/examples/rc.d/cloudinitlocal
+share/examples/rc.d/dsidentify
 @pkgdir etc/cloud/clean.d

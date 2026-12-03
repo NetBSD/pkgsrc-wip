@@ -1,0 +1,117 @@
+$NetBSD$
+
+--- tools/ds-identify.orig	2026-07-27 14:56:24.000000000 +0000
++++ tools/ds-identify
+@@ -100,6 +100,7 @@ DI_GEOM_LABEL_STATUS_OUT=""
+ 
+ DI_BLKID_EXPORT_OUT=""
+ DI_GEOM_LABEL_STATUS_OUT=""
++DI_NETBSD_LISTDISKS_OUT=""
+ DI_DEFAULT_POLICY="search,found=all,maybe=none,notfound=${DI_DISABLED}"
+ DI_DEFAULT_POLICY_NO_DMI="search,found=all,maybe=none,notfound=${DI_DISABLED}"
+ DI_DMI_BOARD_NAME=""
+@@ -228,20 +229,29 @@ get_sysctl_field() {
+         warn "No sysctl program. Cannot read $sys_field."
+         return 1
+     }
+-    case "$sys_field" in
+-        chassis_vendor) sysctl_field='hw.vendor' ;;
+-        chassis_serial) sysctl_field='hw.type' ;;
+-        chassis_version) sysctl_field='hw.uuid' ;;
+-        sys_vendor) sysctl_field='hw.vendor' ;;
+-        product_name) sysctl_field='hw.product' ;;
+-        product_serial) sysctl_field='hw.uuid' ;;
+-        product_uuid) sysctl_field='hw.uuid' ;;
++    case "${DI_UNAME_KERNEL_NAME}.$sys_field" in
++        OpenBSD.chassis_vendor) sysctl_field='hw.vendor' ;;
++        OpenBSD.chassis_serial) sysctl_field='hw.type' ;;
++        OpenBSD.chassis_version) sysctl_field='hw.uuid' ;;
++        OpenBSD.sys_vendor) sysctl_field='hw.vendor' ;;
++        OpenBSD.product_name) sysctl_field='hw.product' ;;
++        OpenBSD.product_serial) sysctl_field='hw.uuid' ;;
++        OpenBSD.product_uuid) sysctl_field='hw.uuid' ;;
++        NetBSD.board_name) sysctl_field='machdep.dmi.board-product' ;;
++        NetBSD.chassis_asset_tag) sysctl_field='machdep.dmi.chassis-asset-tag' ;;
++        NetBSD.chassis_vendor) sysctl_field='machdep.dmi.chassis-vendor' ;;
++        NetBSD.chassis_serial) sysctl_field='machdep.dmi.chassis-serial' ;;
++        NetBSD.chassis_version) sysctl_field='machdep.dmi.chassis-version' ;;
++        NetBSD.sys_vendor) sysctl_field='machdep.dmi.system-vendor' ;;
++        NetBSD.product_name) sysctl_field='machdep.dmi.system-product' ;;
++        NetBSD.product_serial) sysctl_field='machdep.dmi.system-serial' ;;
++        NetBSD.product_uuid) sysctl_field='machdep.dmi.system-uuid' ;;
+         *)
+             error "Unknown field $sys_field. Cannot call sysctl."
+             return 1
+             ;;
+     esac
+-    val=$(sysctl -nq "$sysctl_field" 2> /dev/null) || return 1
++    val=$(sysctl -n "$sysctl_field" 2> /dev/null) || return 1
+     _RET="$val"
+ }
+ 
+@@ -272,7 +282,7 @@ get_dmi_field() {
+     if [ "$DI_UNAME_KERNEL_NAME" = "FreeBSD" -o "$DI_UNAME_KERNEL_NAME" = "Dragonfly" ]; then
+         get_kenv_field "$1" || _RET="$ERROR"
+         return $?
+-    elif [ "$DI_UNAME_KERNEL_NAME" = "OpenBSD" ]; then
++    elif [ "$DI_UNAME_KERNEL_NAME" = "OpenBSD" -o "$DI_UNAME_KERNEL_NAME" = "NetBSD" ]; then
+         get_sysctl_field "$1" || _RET="$ERROR"
+         return $?
+     fi
+@@ -434,6 +444,46 @@ read_fs_info_freebsd() {
+     DI_ISO9660_DEVS="${isodevs#,}"
+ }
+ 
++netbsd_listdisks() {
++    cached "$DI_NETBSD_LISTDISKS_OUT" && return 0
++
++    DI_NETBSD_LISTDISKS_OUT="$(sysctl -n hw.disknames | sed 's/ dk[0-9]*//g')"
++}
++
++read_fs_info_netbsd() {
++    local oifs="$IFS" line=""
++    #local dkctl_listwedges="$(dkctl ld4 listwedges | grep -v '^/')"
++    local dkctl_listwedges=""
++    local labels=""
++
++    netbsd_listdisks
++    #ret=$?
++
++    for disk in $DI_NETBSD_LISTDISKS_OUT
++    do
++
++	dkctl_listwedges="$(dkctl $disk listwedges | grep -v '^/')"
++
++	# shellcheck disable=2086
++	{
++            IFS="$CR"
++            set -- $dkctl_listwedges
++            IFS="$oifs"
++	}
++
++	for line in "$@"; do
++            # shellcheck disable=2086
++            set -- $line
++            #ftype="$8"
++            labels="${labels}$2"
++            #dev="/dev/${1%:}"
++	done
++    done
++
++    DI_FS_LABELS="${labels%,}"
++    DI_ISO9660_DEVS=""
++}
++
+ read_fs_info() {
+     # After calling its subfunctions, read_fs_info() will set the following
+     # variables:
+@@ -445,6 +495,9 @@ read_fs_info() {
+     if [ "$DI_UNAME_KERNEL_NAME" = "FreeBSD" -o "$DI_UNAME_KERNEL_NAME" = "Dragonfly" ]; then
+         read_fs_info_freebsd
+         return $?
++    elif [ "$DI_UNAME_KERNEL_NAME" = "NetBSD" ]; then
++	 read_fs_info_netbsd
++	 return $?
+     else
+         read_fs_info_linux
+         return $?
