@@ -1,3 +1,6 @@
 It's needed for now
 CHECK_PIE_SUPPORTED=    no
 CHECK_RELRO_SUPPORTED=  no
+
+Using workaround from ci4ic4 for tailscale/wireguard-go, thx!
+
