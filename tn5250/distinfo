@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2021/10/26 11:07:03 nia Exp $
+
+BLAKE2s (tn5250-0.18.0.tar.gz) = 8f990f48f96df857ecdf2a84ccbf4f3ff546a79e2ee27d493b281111d4d00d21
+SHA512 (tn5250-0.18.0.tar.gz) = 1faa4cc253ac3e1a72499c5480c20c73b292bd22abbf5064181429405256591778afc7cd26ff0bdb40fe4108d3aaf618bc1d414edb0dc9e930b97e9ecbafca0d
+Size (tn5250-0.18.0.tar.gz) = 645380 bytes
