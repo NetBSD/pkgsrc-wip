@@ -1,0 +1,32 @@
+$NetBSD: patch-src_main_tools_BUILD,v 1.1 2026-11-07 00:00:00 wiz Exp $
+
+# Map the linux-sandbox cc_binary to dummy-sandbox.c (empty linkopts/deps) on
+# NetBSD, mirroring the other BSDs; the real linux sandbox needs Linux-only
+# sys/prctl.h.
+
+--- src/main/tools/BUILD.orig
++++ src/main/tools/BUILD
+@@ -68,6 +68,7 @@
+     srcs = select({
+         "//src/conditions:darwin": ["dummy-sandbox.c"],
+         "//src/conditions:freebsd": ["dummy-sandbox.c"],
++        "//src/conditions:netbsd": ["dummy-sandbox.c"],
+         "//src/conditions:openbsd": ["dummy-sandbox.c"],
+         "//src/conditions:windows": ["dummy-sandbox.c"],
+         "//conditions:default": [
+@@ -82,6 +83,7 @@
+     linkopts = select({
+         "//src/conditions:darwin": [],
+         "//src/conditions:freebsd": [],
++        "//src/conditions:netbsd": [],
+         "//src/conditions:openbsd": [],
+         "//src/conditions:windows": [],
+         "//conditions:default": [
+@@ -92,6 +94,7 @@
+     deps = select({
+         "//src/conditions:darwin": [],
+         "//src/conditions:freebsd": [],
++        "//src/conditions:netbsd": [],
+         "//src/conditions:openbsd": [],
+         "//src/conditions:windows": [],
+         "//conditions:default": [

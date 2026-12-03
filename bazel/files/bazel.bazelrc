@@ -1,0 +1,6 @@
+# Installed by the pkgsrc bazel package as ${PREFIX}/etc/bazel.bazelrc; the
+# compiled-in system rc path is patched to look here, so Bazel reads this file
+# automatically on Unix. NetBSD has no /bin/bash (pkgsrc installs bash at
+# /usr/pkg/bin/bash), and Bazel's default --shell_executable of /bin/bash breaks
+# genrule/sh_binary commands, so point the shell at pkgsrc's bash system-wide.
+build --shell_executable=/usr/pkg/bin/bash

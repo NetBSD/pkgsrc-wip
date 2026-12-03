@@ -1,0 +1,21 @@
+$NetBSD: patch-src_conditions_BUILD.tools,v 1.2 2026/11/07 00:00:00 wiz Exp $
+
+# Define a netbsd config_setting in the bazel_tools tree (mirroring
+# patch-src_conditions_BUILD) so external modules can select on
+# @bazel_tools//src/conditions:netbsd.
+
+--- src/conditions/BUILD.tools.orig
++++ src/conditions/BUILD.tools
+@@ -5,6 +5,12 @@
+ )
+ 
+ config_setting(
++    name = "netbsd",
++    constraint_values = ["@platforms//os:netbsd"],
++    visibility = ["//visibility:public"],
++)
++
++config_setting(
+     name = "openbsd",
+     constraint_values = ["@platforms//os:openbsd"],
+     visibility = ["//visibility:public"],

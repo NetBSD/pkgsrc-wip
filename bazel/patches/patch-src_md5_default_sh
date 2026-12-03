@@ -1,0 +1,21 @@
+$NetBSD: patch-src_md5_default_sh,v 1.1 2026-11-08 00:00:00 wiz Exp $
+
+# On NetBSD pkgsrc installs GNU coreutils as gmd5sum (base has no md5sum), so the
+# install_base_key genrule was emitting an empty key, which made the default
+# install_base carry a trailing slash and broke self-extraction. Fall back to
+# gmd5sum when md5sum is not available; upstream (GNU/Linux) behaviour is unchanged.
+--- src/md5_default.sh.orig
++++ src/md5_default.sh
+@@ -14,4 +14,11 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ #
+-md5sum "$@" | md5sum | head -c 32
++# Compute a stable fingerprint of the given files. Upstream assumes GNU
++# `md5sum`; on platforms where pkgsrc installs coreutils under the g-prefixed
++# name (e.g. NetBSD, which has no base md5sum), fall back to `gmd5sum`.
++if command -v md5sum >/dev/null 2>&1; then
++	md5sum "$@" | md5sum | head -c 32
++else
++	gmd5sum "$@" | gmd5sum | head -c 32
++fi

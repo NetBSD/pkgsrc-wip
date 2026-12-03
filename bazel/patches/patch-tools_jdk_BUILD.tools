@@ -1,0 +1,15 @@
+$NetBSD: patch-tools_jdk_BUILD.tools,v 1.1 2026/11/07 00:00:00 wiz Exp $
+
+# Export jni_md_header-netbsd from tools/jdk (bazel_tools) so the netbsd JNI
+# header target is visible to selects in other modules.
+
+--- tools/jdk/BUILD.tools.orig
++++ tools/jdk/BUILD.tools
+@@ -164,6 +164,7 @@
+     "jni_md_header-darwin",
+     "jni_md_header-freebsd",
+     "jni_md_header-linux",
++    "jni_md_header-netbsd",
+     "jni_md_header-openbsd",
+     "jni_md_header-windows",
+     "platformclasspath",

@@ -1,0 +1,20 @@
+$NetBSD: patch-src_conditions_BUILD,v 1.2 2026/11/07 00:00:00 wiz Exp $
+
+# Define a //src/conditions:netbsd config_setting (os:netbsd) so BUILD files can
+# select NetBSD-specific sources, JNI headers and native code.
+
+--- src/conditions/BUILD.orig
++++ src/conditions/BUILD
+@@ -160,6 +160,12 @@
+ )
+ 
+ config_setting(
++    name = "netbsd",
++    constraint_values = ["@platforms//os:netbsd"],
++    visibility = ["//visibility:public"],
++)
++
++config_setting(
+     name = "openbsd",
+     constraint_values = ["@platforms//os:openbsd"],
+     visibility = ["//visibility:public"],

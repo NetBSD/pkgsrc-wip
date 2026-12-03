@@ -1,0 +1,41 @@
+$NetBSD: patch-src_main_cpp_BUILD,v 1.3 2026/11/08 00:00:00 wiz Exp $
+
+# Route NetBSD to the BSD launcher sources (blaze_util_bsd.cc +
+# blaze_util_posix.cc) and give the client -lrt/-lm linkopts instead of the
+# Linux -ldl, which does not exist on NetBSD. Also drop the hardcoded posix
+# BAZEL_SYSTEM_BAZELRC_PATH copt so that path is supplied at build time via a
+# --copt flag (see Makefile), letting Bazel read its system config from the
+# pkgsrc prefix etc dir rather than the upstream /etc location.
+
+--- src/main/cpp/BUILD.orig
++++ src/main/cpp/BUILD
+@@ -29,6 +29,10 @@
+             "blaze_util_bsd.cc",
+             "blaze_util_posix.cc",
+         ],
++        "//src/conditions:netbsd": [
++            "blaze_util_bsd.cc",
++            "blaze_util_posix.cc",
++        ],
+         "//src/conditions:openbsd": [
+             "blaze_util_bsd.cc",
+             "blaze_util_posix.cc",
+@@ -116,6 +120,10 @@
+             "-lprocstat",
+             "-lm",
+         ],
++        "//src/conditions:netbsd": [
++            "-lrt",
++            "-lm",
++        ],
+         "//src/conditions:openbsd": [
+         ],
+         "//src/conditions:windows": [
+@@ -174,7 +182,6 @@
+         # For posix platforms, this can include environment variables in the
+         # form ${var_name}. Braces are required.
+         "//conditions:default": [
+-            "-DBAZEL_SYSTEM_BAZELRC_PATH=\\\"/etc/bazel.bazelrc\\\"",
+         ],
+     }),
+     visibility = [

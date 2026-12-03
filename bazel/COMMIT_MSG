@@ -1,0 +1,13 @@
+Update wip/bazel from 6.4.0 to 9.3.2 for NetBSD.
+
+Regenerate all NetBSD patches against the upstream 9.3.2 source tree and
+retune the self-host bootstrap so it builds on NetBSD amd64:
+ - add //src/conditions:netbsd (and the bazel_tools copy) plus netbsd host /
+   jni_md support in the external "platforms" and "rules_java" modules;
+ - route the C++ launcher, singlejar tool and native JNI code to NetBSD
+   (drop the Linux-only -ldl linkopt, use the dummy sandbox stub);
+ - pass --shell_executable / --action_env PATH and disable
+   incompatible_strict_action_env so shell/genrule actions in the exec config
+   can find pkgsrc's bash and zip.
+
+Still BROKEN on LP32 platforms and NetBSD-current (abseil elf_mem_image).

@@ -1,0 +1,18 @@
+$NetBSD: patch-src_main_java_net_starlark_java_eval_BUILD,v 1.1 2026/11/07 00:00:00 wiz Exp $
+
+# On NetBSD build the net.starlark JNI profiler against the in-tree
+# //src/main/native:jni_headers (correct netbsd jni_md.h) instead of
+# @rules_java//toolchains:jni, which resolves to the linux header.
+
+--- src/main/java/net/starlark/java/eval/BUILD.orig
++++ src/main/java/net/starlark/java/eval/BUILD
+@@ -115,5 +115,8 @@
+         "//conditions:default": ["cpu_profiler_unimpl.cc"],
+     }),
+     linkshared = 1,
+-    deps = ["@rules_java//toolchains:jni"],
++    deps = select({
++        "//src/conditions:netbsd": ["//src/main/native:jni_headers"],
++        "//conditions:default": ["@rules_java//toolchains:jni"],
++    }),
+ )

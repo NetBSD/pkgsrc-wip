@@ -1,0 +1,39 @@
+$NetBSD: patch-third_party_netbsd_rules_java_jni_md.patch,v 1.1 2026/11/07 00:00:00 wiz Exp $
+
+# Rules-java host patch (applied via single_version_override) that adds a
+# jni_md_header-netbsd target and the include/include-path branches so the Java
+# toolchain uses openjdk21's netbsd JNI headers instead of linux.
+
+--- /dev/null	2026/11/07 00:00:00
++++ third_party/netbsd_rules_java_jni_md.patch	2026/11/07 00:00:00
+@@ -0,0 +1,30 @@
++--- a/toolchains/BUILD
+++++ b/toolchains/BUILD
++@@ -129,6 +129,11 @@
++     srcs = ["include/openbsd/jni_md.h"],
++ )
++ 
+++java_runtime_files(
+++    name = "jni_md_header-netbsd",
+++    srcs = ["include/netbsd/jni_md.h"],
+++)
+++
++ # The Java native interface. Depend on this package if you #include <jni.h>.
++ #
++ # See test_jni in third_party/bazel/src/test/shell/bazel/bazel_java_test.sh for
++@@ -140,6 +145,7 @@
++     hdrs = [":jni_header"] + select({
++         "@bazel_tools//src/conditions:darwin": [":jni_md_header-darwin"],
++         "@bazel_tools//src/conditions:freebsd": [":jni_md_header-freebsd"],
+++        "@bazel_tools//src/conditions:netbsd": [":jni_md_header-netbsd"],
++         "@bazel_tools//src/conditions:linux_aarch64": [":jni_md_header-linux"],
++         "@bazel_tools//src/conditions:linux_mips64": [":jni_md_header-linux"],
++         "@bazel_tools//src/conditions:linux_ppc64le": [":jni_md_header-linux"],
++@@ -153,6 +159,7 @@
++     includes = ["include"] + select({
++         "@bazel_tools//src/conditions:darwin": ["include/darwin"],
++         "@bazel_tools//src/conditions:freebsd": ["include/freebsd"],
+++        "@bazel_tools//src/conditions:netbsd": ["include/netbsd"],
++         "@bazel_tools//src/conditions:linux_aarch64": ["include/linux"],
++         "@bazel_tools//src/conditions:linux_mips64": ["include/linux"],
++         "@bazel_tools//src/conditions:linux_ppc64le": ["include/linux"],

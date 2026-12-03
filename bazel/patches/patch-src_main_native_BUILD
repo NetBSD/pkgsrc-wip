@@ -1,0 +1,42 @@
+$NetBSD: patch-src_main_native_BUILD,v 1.5 2026/11/07 00:00:00 wiz Exp $
+
+# Select the netbsd jni_md header for //src/main/native, add a jni_headers
+# cc_library exposing jni.h/jni_md.h publicly, and route NetBSD's jni_os srcs to
+# unix_jni_bsd.cc (the BSD JNI implementation).
+
+--- src/main/native/BUILD.orig
++++ src/main/native/BUILD
+@@ -6,9 +6,10 @@
+     srcs = select({
+         "//src/conditions:darwin": ["@rules_java//toolchains:jni_md_header-darwin"],
+         "//src/conditions:freebsd": ["@rules_java//toolchains:jni_md_header-freebsd"],
++        "//src/conditions:netbsd": ["@rules_java//toolchains:jni_md_header-netbsd"],
+         "//src/conditions:openbsd": ["@rules_java//toolchains:jni_md_header-openbsd"],
+         "//src/conditions:windows": ["@rules_java//toolchains:jni_md_header-windows"],
+-        "//conditions:default": ["@rules_java//toolchains:jni_md_header-linux"],
++        "//conditions:default": ["@rules_java//toolchains:jni_md_header-netbsd"],  # NetBSD host
+     }),
+     outs = ["jni_md.h"],
+     cmd = "cp -f $< $@",
+@@ -23,6 +24,13 @@
+     visibility = ["//src/main/native:__subpackages__"],
+ )
+ 
++cc_library(
++    name = "jni_headers",
++    hdrs = [":jni.h", ":jni_md.h"],
++    includes = ["."],  # For jni headers.
++    visibility = ["//visibility:public"],
++)
++
+ filegroup(
+     name = "jni_os",
+     srcs = select({
+@@ -41,6 +49,7 @@
+             "darwin/util.h",
+         ],
+         "//src/conditions:freebsd": ["unix_jni_bsd.cc"],
++        "//src/conditions:netbsd": ["unix_jni_bsd.cc"],
+         "//src/conditions:openbsd": ["unix_jni_bsd.cc"],
+         "//conditions:default": ["unix_jni_linux.cc"],
+     }),

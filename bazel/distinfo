@@ -1,0 +1,28 @@
+$NetBSD: distinfo,v 1.5 2026/02/24 20:48:20 christos Exp $
+
+BLAKE2s (bazel-9.3.2-dist.zip) = 51232b8eccf86f6e3885987424bec41584f0e541461b3e763c20667282db7cf2
+SHA512 (bazel-9.3.2-dist.zip) = 2da818bbfa9157326577f7bdb7e6ab22adfd8ea0f070190e9dd5b7229251f96d403683da4136a070a6f827e4112806c46b0c04e30d1a316c21a0da73df879054
+Size (bazel-9.3.2-dist.zip) = 221310160 bytes
+SHA1 (patch-MODULE.bazel) = d0403fa9b13d5d7f2e62957414c91419c7950713
+SHA1 (patch-compile.sh) = e9f369a069d07c622a7b04ad96834d154138d4c0
+SHA1 (patch-src_conditions_BUILD) = ec795e20ad866ed3237aa8319923bf0dda3e0136
+SHA1 (patch-src_conditions_BUILD.tools) = 6af238cc6a0cf71b38a85d7631d4ea48bc2e6112
+SHA1 (patch-src_main_cpp_BUILD) = 3773e2446196ee8a0014deb705c57b4728c72726
+SHA1 (patch-src_main_cpp_blaze_util_bsd.cc) = 48bec1c9068f633278c08c63fb22d0fc72a4e610
+SHA1 (patch-src_main_cpp_option_processor.cc) = b2b5a11e159f7137f24766ec20baa1ccf46aaa29
+SHA1 (patch-src_main_java_com_google_devtools_build_lib_jni_JniLoader.java) = 78db3313c90df271ff5abf1af1ca23971277069a
+SHA1 (patch-src_main_java_com_google_devtools_build_lib_util_OS.java) = 848e3f28e3666852e030fb718fc8da7f8e5e5d5a
+SHA1 (patch-src_main_java_net_starlark_java_eval_BUILD) = c8579278ea4d7eb8435e69dea90d12eb2e6bbbce
+SHA1 (patch-src_main_native_BUILD) = 9864854e53d602063a830ea85628a91bd557d995
+SHA1 (patch-src_main_native_unix_jni.h) = 8400d90bd78fc00d0aa95779159a430104e645a9
+SHA1 (patch-src_main_native_unix_jni_bsd.cc) = 00d61c8baffe0773a8361f9a580ef9fd957fda90
+SHA1 (patch-src_main_tools_BUILD) = 3f15eeb339b67688c908c8536eda913754cde812
+SHA1 (patch-src_md5_default_sh) = 9181b73fa5225ff5287bbba4eb5f8e53ffa5248e
+SHA1 (patch-src_tools_singlejar_diag.h) = aa8b015fe1405d2e8ac77ded296c1cb9782d9711
+SHA1 (patch-src_tools_singlejar_mapped_file_posix.inc) = def7ec8eb4e4a4fd8cb3696aa322800c5003e806
+SHA1 (patch-src_tools_singlejar_port.h) = 900fdb695b5d53e65801ed4397aec7fe43dd2c13
+SHA1 (patch-src_tools_singlejar_zip_headers.h) = d94580fc840bb6bfaeb6c49cf9d5ef655e527470
+SHA1 (patch-third_party_netbsd_platforms.patch) = bfdd940fedbea823ff38f0388b9db6aa4f9e6fcb
+SHA1 (patch-third_party_netbsd_rules_java_jni_md.patch) = d25fe42120d419277a1a9a36ddf71efc12179876
+SHA1 (patch-third_party_zstd-jni.patch) = 036441f42f1d424a1bcd9224539a77281a073e34
+SHA1 (patch-tools_jdk_BUILD.tools) = 56b5738406e140586576f058f526849ee4a471a8

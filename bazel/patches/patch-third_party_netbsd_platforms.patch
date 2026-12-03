@@ -1,0 +1,19 @@
+$NetBSD: patch-third_party_netbsd_platforms.patch,v 1.1 2026/11/07 00:00:00 wiz Exp $
+
+# NetBSD host mapping applied (via single_version_override) to the external
+# "platforms" module so that @platforms//host carries os:netbsd.
+
+--- /dev/null	2026/11/07 00:00:00
++++ third_party/netbsd_platforms.patch	2026/11/07 00:00:00
+@@ -0,0 +1,11 @@
++--- a/host/extension.bzl
+++++ b/host/extension.bzl
++@@ -24,6 +24,8 @@
++         return "osx"
++     if os.startswith("freebsd"):
++         return "freebsd"
+++    if os.startswith("netbsd"):
+++        return "netbsd"
++     if os.startswith("openbsd"):
++         return "openbsd"
++     if os.startswith("linux"):

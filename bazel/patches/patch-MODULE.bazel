@@ -1,0 +1,33 @@
+$NetBSD: patch-MODULE.bazel,v 1.1 2026/11/07 00:00:00 wiz Exp $
+
+# Add single_version_override entries for the "platforms" and "rules_java"
+# external modules so the NetBSD host/jni_md helper patches (see
+# third_party/netbsd_*.patch) are applied to them.
+
+--- MODULE.bazel.orig
++++ MODULE.bazel
+@@ -69,6 +69,24 @@
+     version = "6.6",
+ )
+ 
++# NetBSD host: teach the platforms module to map the host OS so that
++# @platforms//host (and hence //:default_host_platform) carries os:netbsd.
++single_version_override(
++    module_name = "platforms",
++    patch_strip = 1,
++    patches = ["//third_party:netbsd_platforms.patch"],
++    version = "1.0.0",
++)
++
++# NetBSD host: add a netbsd jni_md header target/branch to rules_java so the
++# Java toolchain selects it instead of linux (openjdk21 ships include/netbsd).
++single_version_override(
++    module_name = "rules_java",
++    patch_strip = 1,
++    patches = ["//third_party:netbsd_rules_java_jni_md.patch"],
++    version = "9.1.0",
++)
++
+ # TODO(pcloudy): Remove once the next version of rules_graalvm is available.
+ single_version_override(
+     module_name = "rules_graalvm",
