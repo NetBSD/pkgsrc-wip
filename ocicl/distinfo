@@ -1,0 +1,6 @@
+$NetBSD$
+
+BLAKE2s (ocicl-2.21.0.tar.gz) = e8e9da8112d89e56912ab8a04b94613bed92fdfe2d7852ec26bc137bb6b243f7
+SHA512 (ocicl-2.21.0.tar.gz) = 2c1b570485ebf67b1282bedf68743f3e511e64c394ffb401e26a1a59e485a7db8be39d21ee770fe3459c1670d5af087e9d374dfd26edcec19e2a31de47204001
+Size (ocicl-2.21.0.tar.gz) = 35191835 bytes
+SHA1 (patch-systems_pure-tls-20261112-17da78e_src_context.lisp) = d037fb57b95f64b286cc438c93aeb964927dce66
