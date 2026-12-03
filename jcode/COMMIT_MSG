@@ -1,12 +1,14 @@
-Update jcode to 0.97.0
+Update jcode to 1.4.0
 
-Upstream release.  The NetBSD stdin-detection patchset carried since 0.90.0
-still applies, with one change: the `#[cfg(target_os = "linux")]` gate on the
-std::process import in crates/jcode-core/src/stdin_detect_tests.rs has landed
-upstream, so patch-crates_jcode-core_src_stdin_detect_tests.rs loses that hunk
-and now only appends the NetBSD status-line parser tests.
+Upstream release.  Patch changes:
 
-rquickjs-sys 0.14.0 is new in this release and ships no NetBSD bindings, which
-breaks the build.  post-extract aliases the equivalent -linux-gnu bindings to
-the NetBSD triples; see the comment in the Makefile for why that is correct and
-preferable to enabling the crate's bindgen feature.
+- agentgrep is now pinned upstream to a git rev (0.2.0) rather than a tag -
+  vendor agentgrep-0.2.0 and regenerate patch-Cargo.lock and
+  patch-crates_jcode-app-core_Cargo.toml for the new dependency line;
+- patch-crates_jcode-base_src_process_memory.rs: upstream added a Windows
+  snapshot_with_source, so the NetBSD dispatch now excludes linux, netbsd
+  and windows from the fallback stub;
+- patch-crates_jcode-app-core_src_tool_bash.rs removed: the bash tool no
+  longer polls for stdin readers (commands always run with stdin on
+  /dev/null), so there is no call site left to redirect;
+- patch-crates_jcode-core_src_stdin_detect.rs regenerated for new offsets.

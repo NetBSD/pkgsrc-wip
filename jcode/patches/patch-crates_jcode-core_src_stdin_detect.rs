@@ -15,9 +15,9 @@ than hanging until it times out.
 The status-line field offsets are counted from the end of the line, because
 the command name is the first field and may itself contain spaces.
 
---- crates/jcode-core/src/stdin_detect.rs.orig
+--- crates/jcode-core/src/stdin_detect.rs.orig	2026-12-03 11:57:47.289499862 +0000
 +++ crates/jcode-core/src/stdin_detect.rs
-@@ -9,16 +9,180 @@ pub fn is_waiting_for_stdin(pid: u32) -> StdinState {
+@@ -9,14 +9,178 @@ pub fn is_waiting_for_stdin(pid: u32) -> StdinState {
      #[cfg(target_os = "linux")]
      return linux::check(pid);
  
@@ -38,8 +38,8 @@ the command name is the first field and may itself contain spaces.
 +        target_os = "windows"
 +    )))]
      return StdinState::Unknown;
- }
- 
++}
++
 +/// Like [`is_waiting_for_stdin`], but also walks descendants so wrapper chains
 +/// (`sh -> wrapper -> reader`) are detected. Platforms without a tree walker
 +/// fall back to checking the process itself.
@@ -194,8 +194,6 @@ the command name is the first field and may itself contain spaces.
 +        }
 +        children
 +    }
-+}
-+
+ }
+ 
  #[cfg(target_os = "linux")]
- pub mod linux {
-     use super::*;

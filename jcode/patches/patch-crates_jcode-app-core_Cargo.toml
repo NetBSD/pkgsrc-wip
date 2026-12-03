@@ -2,14 +2,14 @@ $NetBSD$
 
 Replace git dependency with vendored path for agentgrep.
 
---- crates/jcode-app-core/Cargo.toml.orig
+--- crates/jcode-app-core/Cargo.toml.orig	2026-12-03 11:57:47.239345412 +0000
 +++ crates/jcode-app-core/Cargo.toml
-@@ -107,7 +107,7 @@
- flate2 = "1"
+@@ -103,7 +103,7 @@ jcode-serverless = { path = "../jcode-serverless" }
  tar = "0.4"
  tempfile = "3"
--agentgrep = { git = "https://github.com/1jehuang/agentgrep.git", tag = "v0.1.7" }
-+agentgrep = { path = "../../../vendor/agentgrep-0.1.7" }
+ jcode-serverless = { path = "../jcode-serverless" }
+-agentgrep = { git = "https://github.com/1jehuang/agentgrep.git", rev = "ff7ba82913f4c3a1d69062767d7661de7de80e4b" }
++agentgrep = { path = "../../../vendor/agentgrep-0.2.0" }
  
  [features]
  default = ["pdf", "bedrock"]
