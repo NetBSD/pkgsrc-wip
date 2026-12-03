@@ -1,0 +1,5 @@
+libcef: Add libcef-150.0.7871.186
+
+Chromium Embedded Framework (CEF) shared library built from the
+Chromium 150 source tree on NetBSD. Provides libcef.so and CEF
+headers for embedding Chromium in native applications.

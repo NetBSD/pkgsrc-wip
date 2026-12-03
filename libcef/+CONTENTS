@@ -1,0 +1,129 @@
+@cwd /usr/pkg
+@name libcef-150.0.7871.186
+@blddep xdg-utils-1.2.1
+@pkgdep xdg-utils-[0-9]*
+@blddep cairo-1.18.4nb3
+@pkgdep cairo>=1.18.4nb3
+@blddep compiler-rt-21.1.8
+@pkgdep compiler-rt>=21.1.0
+@blddep dav1d-1.5.3
+@pkgdep dav1d>=1.3.0
+@blddep dbus-1.16.2nb2
+@pkgdep dbus>=0.91
+@blddep dbus-glib-0.114nb1
+@pkgdep dbus-glib>=0.114nb1
+@blddep dconf-0.40.0nb7
+@pkgdep dconf>=0.40.0nb7
+@blddep fontconfig-2.17.1nb1
+@pkgdep fontconfig>=2.17.0
+@blddep freetype2-2.14.3
+@pkgdep freetype2>=2.13.2nb1
+@blddep gtk3+-3.24.52nb1
+@pkgdep gtk3+>=3.24.52nb1
+@blddep harfbuzz-14.2.1
+@pkgdep harfbuzz>=12.1.0nb1
+@blddep hicolor-icon-theme-0.18
+@pkgdep hicolor-icon-theme>=0.9nb1
+@blddep input-headers-1.30.2nb1
+@pkgdep input-headers>=1.30.2
+@blddep jsoncpp-1.9.6
+@pkgdep jsoncpp>=1.8.4nb1
+@blddep libaom-3.14.1
+@pkgdep libaom>=3.3.0nb1
+@blddep libcups-2.4.19nb1
+@pkgdep libcups>=2.4.19nb1
+@blddep libepoll-shim-0.0.20240608
+@pkgdep libepoll-shim>=0.0.20210418
+@blddep libexif-0.6.26
+@pkgdep libexif>=0.6.20nb1
+@blddep libgcrypt-1.12.2
+@pkgdep libgcrypt>=1.6.0
+@blddep libgnome-keyring-3.12.0nb3
+@pkgdep libgnome-keyring>=3.12.0nb3
+@blddep libjpeg-turbo-3.1.4.1
+@pkgdep libjpeg-turbo>=1.1.0
+@blddep libopus-1.6.1
+@pkgdep libopus>=1.4
+@blddep libsecret-0.20.5nb3
+@pkgdep libsecret>=0.20.5nb2
+@blddep libudev-bsd-0.6.0.5
+@pkgdep libudev-bsd>=0.6.0.4
+@blddep libusb1-1.0.30
+@pkgdep libusb1>=1.0.9
+@blddep libvpx-1.16.0nb1
+@pkgdep libvpx>=1.14.0
+@blddep libwebp-1.6.0nb1
+@pkgdep libwebp>=0.6.0
+@blddep libxml2-2.15.1
+@pkgdep libxml2>=2.14.6nb2
+@blddep libxslt-1.1.45
+@pkgdep libxslt>=1.1.43nb6
+@blddep nspr-4.39
+@pkgdep nspr>=4.34nb1
+@blddep nss-3.126
+@pkgdep nss>=3.80nb1
+@blddep openh264-2.6.0
+@pkgdep openh264>=2.6.0
+@blddep pciutils-3.15.0
+@pkgdep pciutils>=3.0.2
+@blddep png-1.6.58nb1
+@pkgdep png>=1.6.0nb1
+@blddep qt6-qtbase-6.11.1nb2
+@pkgdep qt6-qtbase>=6.11.1nb1
+@blddep speech-dispatcher-0.12.1nb3
+@pkgdep speech-dispatcher>=0.12.1nb1
+@blddep speex-1.2.1
+@pkgdep speex>=1.2rc1
+@blddep usbids-20200622
+@pkgdep usbids>=20081118
+@blddep cmake-4.3.3
+@blddep gperf-3.2nb1
+@blddep esbuild-0.28.1nb1
+@blddep ninja-build-1.13.2
+@blddep py313-html5lib-1.1nb4
+@blddep py313-beautifulsoup4-4.15.0
+@blddep py313-ply-3.11nb2
+@blddep rust-bindgen-0.72.1
+@blddep nasm-3.01
+@blddep glib2-tools-2.88.1
+@blddep python313-3.13.14
+@blddep mktools-20250213
+@blddep bash-5.3.15
+@blddep bison-3.8.2nb1
+@blddep curl-8.21.0
+@blddep digest-20220214
+@blddep flex-2.6.4
+@blddep m4-1.4.21
+@blddep gmake-4.4.1
+@blddep perl-5.44.0
+@blddep pkgconf-2.5.1
+@blddep cwrappers-20220403
+@blddep clang-21.1.8
+@blddep flex-2.6.4
+@blddep nodejs-24.18.1
+@blddep rust-1.96.1
+@blddep vulkan-headers-1.4.357.0
+@blddep x11-links-1.37
+@comment $NetBSD$
+include/cef
+lib/cef/libcef.so
+@comment MD5:a87090c80e9802b3ecfe470376b8c19c
+share/doc/libcef-150.0.7871.186/README
+@comment MD5:6d6896dd410c4b013445b09d957c83f8
+@cwd /usr/pkg
+@ignore
++COMMENT
+@ignore
++DESC
+@ignore
++INSTALL
+@ignore
++DEINSTALL
+@ignore
++BUILD_VERSION
+@ignore
++BUILD_INFO
+@ignore
++SIZE_PKG
+@ignore
++SIZE_ALL

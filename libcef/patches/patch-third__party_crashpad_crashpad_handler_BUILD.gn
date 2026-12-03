@@ -1,0 +1,68 @@
+$NetBSD: patch-third__party_crashpad_crashpad_handler_BUILD.gn,v 1.1 2026/11/18 00:00:00 root Exp $
+
+Add BSD handler stub and CEF crash report upload support.
+
+--- third_party/crashpad/crashpad/handler/BUILD.gn.orig	2026-11-18 00:00:00.000000000 +0000
++++ third_party/crashpad/crashpad/handler/BUILD.gn
+@@ -12,6 +12,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import("//cef/libcef/features/features.gni")
+ import("../build/crashpad_buildconfig.gni")
+ 
+ static_library("common") {
+@@ -50,12 +51,22 @@
+ 
+ if (!crashpad_is_ios) {
+   static_library("handler") {
+-    sources = [
+-      "handler_main.cc",
+-      "handler_main.h",
+-      "prune_crash_reports_thread.cc",
+-      "prune_crash_reports_thread.h",
+-    ]
++    # On BSDs the full crashpad handler process is not available (NetBSD has no
++    # struct ucred / SO_PASSCRED / prctl), so build a stub that only provides
++    # HandlerMain(); signal handling is done in-process by the client.
++    if (crashpad_is_bsd) {
++      sources = [
++        "handler_main.h",
++        "handler_main_bsd.cc",
++      ]
++    } else {
++      sources = [
++        "handler_main.cc",
++        "handler_main.h",
++        "prune_crash_reports_thread.cc",
++        "prune_crash_reports_thread.h",
++      ]
++    }
+ 
+     if (crashpad_is_mac) {
+       sources += [
+@@ -108,12 +119,24 @@
+       "../minidump",
+       "../snapshot",
+       "../tools:tool_support",
++      "//cef/libcef/features:buildflags",
+     ]
+ 
+     if (crashpad_is_win) {
+       cflags =
+           [ "/wd4201" ]  # nonstandard extension used : nameless struct/union
+     }
++
++    if (enable_cef) {
++      sources += [
++        "//cef/libcef/common/cef_crash_report_upload_thread.cc",
++        "//cef/libcef/common/cef_crash_report_upload_thread.h",
++        "//cef/libcef/common/cef_crash_report_utils.cc",
++        "//cef/libcef/common/cef_crash_report_utils.h",
++      ]
++
++      configs += [ "//cef/libcef/features:config" ]
++    }
+   }
+ 
+   if (crashpad_is_android) {

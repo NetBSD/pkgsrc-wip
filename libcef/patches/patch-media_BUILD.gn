@@ -1,0 +1,21 @@
+$NetBSD: patch-media_BUILD.gn,v 1.23 2026/07/08 13:42:25 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- media/BUILD.gn.orig	2026-07-06 22:58:46.000000000 +0000
++++ media/BUILD.gn
+@@ -102,6 +102,12 @@ config("media_config") {
+       defines += [ "DLOPEN_PULSEAUDIO" ]
+     }
+   }
++  if (use_sndio) {
++    defines += [ "USE_SNDIO" ]
++  }
++#  if (use_audioio) {
++#    defines += [ "USE_AUDIOIO" ]
++#  }
+ }
+ 
+ # Internal grouping of the configs necessary to support sub-folders having their

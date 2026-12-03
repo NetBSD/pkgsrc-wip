@@ -1,0 +1,17 @@
+$NetBSD: patch-mojo_core_BUILD.gn,v 1.23 2026/07/08 13:42:26 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- mojo/core/BUILD.gn.orig	2026-07-06 22:58:46.000000000 +0000
++++ mojo/core/BUILD.gn
+@@ -162,7 +162,7 @@ source_set("impl_for_embedder") {
+       "channel_posix.h",
+     ]
+ 
+-    if (is_linux || is_chromeos || is_android) {
++    if ((is_linux || is_chromeos || is_android) && !is_bsd) {
+       sources += [
+         "channel_linux.cc",
+         "channel_linux.h",

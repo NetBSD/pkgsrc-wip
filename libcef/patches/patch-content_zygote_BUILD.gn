@@ -1,0 +1,17 @@
+$NetBSD: patch-content_zygote_BUILD.gn,v 1.23 2026/07/08 13:42:24 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- content/zygote/BUILD.gn.orig	2026-07-06 22:58:46.000000000 +0000
++++ content/zygote/BUILD.gn
+@@ -4,7 +4,7 @@
+ 
+ import("//content/public/common/zygote/features.gni")
+ 
+-if (is_linux || is_chromeos) {
++if ((is_linux || is_chromeos) && !is_bsd) {
+   source_set("zygote") {
+     sources = [
+       "zygote_linux.cc",

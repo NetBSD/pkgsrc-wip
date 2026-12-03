@@ -1,0 +1,17 @@
+$NetBSD: patch-.gn,v 1.1 2026/11/18 00:00:00 root Exp $
+
+Add CEF to the list of build configurations so that //cef/BUILD.gn is
+processed by GN when enable_cef=true.
+
+--- .gn.orig	2026-11-16 10:28:00.000000000 +0000
++++ .gn
+@@ -170,6 +170,9 @@ buildconfigs = [
+       "//tools/grit/grit_rule.gni",
+       "//tools/gritsettings/BUILD.gn",
+ 
++      # CEF (Chromium Embedded Framework) wrapper.
++      "//cef/BUILD.gn",
++
+       "//third_party/blink/renderer/build/scripts/scripts.gni",
+ 
+       # Mesa currently is built using Meson which is run via a python wrapper

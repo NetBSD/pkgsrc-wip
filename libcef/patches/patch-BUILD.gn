@@ -1,0 +1,27 @@
+$NetBSD$
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- BUILD.gn	2026-11-18 21:38:09.170616170 +0300
++++ BUILD.gn	2026-11-18 21:38:09.173552388 +0300
+@@ -22,6 +22,7 @@
+ import("//build/gn_logs.gni")
+ import("//build/toolchain/rbe.gni")
+ import("//build/util/generate_wrapper.gni")
++import("//cef/libcef/features/features.gni")
+ import("//chrome/browser/buildflags.gni")
+ import("//chrome/enterprise_companion/buildflags.gni")
+ import("//components/enterprise/buildflags/buildflags.gni")
+@@ -283,6 +284,10 @@
+ 
+     deps += root_extra_deps
+ 
++    if (enable_cef) {
++      deps += [ "//cef" ]
++    }
++
+     if (enable_printing || enable_printing_tests) {
+       deps += [ "//printing:printing_unittests" ]
+     }

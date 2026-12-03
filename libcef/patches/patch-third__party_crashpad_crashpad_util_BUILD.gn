@@ -1,0 +1,22 @@
+$NetBSD: patch-third__party_crashpad_crashpad_util_BUILD.gn,v 1.1 2026/11/18 00:00:00 root Exp $
+
+Add paths_bsd.cc for BSD platform.
+
+--- third_party/crashpad/crashpad/util/BUILD.gn.orig	2026-11-18 00:00:00.000000000 +0000
++++ third_party/crashpad/crashpad/util/BUILD.gn
+@@ -438,6 +438,15 @@
+     ]
+   }
+ 
++  if (crashpad_is_bsd) {
++    # On BSDs the crashpad handler/socket stack is not built (it relies on
++    # ucred/SO_PASSCRED, which NetBSD does not provide). Only the platform
++    # Paths::Executable implementation is needed.
++    sources += [
++      "misc/paths_bsd.cc",
++    ]
++  }
++
+   if (crashpad_is_linux || crashpad_is_android) {
+     sources += [
+       "linux/address_types.h",

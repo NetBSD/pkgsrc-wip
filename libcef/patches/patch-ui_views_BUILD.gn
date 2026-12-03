@@ -1,0 +1,16 @@
+$NetBSD: patch-ui_views_BUILD.gn,v 1.22 2026/07/08 13:42:34 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- ui/views/BUILD.gn.orig	2026-07-06 22:58:46.000000000 +0000
++++ ui/views/BUILD.gn
+@@ -891,7 +891,6 @@ component("views") {
+       "windows_stationarity_monitor_aura.cc",
+     ]
+     deps += [
+-      "//components/crash/core/common:crash_key",
+       "//ui/aura",
+       "//ui/base/cursor/mojom:cursor_type_shared",
+       "//ui/events",
