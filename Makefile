@@ -2231,6 +2231,7 @@ SUBDIR+=	libtls-bearssl
 SUBDIR+=	libtogl
 SUBDIR+=	libtxc_dxtn
 SUBDIR+=	libucl
+SUBDIR+=	libultrahdr
 SUBDIR+=	libuna
 SUBDIR+=	libunwind
 SUBDIR+=	libunwind-git

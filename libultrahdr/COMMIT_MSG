@@ -1,0 +1,12 @@
+Add libultrahdr version 2.0.2 to pkgsrc-current
+
+libultrahdr is a library for handling
+googles Ultra HDR Image Format.
+The Ultra HDR Image format stores the hdr data as
+metadata in already established formats as gains maps.
+The readers that don't support this meta data will
+display the normal image while the ones who do will
+display the HDR version of the image on compatible
+displays.
+This product includes Gain Map technology under
+license by Adobe.

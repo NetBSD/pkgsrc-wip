@@ -1,0 +1,10 @@
+@comment $NetBSD$
+bin/ultrahdr_app
+include/ultrahdr_api.h
+lib/libuhdr.a
+lib/libuhdr.so
+lib/libuhdr.so.2
+lib/libuhdr.so.${PKGVERSION}
+lib/pkgconfig/libuhdr.pc
+share/doc/libultrahdr/LICENSE
+share/doc/libultrahdr/NOTICE

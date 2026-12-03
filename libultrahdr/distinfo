@@ -1,0 +1,6 @@
+$NetBSD$
+
+BLAKE2s (libultrahdr-2.0.2.tar.gz) = a35cf67a305a89fa4c59a6c9cbfe27fa56f761603a3c673bc0ef4ae54bfc8760
+SHA512 (libultrahdr-2.0.2.tar.gz) = a5df720e8c9af6f2fa19a015040b3a572a764145079d3a843520407a5f5dc1dc2a80c91b6000248cc99e27f30b7d18a7d7e22bc0c3d24122eea33bcc1eb4b1b9
+Size (libultrahdr-2.0.2.tar.gz) = 1518872 bytes
+SHA1 (patch-CMakeLists.txt) = 91223925157b0dc64299aabb5590f2a81a7d2507
