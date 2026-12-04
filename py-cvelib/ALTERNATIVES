@@ -1,1 +1,1 @@
-bin/cve @PREFIX@/bin/cve@PYVERSSUFFIX@
+bin/cve @PREFIX@/bin/cve-@PYVERSSUFFIX@
