@@ -10,7 +10,7 @@ HOMEPAGE=	https://github.com/kubernetes-sigs/kustomize
 COMMENT=	Customization of kubernetes YAML configurations
 LICENSE=	apache-2.0
 
-GO_BUILD_PATTERN+=	-ldflags ' \
+GOFLAGS+=		-ldflags ' \
 			-X sigs.k8s.io/kustomize/api/provenance.version=${PKGVERSION_NOREV} \
 			-X sigs.k8s.io/kustomize/api/provenance.gitCommit= \
 			-X sigs.k8s.io/kustomize/api/provenance.buildDate='
