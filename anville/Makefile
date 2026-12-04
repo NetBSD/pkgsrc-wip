@@ -9,7 +9,7 @@ CODEBERG_TAG=		v${DISTNAME:S/anville-//}
 
 MAINTAINER=	drixter@e-utp.net
 HOMEPAGE=	https://codeberg.org/sugar700/anville/
-COMMENT=	HTTP web server
+COMMENT=	HTTP web server written in Rust
 LICENSE=	eupl-v1.2
 
 WRKSRC=		${WRKDIR}/anville

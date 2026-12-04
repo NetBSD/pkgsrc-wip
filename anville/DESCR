@@ -1,23 +1,16 @@
-TODO: Adjust the following lines from README.md
+anville - HTTP web server written in Rust
 
-<!--
-SPDX-FileCopyrightText: 2026 Luna Borowska <luna@borowska.pw>
+In terms of what is already implemented:
 
-SPDX-License-Identifier: LicenseRef-FHH-1.0-or-later OR EUPL-1.2
--->
-
-# anville
-
-HTTP web server.
-
-## License
-
-anville is available under [Filthy Human Hands (FHH) License
-v1.0 or later](LICENSES/LicenseRef-FHH-1.0.txt), or [European Union
-Public License 1.2 only](LICENSES/EUPL-1.2.txt), at your option.
-
-## Development status
-
-Right now, anville is usable, and the author faerself uses it in the
-production. However, it is also very early in the development, and as such
-...
+Automatic TLS using ACME with http-01 challenge
+Manual TLS with provided certificates
+Reverse proxy to HTTP/1.1 and FastCGI
+HTTP/2 support
+iocaine compatibility
+Automatic zstd compression
+Static file server
+Rewriting paths
+Conditional processing depending on headers, methods, and paths
+Connection pooling
+HTTP caching
+Meanwhile in terms of what is missing
