@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	kustomize-4.5.7
+DISTNAME=	kustomize-5.8.3
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=kubernetes-sigs/}
 GITHUB_TAG=	kustomize/v${PKGVERSION_NOREV}
