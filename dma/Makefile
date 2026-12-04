@@ -33,8 +33,8 @@ DMA_GROUP?=	${UNPRIVILEGED_GROUP}
 # TODO: Explain whether or not and why not allowing group write is appropriate
 OWN_DIRS_PERMS+=	${DMA_SPOOLDIR} ${UNPRIVILEGED_USER} ${UNPRIVILEGED_GROUP} 0700
 .else
-DMA_USER?=	dma
-DMA_GROUP?=	dma
+DMA_USER?=		dma
+DMA_GROUP?=		dma
 
 OWN_DIRS_PERMS+=	${DMA_SPOOLDIR} ${DMA_USER} ${DMA_GROUP} 0770
 # Upstream makefile sets sgid/suid but we patched that out.
