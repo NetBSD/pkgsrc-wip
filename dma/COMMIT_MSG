@@ -1,8 +1,0 @@
-mail/dma: Add dma version 0.14
-
-Packaged in wip by Charlotte Koch; updated to 0.14 by Philip Dodd.
-
-dma is a small Mail Transport Agent for local mail submission and
-outbound delivery. It supports local delivery, SMTP authentication,
-TLS and certificate verification, without listening for incoming SMTP
-connections.
