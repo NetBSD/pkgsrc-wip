@@ -828,3 +828,6 @@ Size (tuios.dev_progstatus_@v_v0.1.0.mod) = 37 bytes
 BLAKE2s (tuios.dev_shot_@v_v0.2.0.mod) = 8e0fcf1e5b2eac3a1925ad9f3137b27e67fa87c0149ba6b732f33eca1f1b6f75
 SHA512 (tuios.dev_shot_@v_v0.2.0.mod) = 29abb1ab970e0854bbc41b971c31e0ae397193b9cd784b1b6c1a26c82dcca922c40b2ccbfc5d4a74088f3c103baf3f6002cf9c4e15c65aebcb474ef09d38e81d
 Size (tuios.dev_shot_@v_v0.2.0.mod) = 919 bytes
+SHA1 (patch-internal_hostsetup_probe.go) = 48282fb20d7569f47ae61c4389d168edfb47f9a6
+SHA1 (patch-internal_hostsync_remote.go) = 092e4ccc275a40d9ff85024d7579ad63008d9bea
+SHA1 (patch-internal_hostsync_target.go) = 30c37a34b118dceaeea6006e8983acf86e5c6364
