@@ -85,7 +85,7 @@ Create man page for colortail
 +
 +Under certain circumstances \fBcolortail\fR may miss some characters when
 +tailing forever.  This bug also exists in \fItail(1)\fR.  If you have found a
-+bug, please send a mail to pt98jan@student.hk-r.se
++bug, please send a mail to joakim@pjek.se
 +
 +.SH SEE ALSO
 +.BR regex (7),
