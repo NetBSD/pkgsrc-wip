@@ -3348,6 +3348,7 @@ SUBDIR+=	plasma6-kpipewire
 SUBDIR+=	plasma6-kwin
 SUBDIR+=	plasma6-spectacle
 SUBDIR+=	plasti
+SUBDIR+=	playerctl
 SUBDIR+=	plconfig
 SUBDIR+=	please
 SUBDIR+=	pleroma
