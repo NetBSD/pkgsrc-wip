@@ -14,6 +14,7 @@ TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
 DEPENDS+=	${PYPKGPREFIX}-click>=7.1.2:../../devel/py-click
 DEPENDS+=	${PYPKGPREFIX}-requests>=2.32.0:../../devel/py-requests
 DEPENDS+=	${PYPKGPREFIX}-jsonschema>=4.7.2:../../textproc/py-jsonschema
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-[0-9]*:../../devel/py-test
 
 USE_LANGUAGES=	# none
 
