@@ -290,6 +290,7 @@ GN_ARGS+=	proprietary_codecs=true \
 
 GN_BOOTSTRAP_FLAGS+=	--no-clean --no-rebuild
 GN_BOOTSTRAP_FLAGS+=	--skip-generate-buildfiles
+GN_BOOTSTRAP_ENV=	# empty
 
 # API key and OAuth credential for Google.
 # This is pkgsrc use only.
@@ -302,6 +303,18 @@ NOT_PAX_MPROTECT_SAFE+=	lib/chromium/chrome
 
 PKG_CC=			clang
 PKG_CXX=		clang++
+
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 110000
+# gn bootstrap uses system stdlib, but on NetBSD-10
+# gcc10 lacks <expected>
+TOOL_DEPENDS+=		gcc12-[0-9]*:../../lang/gcc12
+GN_LIBSTDCXX=		${PREFIX}/gcc12
+GN_CXXFLAGS=		-nostdinc++ -isystem ${GN_LIBSTDCXX}/include/c++
+GN_CXXFLAGS+=		-isystem ${GN_LIBSTDCXX}/include/c++/${MACHINE_GNU_PLATFORM}
+GN_BOOTSTRAP_ENV+=	CXX=${BUILDLINK_PREFIX.clang}/bin/clang++
+GN_BOOTSTRAP_ENV+=	CXXFLAGS="${GN_CXXFLAGS}"
+GN_BOOTSTRAP_ENV+=	LDFLAGS="-L${GN_LIBSTDCXX}/lib ${COMPILER_RPATH_FLAG}${GN_LIBSTDCXX}/lib"
+.endif
 
 UNLIMIT_RESOURCES=	datasize
 
@@ -370,7 +383,8 @@ do-configure: do-cargo-build
 		--system-libraries ${GN_SYSTEM_LIBS} || ${FALSE}
 
 	cd ${WRKSRC}/tools/gn && \
-		${SETENV} ${MAKE_ENV} ${PYTHONBIN} bootstrap/bootstrap.py ${GN_BOOTSTRAP_FLAGS}
+		${SETENV} ${MAKE_ENV} ${GN_BOOTSTRAP_ENV} \
+		${PYTHONBIN} bootstrap/bootstrap.py ${GN_BOOTSTRAP_FLAGS}
 
 	${LN} -sf ${WRKSRC}/out/${BUILDTYPE}/gn ${WRKSRC}/buildtools/linux64/gn
 	cd ${WRKSRC} && \
