@@ -5558,7 +5558,6 @@ SUBDIR+=	smw
 SUBDIR+=	snallygaster-git
 SUBDIR+=	snapraid
 SUBDIR+=	snark
-SUBDIR+=	snd
 SUBDIR+=	snes9express
 SUBDIR+=	socklog
 SUBDIR+=	softether
