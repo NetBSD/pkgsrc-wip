@@ -1,0 +1,23 @@
+@comment $NetBSD$
+share/vulnogram/LICENSE.md
+share/vulnogram/css/Vulnogram-og.jpg
+share/vulnogram/css/logo.png
+share/vulnogram/css/logo.svg
+share/vulnogram/css/min.css
+share/vulnogram/css/simplehtml.css
+share/vulnogram/css/tagify.css
+share/vulnogram/css/vg-icons.css
+share/vulnogram/cvss4.html
+share/vulnogram/index.html
+share/vulnogram/js/capec.json
+share/vulnogram/js/cvss.json
+share/vulnogram/js/cwe-all.json
+share/vulnogram/js/cwe-frequent.json
+share/vulnogram/js/json-patch-extended.min.js
+share/vulnogram/js/mode-json.js
+share/vulnogram/js/tablesort.min.js
+share/vulnogram/js/vg-alert.js
+share/vulnogram/js/vg-editor.js
+share/vulnogram/static/CVE.svg
+share/vulnogram/static/cve5sw.js
+share/vulnogram/static/cvss40.js

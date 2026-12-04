@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (vulnogram-1.0.5.tar.gz) = 27537dd0cea45c42a397610b2cefc939f070148d3fecdaeff8118818cd119aaa
+SHA512 (vulnogram-1.0.5.tar.gz) = 9eedff825984e67979c247bd7357aa3c083e81936a2723d79c9b1863ac47ec63c80be9d31ebec21ff329a2bd9763b523b1b0b7e9059a9bcab4c82be71367b136
+Size (vulnogram-1.0.5.tar.gz) = 479928 bytes
