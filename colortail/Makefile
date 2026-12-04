@@ -15,8 +15,16 @@ USE_TOOLS=	autoconf automake autoreconf
 
 GNU_CONFIGURE=		yes
 
+INSTALLATION_DIRS=	${PKGMANDIR}/man1 share/examples/colortail
+
 pre-configure:
 	cd ${WRKSRC} && sh autogen.sh
+
+post-install:
+	${INSTALL_MAN} ${WRKSRC}/colortail.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+	cd ${WRKSRC}/example-conf/ && \
+	${INSTALL_DATA} conf.kernel conf.messages conf.secure \
+		conf.xferlog conf.daemon ${DESTDIR}${PREFIX}/share/examples/colortail
 
 .include "../../devel/libgetopt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
