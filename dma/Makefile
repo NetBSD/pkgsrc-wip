@@ -52,8 +52,8 @@ PKG_GROUPS=		${DMA_GROUP}
 MAKE_ENV+=	CONFDIR=${PKG_SYSCONFDIR}
 MAKE_ENV+=	LIBS=${LIBS:Q}
 
-MAKE_FLAGS=	"LIBEXEC=${PREFIX}/libexec"
-MAKE_FLAGS+=	"MAN=${PREFIX}/${PKGMANDIR}"
+MAKE_FLAGS=	LIBEXEC=${PREFIX}/libexec
+MAKE_FLAGS+=	MAN=${PREFIX}/${PKGMANDIR}
 # Work around upstream bug requiring gmake when BSD make is documented
 # to work; delete when updating to a release with
 # https://github.com/corecode/dma/pull/170.
