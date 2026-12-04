@@ -6089,6 +6089,7 @@ SUBDIR+=	vpnc
 SUBDIR+=	vpr
 SUBDIR+=	vscode
 SUBDIR+=	vsearch
+SUBDIR+=	vulnogram
 SUBDIR+=	w3c-httpd
 SUBDIR+=	wabt
 SUBDIR+=	wackamole
