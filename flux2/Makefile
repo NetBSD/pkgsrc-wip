@@ -14,7 +14,7 @@ USE_TOOLS+=	bash gmake
 
 TOOL_DEPENDS+=	kustomize-[0-9]*:../../wip/kustomize
 
-GO_BUILD_PATTERN+=	-ldflags ' \
+GOFLAGS+=		-ldflags ' \
 			-X main.VERSION=${PKGVERSION_NOREV}'
 GO_BUILD_PATTERN+=	./cmd/flux
 
