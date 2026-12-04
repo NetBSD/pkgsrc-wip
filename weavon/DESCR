@@ -1,0 +1,5 @@
+Fast Rust drop-in replacement for Pandoc 3.13.
+
+Weavon converts Markdown, HTML, Word, LaTeX, and other document
+formats. Run it as pandoc to use your existing scripts and filters
+in Pandoc 3.13 compatibility mode.

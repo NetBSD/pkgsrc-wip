@@ -1,0 +1,41 @@
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-Wl,-R<sysroot>/lib/libatomic" "-Wl,-L<sysroot>/lib/libatomic" "-m64" "/tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/rustci3jomq/symbols.o" "<2 object files omitted>" "-Wl,--as-needed" "-Wl,-Bst
+atic" "/tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/{libweavon_cli-15cc7583b5897a84,libweavon_server-b4a82dbcc5a21b99,libweavon_lua-b8dc30723da52b64,libmlua-6ae6129670776e8d,libmlua_sys-4f17abff2c70b8ce,libpark
+ing_lot-bc835dc79fa8dcab,libparking_lot_core-74d709a05871184f,libsmallvec-93f551697c0de91a,liblock_api-6ff8160a4511c900,libscopeguard-11eb92e0c01f601f,librustc_hash-0227ee5160a1df31,libeither-8953e704db716ad5,libnum_tra
+its-cdb9cf8f3c0779f3,libbstr-3506afc8f038fe14,libmemchr-15d7c511662d0014,libweavon_wasm_filter-2609150424d3f976,libweavon-44f5074c03e5e554,libweavon_office-e4de2f3b63687566,libweavon_tail_writers-caa70b08d3c882f5,libwea
+von_light-877f1981686be650,libweavon_djot-e04a547eff2a1d3b,libweavon_ipynb-8aafeb8fbfb46d95,libweavon_asciidoc-1f71462ef5661b3a,libweavon_pod-3c39001824cf9580,libweavon_tabular-23eba5493073e99f,libweavon_roff-6d90dd1cf3
+fbf156,libweavon_typst-7b9f2e2c54ab0270,libweavon_epub-4ade8a51a3158205,libweavon_xmlformats-5f0e068dd7fc13bb,libweavon_wiki-63601dbe4a4d2c6c,libweavon_rtf-f3f504fceb987a64,libweavon_org-ed686ae95b99083a,libweavon_rst-0
+2647191ed3f0061,libweavon_odt-9914451f33a94a9b,libweavon_docx-18dd7ea866013b60,libweavon_commonmark-598f3ddbb78f7dae,libweavon_html_reader-78e111a8d5bd9f7e,libweavon_markdown-2d14ed9920ec712f,libweavon_pdf-e79df69b2407c
+97d,libweavon_embed-e393a25dbfa8fec4,libweavon_bibtex-564463571732245b,libweavon_latex-527550311df866b9,libweavon_vector-b9fdbcf84d6828b7,libweavon_tagsoup-58f112c5ddfd4c86,libweavon_font-a5873bbc0ee3220e,libunicode_lin
+ebreak-c5317e20ed820081,libunicode_bidi-35bbb53e7dffa462,libweavon_archive-fe59f8f8f7a4da8b,libweavon_latex_reader-6f191ff9d5d214ab,libweavon_citeproc-557c5ad1987bb0b0,libweavon_markdown_writer-bd7a8289fc1a02b5,libweavo
+n_html-37afb1061d1efdc5,libweavon_math-c0b6a15a705afabd,libweavon_highlight-c9292fa3c177d588,libweavon_native-d643759d9d6ce83d,libweavon_yaml-2f2edf3807932f77,libweavon_core-6fdbe58e0d763c1f,libweavon_data-e6568ea67aa82
+104,libflate2-2e70766f0c210f11,libzlib_rs-6834e1bfb9665b93,libweavon_templates-fddfe4ec6b4f7b29,libweavon_layout-d0e4c6822031d3ac,libnix-3b23ca16d97796d1,libbitflags-3ed25ae034e8582e,liblibc-44544ee3d0605f8f,libweavon_a
+st-181f06a736418f16,libcompact_str-13791382556366b8,libzmij-69ddbbf7f01d195d,libitoa-9619eddc7be79363,libcfg_if-a53fee8d0d93c056,libstatic_assertions-deec711554a46018,libcastaway-ce76f9f75adec9fa}.rlib" "<sysroot>/lib/r
+ustlib/x86_64-unknown-netbsd/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide
+-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lutil" "-lrt" "-lutil" "-lexecinfo" "-lexecinfo" "-lpthread" "-lrt" "-lgcc_s" "-lut
+il" "-lc" "-lm" "-lrt" "-lpthread" "-lutil" "-lrt" "-lutil" "-lexecinfo" "-L" "/tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/rustci3jomq/raw-dylibs" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/tmp/wip/weavo
+n/work/weavon-0.2.0/target/release/build/weavon-lua-5d8db62357ac9190/out" "-o" "/tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/weavon-317cff36b2e87e6c" "-Wl,--gc-sections" "-pie" "-Wl,-z,relro,-z,now" "-Wl,-O1" "
+-Wl,--strip-debug" "-Wl,-R<sysroot>/lib"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: ld: /tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/libmlua-6ae6129670776e8d.rlib(mlua-6ae6129670776e8d.mlua.716502d27e57ea39-cgu.07.rcgu.o):(.data.rel.ro..Lanon.f69fa108e75cf93f6e7fc8410a6847b1.11+0x10)
+: undefined reference to `luaL_openlibs'
+          ld: /tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/libmlua-6ae6129670776e8d.rlib(mlua-6ae6129670776e8d.mlua.716502d27e57ea39-cgu.01.rcgu.o): in function `<mlua::state::raw::RawLua>::new':
+          mlua.716502d27e57ea39-cgu.01:(.text._RNvMs_NtNtCs9JAZyn3uSRF_4mlua5state3rawNtB4_6RawLua3new+0x84): undefined reference to `luaopen_base'
+          ld: /tmp/wip/weavon/work/weavon-0.2.0/target/release/deps/libmlua-6ae6129670776e8d.rlib(mlua-6ae6129670776e8d.mlua.716502d27e57ea39-cgu.01.rcgu.o): in function `mlua::state::raw::load_std_libs':
+          mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x28): undefined reference to `luaopen_coroutine'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x8d): undefined reference to `luaopen_table'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0xf2): undefined reference to `luaopen_io'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x157): undefined reference to `luaopen_os'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x1bc): undefined reference to `luaopen_string'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x221): undefined reference to `luaopen_utf8'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x285): undefined reference to `luaopen_math'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x2f0): undefined reference to `luaopen_package'
+          ld: mlua.716502d27e57ea39-cgu.01:(.text._RNvNtNtCs9JAZyn3uSRF_4mlua5state3raw13load_std_libs.llvm.11389575201822219967+0x353): undefined reference to `luaopen_debug'
+
+  = note: some `extern` functions couldn't be found; some native libraries may need to be installed or have their path specified
+  = note: use the `-l` flag to specify native libraries to link
+  = note: use the `cargo:rustc-link-lib` directive to specify the native libraries to link with Cargo (see https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-link-lib)
+
+
+https://github.com/weavon/weavon/issues/2

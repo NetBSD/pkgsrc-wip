@@ -6110,6 +6110,7 @@ SUBDIR+=	watchman
 SUBDIR+=	wayvnc
 SUBDIR+=	wcstools
 SUBDIR+=	weave
+SUBDIR+=	weavon
 SUBDIR+=	web-mode
 SUBDIR+=	webbrowser
 SUBDIR+=	webcleaner
