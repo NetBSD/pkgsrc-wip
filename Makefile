@@ -6125,6 +6125,7 @@ SUBDIR+=	whisper.cpp
 SUBDIR+=	why
 SUBDIR+=	wicd
 SUBDIR+=	widelands
+SUBDIR+=	wikiman
 SUBDIR+=	will-it-scale-git
 SUBDIR+=	wine
 SUBDIR+=	wine-wow64
