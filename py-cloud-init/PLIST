@@ -43,6 +43,7 @@ etc/cloud/templates/ntp.conf.cloudlinux.tmpl
 etc/cloud/templates/ntp.conf.debian.tmpl
 etc/cloud/templates/ntp.conf.fedora.tmpl
 etc/cloud/templates/ntp.conf.freebsd.tmpl
+etc/cloud/templates/ntp.conf.netbsd.tmpl
 etc/cloud/templates/ntp.conf.opensuse.tmpl
 etc/cloud/templates/ntp.conf.photon.tmpl
 etc/cloud/templates/ntp.conf.rhel.tmpl

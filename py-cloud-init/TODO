@@ -4,6 +4,12 @@ Ref.
 Make cloudinitlocal run before NETWORKING, find out why that breaks
 OpenStack/ConfigDrive, and then fix it.
 
+Add ssh config as a local cloud.cfg file.
+
+Check the paths. Move /var/lib/cloud to /var/db/cloud. Check for /etc
+instead of /usr/pkg/etc. Check for /usr/lib instead of
+/usr/pkg/libexec.
+
 Cloud Config modules to check:
  * SSH
  * Users and Groups
@@ -25,9 +31,6 @@ Install rc.d scripts that implement the following stages.
   Network: cloudinit.tmpl
   Config: cloudconfig.tmpl
   Final: cloudfinal.tmpl
-Currently we install the custom NetBSD install scripts that come with
-cloud-init but cloudinitlocal doesn't work, so look at what the
-template provides and decide what to do about all the breakage.
 
 Create DMI test cases for NetBSD.
 
@@ -36,12 +39,6 @@ Find out why EC2 instance data isn't being cached / stored.
 Find out if I need to alter /run/... to /var/run/... in
 settings.py. Maybe just having it set correctly in cloud.cfg is good
 enough?
-
-Move /var/lib/cloud to /var/db/cloud.
-
-Re-disable ssh-keygen by default.
-
-Make sure that this package is doing something actually useful.
 
 Review the Makefile and move the meson options into options.mk.
 

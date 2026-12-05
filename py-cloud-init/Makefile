@@ -34,7 +34,6 @@ MESON_ARGS+=	-Dbash_completion=false
 # We can't install wrong system templates if we don't install any
 # system templates.
 # MESON_ARGS+=	-Ddistro_templates=chef_client.rb.tmpl,resolv.conf.tmpl,timesyncd.conf.tmpl
-MESON_ARGS+=	-Ddisable_sshd_keygen=true
 MESON_ARGS+=	-Ddownstream_version=${PKGVERSION}
 
 REPLACE_PYTHON=	scripts/cloud-id scripts/cloud-init

@@ -1,0 +1,17 @@
+$NetBSD$
+
+--- sysvinit/netbsd/cloudinitlocal.tmpl.orig	2026-07-27 14:56:24.000000000 +0000
++++ sysvinit/netbsd/cloudinitlocal.tmpl
+@@ -6,10 +6,9 @@ That makes it easy for image builders to create images
+ ``cloudinitlocal`` purposefully does not depend on ``dsidentify``.
+ That makes it easy for image builders to create images without ``dsidentify``.
+ #}
+-# REQUIRE: NETWORKING
++# REQUIRE: CRITLOCALMOUNTED
++# BEFORE: network
+ 
+-# After NETWORKING because we don't want staticroute to wipe
+-# the route set by the DHCP client toward the meta-data server.
+ $_rc_subr_loaded . /etc/rc.subr
+ 
+ name="cloudinitlocal"

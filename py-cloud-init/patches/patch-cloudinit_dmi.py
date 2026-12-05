@@ -38,7 +38,7 @@ $NetBSD$
      ),
      "baseboard-serial-number": KernelNames(
 -        "board_serial", "smbios.planar.serial", None
-+        "board_serial", "smbios.planar.serial", None, None
++        "board_serial", "smbios.planar.serial", None, MD+"board-serial"
      ),
      "baseboard-version": KernelNames(
 -        "board_version", "smbios.planar.version", None
@@ -66,7 +66,7 @@ $NetBSD$
      ),
      "chassis-serial-number": KernelNames(
 -        "chassis_serial", "smbios.chassis.serial", "hw.uuid"
-+        "chassis_serial", "smbios.chassis.serial", "hw.uuid", None
++        "chassis_serial", "smbios.chassis.serial", "hw.uuid", MD+"chassis-serial"
      ),
      "chassis-version": KernelNames(
 -        "chassis_version", "smbios.chassis.version", None
@@ -82,11 +82,11 @@ $NetBSD$
      ),
      "system-serial-number": KernelNames(
 -        "product_serial", "smbios.system.serial", "hw.uuid"
-+        "product_serial", "smbios.system.serial", "hw.uuid", None
++        "product_serial", "smbios.system.serial", "hw.uuid", MD+"system-serial"
      ),
      "system-uuid": KernelNames(
 -        "product_uuid", "smbios.system.uuid", "hw.uuid"
-+        "product_uuid", "smbios.system.uuid", "hw.uuid", None
++        "product_uuid", "smbios.system.uuid", "hw.uuid", MD+"system-uuid"
      ),
      "system-version": KernelNames(
 -        "product_version", "smbios.system.version", None
@@ -110,7 +110,7 @@ $NetBSD$
  
      try:
 -        cmd = ["sysctl", "-qn", kmap.openbsd]
-+        cmd = ["sysctl", "-qn", key]
++        cmd = ["sysctl", "-n", key]
          result = subp.subp(cmd).stdout.strip()
 -        LOG.debug("sysctl returned '%s' for '%s'", result, kmap.openbsd)
 +        LOG.debug("sysctl returned '%s' for '%s'", result, key)
