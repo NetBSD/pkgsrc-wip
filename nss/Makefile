@@ -129,7 +129,6 @@ MAKE_ENV+=	NSS_USE_SYSTEM_SQLITE=1
 MAKE_ENV+=	ZLIB_LIBS="${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.zlib}/lib -L${BUILDLINK_PREFIX.zlib}/lib -lz"
 MAKE_ENV+=	USE_SYSTEM_ZLIB=1
 MAKE_ENV+=	EXTRA_SHARED_LIBS="${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.nspr}/lib/nspr ${COMPILER_RPATH_FLAG}${PREFIX}/lib/nss -L${BUILDLINK_PREFIX.nspr}/lib/nspr -lplc4 -lplds4 -lnspr4 "${LDFLAGS:Q}
-MAKE_ENV+=	NSS_DISABLE_GTESTS=yes
 MAKE_ENV+=	NSS_ENABLE_TLS_1_3=1
 .include "../../mk/compiler.mk"
 .if ${CC_VERSION:Mgcc-4.[0-7]*}
@@ -166,8 +165,6 @@ INSTALL_CMDS+=		certutil cmsutil crlutil derdump makepqg \
 			ssltap strsclnt symkeyutil vfychain vfyserv
 
 post-extract:
-	find ${WRKSRC} -type f | xargs ${CHMOD} 644
-	find ${WRKSRC} -type d | xargs ${CHMOD} 755
 	${CP} ${WRKSRC}/nss/pkg/pkg-config/nss.pc.in ${WRKSRC}/nss.pc
 	${CP} ${WRKSRC}/nss/pkg/pkg-config/nss-config.in ${WRKSRC}/nss-config
 
@@ -181,28 +178,27 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/dist/*_OPT.OBJ/bin/${cmd} ${DESTDIR}${PREFIX}/bin
 .endfor
 
+REPLACE_BASH+=	nss/tests/*/*.sh
+REPLACE_BASH+=	nss/tests/*/*/*.sh
+
 # needed if host is not in DNS
 TEST_ENV+=	HOST=localhost DOMSUF=localdomain
 # adapt for your system, subdirectory of '${WRKSRC}/dist'
 TEST_ENV+=	OBJDIR=NetBSD11.99.11_64_OPT.OBJ
-# as of 3.135
+# as of 3.135 (full run: around 60 minutes)
 # Tests summary:
 # --------------
-# Passed:             6073
+# Passed:             28864
 # Failed:             0
 # Failed with core:   0
 # ASan failures:      0
 # UBSan failures:     0
-# Unknown status:     13
-# TinderboxPrint:Unknown: 13
+# Dangling pointers:  0
+# Unknown status:     3
+# TinderboxPrint:Unknown: 3
 #
-# These tests usually failed:
-# Failed tests:
-#   - STANDARD/ssl
-#   - STANDARD/ssl_gtests
-# and sometimes hung completely, so they have been disabled for now,
-# see patch-nss_tests_all.sh.
-# TODO: fix them.
+# The 3 "Unknown" are gtest binaries that are not built
+# (softoken_static_gtest, sysinit_gtest, mozpkix_gtest).
 
 do-test:
 	cd ${WRKSRC}/nss/tests && ${SETENV} ${TEST_ENV} bash ./all.sh

@@ -136,6 +136,7 @@ lib/nss/libnssckbi-testlib.so
 lib/nss/libnssckbi.so
 lib/nss/libnssdbm3.so
 lib/nss/libnssutil3.so
+lib/nss/libpkcs11testmodule.so
 lib/nss/libsmime3.so
 lib/nss/libsoftokn3.so
 lib/nss/libssl3.so
