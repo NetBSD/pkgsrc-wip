@@ -1,10 +1,10 @@
 $NetBSD$
 
-BLAKE2s (freetds-1.5.22.tar.bz2) = a784bc649d8b3172b34786b993e08354832c4c24ebab2286258d6c7b6a89e74b
-SHA512 (freetds-1.5.22.tar.bz2) = ffc8c0b22175c4579e98dda15865884dfb65354a20d229f1071f3ab0cc1c7de2514eef79336edc2aa510c2554f15d697fbfd583c61ebc3325873e0d5f50f4941
-Size (freetds-1.5.22.tar.bz2) = 3923670 bytes
+BLAKE2s (freetds-1.6.tar.bz2) = 90626c9d1f9eee6ce64d70c3193f0f3c8335fc343c7d612a5a569a5bb158c8ed
+SHA512 (freetds-1.6.tar.bz2) = 1ac46147f405ef2c4dafd7748a826c02f0e1634ccaf2d11eda7a8f1d94f0be2e74cb18f3c4c4e49aa56c1e0c59f7177bec570c275a1e09de6d9036a877c8313c
+Size (freetds-1.6.tar.bz2) = 4117808 bytes
 SHA1 (patch-doc__Makefile_in) = 5bd412133f6d81a09a004adc463c3491f41a6cea
 SHA1 (patch-include_freetds_thread.h) = 3723f3a8aed8f2932ec382d8937a2a7a6b19d222
 SHA1 (patch-src_apps_Makefile.in) = 0826569571ff16473964f8651bbdeae27f496842
-SHA1 (patch-src_tds_gssapi.c) = 9adc4084c2e6e47a2dccb4bf2c0d4eae84b5f500
+SHA1 (patch-src_tds_login.c) = 5b4e573cdc8f519c7b997b8c3a5e047833fc3d1b
 SHA1 (patch-src_tds_tls.c) = 015c2637a84a44b11cc11ba5685d90f1c5a4739f
