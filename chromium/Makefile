@@ -307,9 +307,10 @@ PKG_CXX=		clang++
 .if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 110000
 # gn bootstrap uses system stdlib, but on NetBSD-10
 # gcc10 lacks <expected>
-TOOL_DEPENDS+=		gcc12-[0-9]*:../../lang/gcc12
-GN_LIBSTDCXX=		${PREFIX}/gcc12
-GN_CXXFLAGS=		-nostdinc++ -isystem ${GN_LIBSTDCXX}/include/c++
+BUILDLINK_DEPMETHOD.gcc12=	build
+.include "../../lang/gcc12/buildlink3.mk"
+GN_LIBSTDCXX=		${BUILDLINK_PREFIX.gcc12}/gcc12
+GN_CXXFLAGS=		-fPIE -nostdinc++ -isystem ${GN_LIBSTDCXX}/include/c++
 GN_CXXFLAGS+=		-isystem ${GN_LIBSTDCXX}/include/c++/${MACHINE_GNU_PLATFORM}
 GN_BOOTSTRAP_ENV+=	CXX=${BUILDLINK_PREFIX.clang}/bin/clang++
 GN_BOOTSTRAP_ENV+=	CXXFLAGS="${GN_CXXFLAGS}"
