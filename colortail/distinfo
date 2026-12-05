@@ -1,6 +1,0 @@
-$NetBSD: distinfo,v 1.11 2021/10/26 10:59:00 nia Exp $
-
-BLAKE2s (colortail-0.3.5.tar.gz) = 1a535b7c37e56f6edde38f3e56a97a477bf3f2fab05a9a468ca2fd9b595c5c2f
-SHA512 (colortail-0.3.5.tar.gz) = 6415074d1448b7adc8f910090e730f7a61d76d9de5ee1cb281a787b638a8a8049fe8f466949dfdf17e4801dadd33a15a23dc490b753ef873d0a720969d5d1965
-Size (colortail-0.3.5.tar.gz) = 60288 bytes
-SHA1 (patch-ac) = 55f05e5642a7f9bf619554ec667fe7aaac9e2c58

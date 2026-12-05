@@ -1,8 +1,0 @@
-colortail: Update to version 0.3.5
-
-Print error messages to stderr by Tilman Keskinöz
-Fix memory leaks and Valgrind warnings by https://github.com/benkibbey
-Improve detection of file truncation due to log rotation by https://github.com/benkibbey
-Fix ./autogen.sh on macOS by https://github.com/bfontaine
-Avoid emitting excessive color sequences by https://github.com/DrOwl
-Output ansi reset code when the program is interrupted by https://github.com/epinter
