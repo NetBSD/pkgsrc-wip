@@ -11,6 +11,9 @@ ${PYSITELIB}/netbsd_hghooks/_version.pyo
 ${PYSITELIB}/netbsd_hghooks/aclbranchpat.py
 ${PYSITELIB}/netbsd_hghooks/aclbranchpat.pyc
 ${PYSITELIB}/netbsd_hghooks/aclbranchpat.pyo
+${PYSITELIB}/netbsd_hghooks/aclcase.py
+${PYSITELIB}/netbsd_hghooks/aclcase.pyc
+${PYSITELIB}/netbsd_hghooks/aclcase.pyo
 ${PYSITELIB}/netbsd_hghooks/commitlint.py
 ${PYSITELIB}/netbsd_hghooks/commitlint.pyc
 ${PYSITELIB}/netbsd_hghooks/commitlint.pyo
@@ -38,11 +41,15 @@ ${PYSITELIB}/netbsd_hghooks/reject_normcasecollision.pyo
 ${PYSITELIB}/netbsd_hghooks/require_user_login.py
 ${PYSITELIB}/netbsd_hghooks/require_user_login.pyc
 ${PYSITELIB}/netbsd_hghooks/require_user_login.pyo
+${PYSITELIB}/netbsd_hghooks/sizelimit.py
+${PYSITELIB}/netbsd_hghooks/sizelimit.pyc
+${PYSITELIB}/netbsd_hghooks/sizelimit.pyo
 ${PYSITELIB}/netbsd_hghooks/validdate.py
 ${PYSITELIB}/netbsd_hghooks/validdate.pyc
 ${PYSITELIB}/netbsd_hghooks/validdate.pyo
 bin/build-clonebundles
 bin/cvsmirror
+bin/hg-deploy
 bin/git-cvsmirror
 bin/github-mirror
 bin/syncd

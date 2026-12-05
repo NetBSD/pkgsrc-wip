@@ -1,10 +1,10 @@
 #	$NetBSD$
 
-DISTNAME=	tnfrepo-0.0a20250823.dev154
+DISTNAME=	tnfrepo-0.0a20250823.dev166
 PKGNAME=	${DISTNAME}
 CATEGORIES=	sysutils
 HG_REPO=	https://hg.mumble.net/campbell/tnfrepo
-HG_TAG=		5e1f564ebef7fc16a2050e7157413cd75eef6440
+HG_TAG=		43dda8341a1a1429ba2fdf25336024b317ae863b
 
 MAINTAINER=	riastradh@NetBSD.org
 HOMEPAGE=	https://hg.mumble.net/campbell/tnfrepo
@@ -13,11 +13,11 @@ LICENSE=	2-clause-bsd AND gnu-gpl-v2
 
 TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.12.0:../../devel/py-flit_core
 
-DEPENDS+=	${PYPKGPREFIX}-hg-evolve>=11.1.4:../../devel/py-hg-evolve
-DEPENDS+=	${PYPKGPREFIX}-mercurial>=6.9:../../devel/py-mercurial
-DEPENDS+=	git-base>=2.47.1:../../devel/git-base
+DEPENDS+=	${PYPKGPREFIX}-hg-evolve>=12.0.0:../../devel/py-hg-evolve
+DEPENDS+=	${PYPKGPREFIX}-mercurial>=7.2.6:../../devel/py-mercurial
+DEPENDS+=	git-base>=2.56.1:../../devel/git-base
 DEPENDS+=	git-cinnabar>=0.7.0beta1:../../devel/git-cinnabar
-DEPENDS+=	git-perlscripts>=2.47.1:../../devel/git-perlscripts
+DEPENDS+=	git-perlscripts>=2.56.1:../../devel/git-perlscripts
 DEPENDS+=	rsync>0:../../net/rsync
 
 # For anonymous server -- consider splitting into a separate
