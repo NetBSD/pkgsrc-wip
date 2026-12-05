@@ -1,22 +1,10 @@
-croc: Update to version 11.6.8
+croc: Update to version 11.6.9
 
 What's Changed
-fix: restore Disco builds and expand temporary storage limits by @schollz in #1461
-feat: update web and word list by @schollz in #1462
-fix: accept symlink targets with leading .. inside the receive directory by @pcbeingused33 in #1460
-feat: improve symlinks #1459 by @schollz in #1463
-fix: make symlink creation failure test portable by @schollz in #1468
-fix: correct Windows symlink regression fixtures by @schollz in #1469
-fix: refine browser transfer layout and typography by @schollz in #1470
-feat: add sas by @schollz in #1467
-docs: clarify security guide and simplify blog bylines by @schollz in #1471
-fix: confirm relay admission before forwarding peer data by @schollz in #1474
-test: disable background update checks in stored SAS validation by @schollz in #1475
-symlink: accept absolute targets and carry symlinks through --zip by @Allen-ux-dev in #1472
-fix: restore remembered no-compress send option by @pcbeingused33 in #1476
-fix: ignore trailing start without count in ChunkRangesToChunks by @adityajai119 in #1477
-fix: restore remembered receive stdout, ask, confirm, and quiet by @pcbeingused33 in #1479
-fix: correct GetDiskFreeSpaceExW output order on Windows by @adityajai119 in #1478
-fix: name the --zip archive after the folder when sending . or .. by @imeerkhurram in #1480
-chore(deps): update Go dependencies by @schollz in #1481
+chore: add fyra stack relay by @addidotlol in #1482
+fix: restore remembered zip option for sends by @pcbeingused33 in #1483
+fix: restore remembered upload limit for sends by @pcbeingused33 in #1484
+fix: update tests for current public relay pool by @schollz in #1485
+docs: document relay room and join limit options by @kayaal34 in #1486
+chore: update dependencies by @schollz in #1488
 
