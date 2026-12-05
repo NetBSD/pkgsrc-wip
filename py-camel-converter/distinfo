@@ -1,5 +1,5 @@
 $NetBSD$
 
-BLAKE2s (camel_converter-5.1.0.tar.gz) = 0922da86c97081a027890033712cdf93cc912c8b54f01928a655096d34d020a4
-SHA512 (camel_converter-5.1.0.tar.gz) = 3715ec291c5dc0ea2c787df8364fa057231d36475fb6ccab7b2a7e75ebebd355fd9b301a35b373fd9323e90aed4664140c43463cd125ecc39d9afddf2428fbdd
-Size (camel_converter-5.1.0.tar.gz) = 71481 bytes
+BLAKE2s (camel_converter-6.0.2.tar.gz) = b29b85460be053528533ade9f6aed0d80e0b0c0839a33169d1bb2ea6847ffbb5
+SHA512 (camel_converter-6.0.2.tar.gz) = 04e91b9202c2b71cf0d97b33143176a69a2c67435e6adfa46cabce622c0120725f4bdb6d24087ba8925760b6ec007292429b59262d87bb1c022105f8545acfd0
+Size (camel_converter-6.0.2.tar.gz) = 47843 bytes

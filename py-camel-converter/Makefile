@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	camel_converter-5.1.0
+DISTNAME=	camel_converter-6.0.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/camel_converter/}
