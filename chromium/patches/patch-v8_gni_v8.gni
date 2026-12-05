@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/gni/v8.gni.orig	2026-11-11 21:01:38.000000000 +0000
+--- v8/gni/v8.gni.orig	2026-11-30 23:13:45.000000000 +0000
 +++ v8/gni/v8.gni
 @@ -364,7 +364,7 @@ is_drumbrake_supported =
      (v8_current_cpu == "x64" || v8_current_cpu == "arm64" ||

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/browser_process_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/browser_process_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/browser_process_impl.cc
 @@ -276,7 +276,7 @@ void OnLocalStatePrefsLoaded();
  #include "components/enterprise/browser/controller/chrome_browser_cloud_management_controller.h"

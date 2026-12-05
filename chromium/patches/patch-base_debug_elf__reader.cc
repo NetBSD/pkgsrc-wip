@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/debug/elf_reader.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/debug/elf_reader.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/debug/elf_reader.cc
 @@ -45,6 +45,10 @@ constexpr char kGnuNoteName[] = "GNU";
  // Support up to 32 bytes (for blake3 & SHA256).

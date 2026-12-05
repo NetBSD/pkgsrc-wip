@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/network/url_request_context_builder_mojo.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- services/network/url_request_context_builder_mojo.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ services/network/url_request_context_builder_mojo.cc
 @@ -19,7 +19,7 @@
  #elif BUILDFLAG(IS_MAC)

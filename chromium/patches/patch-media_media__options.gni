@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/media_options.gni.orig	2026-11-11 21:01:38.000000000 +0000
+--- media/media_options.gni.orig	2026-11-30 23:13:45.000000000 +0000
 +++ media/media_options.gni
 @@ -217,12 +217,18 @@ declare_args() {
    # Enables runtime selection of ALSA library for audio.

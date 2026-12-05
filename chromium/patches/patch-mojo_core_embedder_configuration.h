@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- mojo/core/embedder/configuration.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- mojo/core/embedder/configuration.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ mojo/core/embedder/configuration.h
 @@ -30,7 +30,7 @@ struct Configuration {
    // objects.

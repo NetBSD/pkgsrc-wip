@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/feature_engagement/public/feature_configurations.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/feature_engagement/public/feature_configurations.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/feature_engagement/public/feature_configurations.cc
 @@ -106,7 +106,7 @@ std::optional<FeatureConfig> CreateNewUs
  std::optional<FeatureConfig> GetClientSideFeatureConfig(

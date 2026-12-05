@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/browser_commands.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/browser_commands.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/browser_commands.cc
 @@ -280,7 +280,7 @@
  #include "chrome/browser/ui/views/contextual_tasks/contextual_tasks_close_button_controller.h"

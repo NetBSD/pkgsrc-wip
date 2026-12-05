@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/angle/src/libANGLE/Display.cpp.orig	2026-11-11 21:01:38.000000000 +0000
+--- third_party/angle/src/libANGLE/Display.cpp.orig	2026-11-30 23:13:45.000000000 +0000
 +++ third_party/angle/src/libANGLE/Display.cpp
 @@ -73,7 +73,7 @@
  #        include "libANGLE/renderer/gl/wgl/DisplayWGL.h"

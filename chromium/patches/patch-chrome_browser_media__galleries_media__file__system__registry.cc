@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/media_galleries/media_file_system_registry.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/media_galleries/media_file_system_registry.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/media_galleries/media_file_system_registry.cc
 @@ -579,7 +579,12 @@ class MediaFileSystemRegistry::MediaFile
  // Constructor in 'private' section because depends on private class definition.

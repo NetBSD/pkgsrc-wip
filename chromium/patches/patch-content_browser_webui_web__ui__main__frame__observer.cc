@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/webui/web_ui_main_frame_observer.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/webui/web_ui_main_frame_observer.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/webui/web_ui_main_frame_observer.cc
 @@ -39,7 +39,7 @@ namespace {
  bool IsWebUIJavaScriptErrorReportingSupported() {

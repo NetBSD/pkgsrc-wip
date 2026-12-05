@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/send_tab_to_self/send_tab_to_self_bubble_controller.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/views/send_tab_to_self/send_tab_to_self_bubble_controller.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/views/send_tab_to_self/send_tab_to_self_bubble_controller.cc
 @@ -44,7 +44,7 @@
  #include "ui/events/event.h"

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/web_applications/app_browser_controller.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/web_applications/app_browser_controller.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/web_applications/app_browser_controller.cc
 @@ -597,7 +597,7 @@ std::u16string AppBrowserController::Get
    // web bundle. The flash text is not needed on platforms that already display

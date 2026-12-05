@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/events/event.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/events/event.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/events/event.cc
 @@ -408,7 +408,7 @@ std::string LocatedEvent::ToString() con
  MouseEvent::MouseEvent(const PlatformEvent& native_event)

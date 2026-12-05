@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/BUILD.gn.orig	2026-11-11 21:01:38.000000000 +0000
+--- v8/BUILD.gn.orig	2026-11-30 23:13:45.000000000 +0000
 +++ v8/BUILD.gn
 @@ -1151,6 +1151,9 @@ external_v8_defines = [
    "V8_TARGET_OS_MACOS",

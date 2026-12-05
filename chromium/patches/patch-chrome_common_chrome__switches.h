@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/chrome_switches.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/common/chrome_switches.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/common/chrome_switches.h
 @@ -1053,7 +1053,7 @@ inline constexpr char kDebugPrint[] = "d
  #endif

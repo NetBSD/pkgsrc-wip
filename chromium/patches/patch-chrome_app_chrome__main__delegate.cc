@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/app/chrome_main_delegate.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/app/chrome_main_delegate.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/app/chrome_main_delegate.cc
 @@ -95,7 +95,7 @@
  #include "ui/webui/buildflags.h"

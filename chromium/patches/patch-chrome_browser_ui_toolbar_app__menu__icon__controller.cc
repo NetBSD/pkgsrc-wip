@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/toolbar/app_menu_icon_controller.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/toolbar/app_menu_icon_controller.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/toolbar/app_menu_icon_controller.cc
 @@ -22,7 +22,7 @@
  #include "ui/gfx/paint_vector_icon.h"

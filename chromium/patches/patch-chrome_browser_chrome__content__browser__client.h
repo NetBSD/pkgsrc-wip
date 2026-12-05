@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/chrome_content_browser_client.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/chrome_content_browser_client.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/chrome_content_browser_client.h
 @@ -583,7 +583,7 @@ class ChromeContentBrowserClient : publi
        const GURL& site_url) override;

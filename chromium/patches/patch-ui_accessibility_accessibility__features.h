@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/accessibility/accessibility_features.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/accessibility/accessibility_features.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/accessibility/accessibility_features.h
 @@ -391,7 +391,7 @@ AX_BASE_EXPORT BASE_DECLARE_FEATURE(kMac
  AX_BASE_EXPORT bool IsMacAccessibilityTextOperationEnabled();

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/download/download_file_picker.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/download/download_file_picker.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/download/download_file_picker.cc
 @@ -20,12 +20,12 @@
  #include "ui/display/types/display_constants.h"

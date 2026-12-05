@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/memory/reentrancy_guard.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/memory/reentrancy_guard.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/memory/reentrancy_guard.cc
 @@ -9,7 +9,7 @@
  

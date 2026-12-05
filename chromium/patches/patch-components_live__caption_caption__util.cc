@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/live_caption/caption_util.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/live_caption/caption_util.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/live_caption/caption_util.cc
 @@ -142,7 +142,7 @@ bool IsHeadlessCaptionFeatureSupported()
  std::string GetCaptionSettingsUrl() {

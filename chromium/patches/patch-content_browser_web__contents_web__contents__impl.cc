@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/web_contents/web_contents_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/web_contents/web_contents_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/web_contents/web_contents_impl.cc
 @@ -1462,7 +1462,7 @@ WebContentsImpl::WebContentsImpl(Browser
    renderer_preferences_.caret_blink_interval =

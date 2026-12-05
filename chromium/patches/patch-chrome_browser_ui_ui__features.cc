@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/ui_features.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/ui_features.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/ui_features.cc
 @@ -56,7 +56,7 @@ BASE_FEATURE(kInfoBarQueuedCountPill, ba
  BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,

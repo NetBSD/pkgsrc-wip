@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/network/url_request_context_builder_mojo.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- services/network/url_request_context_builder_mojo.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ services/network/url_request_context_builder_mojo.h
 @@ -14,7 +14,7 @@
  #include "services/network/url_request_context_owner.h"

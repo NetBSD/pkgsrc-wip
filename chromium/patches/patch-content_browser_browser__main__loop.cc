@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/browser_main_loop.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/browser_main_loop.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/browser_main_loop.cc
 @@ -264,6 +264,12 @@
  #include "mojo/public/cpp/bindings/lib/test_random_mojo_delays.h"

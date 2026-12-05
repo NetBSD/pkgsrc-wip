@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/device/hid/hid_service_freebsd.cc.orig	2026-11-19 14:17:18.348098042 +0000
+--- services/device/hid/hid_service_freebsd.cc.orig	2026-12-05 17:47:20.974060289 +0000
 +++ services/device/hid/hid_service_freebsd.cc
 @@ -0,0 +1,394 @@
 +// Copyright 2014 The Chromium Authors. All rights reserved.

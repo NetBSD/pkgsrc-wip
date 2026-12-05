@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/protocol/webrtc_transport.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- remoting/protocol/webrtc_transport.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ remoting/protocol/webrtc_transport.cc
 @@ -1211,7 +1211,7 @@ void WebrtcTransport::SendOffer() {
    // `recvonly` if microphone remoting is not enabled. Only Linux hosts support

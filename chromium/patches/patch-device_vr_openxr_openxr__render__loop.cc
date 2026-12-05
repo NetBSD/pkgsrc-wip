@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- device/vr/openxr/openxr_render_loop.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- device/vr/openxr/openxr_render_loop.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ device/vr/openxr/openxr_render_loop.cc
 @@ -1047,7 +1047,7 @@ void OpenXrRenderLoop::SubmitFrameDrawnI
  

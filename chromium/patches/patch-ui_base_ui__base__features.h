@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/ui_base_features.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/base/ui_base_features.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/base/ui_base_features.h
 @@ -159,7 +159,7 @@ COMPONENT_EXPORT(UI_BASE_FEATURES)
  BASE_DECLARE_FEATURE(kWaylandExternalBeginFrameSource);

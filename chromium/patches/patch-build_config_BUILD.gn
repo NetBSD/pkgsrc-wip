@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- build/config/BUILD.gn.orig	2026-11-11 21:01:38.000000000 +0000
+--- build/config/BUILD.gn.orig	2026-11-30 23:13:45.000000000 +0000
 +++ build/config/BUILD.gn
 @@ -208,6 +208,10 @@ config("default_libs") {
      # Targets should choose to explicitly link frameworks they require. Since

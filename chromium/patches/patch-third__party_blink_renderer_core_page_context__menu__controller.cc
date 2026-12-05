@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ third_party/blink/renderer/core/page/context_menu_controller.cc
 @@ -723,7 +723,7 @@ bool ContextMenuController::ShowContextM
        data.media_type = mojom::blink::ContextMenuDataMediaType::kCanvas;

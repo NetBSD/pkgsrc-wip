@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- cc/raster/gpu_raster_buffer_provider.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- cc/raster/gpu_raster_buffer_provider.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ cc/raster/gpu_raster_buffer_provider.cc
 @@ -106,7 +106,7 @@ GpuRasterBufferProvider::GpuRasterBuffer
        pending_raster_queries_(pending_raster_queries),

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- headless/lib/browser/headless_content_browser_client.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- headless/lib/browser/headless_content_browser_client.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ headless/lib/browser/headless_content_browser_client.h
 @@ -49,7 +49,7 @@ class HeadlessContentBrowserClient : pub
    CreateDevToolsManagerDelegate() override;

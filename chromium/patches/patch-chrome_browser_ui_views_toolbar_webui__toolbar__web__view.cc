@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc
 @@ -566,7 +566,7 @@ void WebUIToolbarWebView::AddedToWidget(
      if (features::IsWebUIExtensionsContainerEnabled()) {
@@ -24,7 +24,7 @@ $NetBSD$
    if (features::IsWebUIMediaButtonEnabled()) {
      return &media_control_;
    }
-@@ -1959,7 +1959,7 @@ gfx::Size WebUIToolbarWebView::ComputeLa
+@@ -1987,7 +1987,7 @@ gfx::Size WebUIToolbarWebView::ComputeLa
    button_count += features::IsWebUIAppMenuButtonEnabled();
    button_count +=
        features::IsWebUIGlicButtonEnabled() && glic_control_.IsVisible();

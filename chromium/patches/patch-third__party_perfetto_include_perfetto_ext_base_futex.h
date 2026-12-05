@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/perfetto/include/perfetto/ext/base/futex.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- third_party/perfetto/include/perfetto/ext/base/futex.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ third_party/perfetto/include/perfetto/ext/base/futex.h
 @@ -26,7 +26,8 @@
  // TODO(rsavitski): Add support for other platforms.

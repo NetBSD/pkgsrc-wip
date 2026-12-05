@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/webui_url_constants.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/common/webui_url_constants.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/common/webui_url_constants.cc
 @@ -190,7 +190,7 @@ base::span<const base::cstring_view> Chr
        kChromeUITermsHost,

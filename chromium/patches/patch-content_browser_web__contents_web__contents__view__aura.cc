@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/web_contents/web_contents_view_aura.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/web_contents/web_contents_view_aura.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/web_contents/web_contents_view_aura.cc
 @@ -190,7 +190,7 @@ class WebDragSourceAura : public content
    raw_ptr<aura::Window> window_;

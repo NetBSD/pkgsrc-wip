@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/platform_util_linux.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/platform_util_linux.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/platform_util_linux.cc
 @@ -69,7 +69,9 @@ void OnLaunchOptionsCreated(const std::s
    argv.push_back(command);

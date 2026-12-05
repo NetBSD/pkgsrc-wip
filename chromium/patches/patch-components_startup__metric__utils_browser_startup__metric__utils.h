@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/startup_metric_utils/browser/startup_metric_utils.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/startup_metric_utils/browser/startup_metric_utils.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/startup_metric_utils/browser/startup_metric_utils.h
 @@ -206,7 +206,7 @@ class COMPONENT_EXPORT(STARTUP_METRIC_UT
    // Only permit construction from within GetBrowser().

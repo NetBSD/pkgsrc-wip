@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/ui_base_switches.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/base/ui_base_switches.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/base/ui_base_switches.h
 @@ -33,13 +33,13 @@ inline constexpr char kDisableModalAnima
  inline constexpr char kShowMacOverlayBorders[] = "show-mac-overlay-borders";

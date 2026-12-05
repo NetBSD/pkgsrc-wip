@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/src/base/platform/platform-posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- v8/src/base/platform/platform-posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ v8/src/base/platform/platform-posix.cc
 @@ -77,9 +77,11 @@
  #include <sys/syscall.h>

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/speech-dispatcher/src/speechd_types.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- third_party/speech-dispatcher/src/speechd_types.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ third_party/speech-dispatcher/src/speechd_types.h
 @@ -119,4 +119,139 @@ typedef struct {
  	SPDVoice voice;

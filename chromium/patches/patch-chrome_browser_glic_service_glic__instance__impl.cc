@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/glic/service/glic_instance_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/glic/service/glic_instance_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/glic/service/glic_instance_impl.cc
 @@ -85,7 +85,7 @@
  #include "ui/base/l10n/l10n_util.h"

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/sync/sync_service_factory.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/sync/sync_service_factory.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/sync/sync_service_factory.cc
 @@ -140,7 +140,7 @@ namespace {
  tab_groups::TabGroupSyncService* GetTabGroupSyncService(Profile* profile) {

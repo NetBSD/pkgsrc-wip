@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/app_menu/action_app_menu_manager.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/views/app_menu/action_app_menu_manager.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/views/app_menu/action_app_menu_manager.cc
 @@ -40,7 +40,7 @@
  #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "chrome/browser/global_features.h"
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #endif
-@@ -552,7 +552,7 @@ void ActionAppMenuManager::AddNotificati
+@@ -567,7 +567,7 @@ void ActionAppMenuManager::AddNotificati
                  kActionUpgradeDialog,
                  {.minor_text =
                       AppMenuModel::GetUpgradeDialogSubstringText()})) {

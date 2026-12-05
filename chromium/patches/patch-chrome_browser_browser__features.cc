@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/browser_features.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/browser_features.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/browser_features.cc
 @@ -63,7 +63,7 @@ BASE_FEATURE(kCertVerificationNetworkTim
  BASE_FEATURE(kClearUserDataUponProfileDestruction,

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/session_policies_from_dict.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- remoting/host/session_policies_from_dict.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ remoting/host/session_policies_from_dict.cc
 @@ -74,7 +74,7 @@ std::optional<SessionPolicies> SessionPo
    session_policies.curtain_required =

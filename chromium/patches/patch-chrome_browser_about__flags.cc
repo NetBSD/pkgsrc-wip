@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/about_flags.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/about_flags.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/about_flags.cc
 @@ -356,13 +356,13 @@
  #include "components/stylus_handwriting/win/features.h"

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/eye_dropper/eye_dropper_aura.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/views/eye_dropper/eye_dropper_aura.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/views/eye_dropper/eye_dropper_aura.cc
 @@ -13,7 +13,7 @@
  #include "content/public/browser/web_contents.h"

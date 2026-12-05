@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- gpu/command_buffer/service/shared_image/ozone_image_backing.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- gpu/command_buffer/service/shared_image/ozone_image_backing.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ gpu/command_buffer/service/shared_image/ozone_image_backing.cc
-@@ -500,7 +500,7 @@ std::unique_ptr<VulkanImageRepresentatio
+@@ -502,7 +502,7 @@ std::unique_ptr<VulkanImageRepresentatio
      native_pixmap_handle.planes[1].offset = image_size.GetArea();
      native_pixmap_handle.planes[1].size = image_size.GetArea() / 2;
  

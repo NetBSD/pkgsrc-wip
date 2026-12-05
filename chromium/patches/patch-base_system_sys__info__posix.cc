@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/system/sys_info_posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/system/sys_info_posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/system/sys_info_posix.cc
 @@ -59,7 +59,11 @@ base::ByteSize AmountOfVirtualMemory() {
    if (result != 0) {

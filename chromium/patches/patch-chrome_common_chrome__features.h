@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/chrome_features.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/common/chrome_features.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/common/chrome_features.h
 @@ -59,7 +59,7 @@ BASE_DECLARE_FEATURE(kKeychainKeyProvide
  #endif  // BUILDFLAG(IS_MAC)

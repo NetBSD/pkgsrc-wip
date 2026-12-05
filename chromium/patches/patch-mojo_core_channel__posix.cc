@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- mojo/core/channel_posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- mojo/core/channel_posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ mojo/core/channel_posix.cc
 @@ -444,10 +444,11 @@ bool ChannelPosix::WriteNoLock(MessageVi
      if (result < 0) {

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- gpu/command_buffer/client/test_shared_image_interface.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- gpu/command_buffer/client/test_shared_image_interface.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ gpu/command_buffer/client/test_shared_image_interface.h
 @@ -133,7 +133,7 @@ class TestSharedImageInterface : public 
        bool premapped,

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/proxy_config/proxy_override_rules_policy_handler.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/proxy_config/proxy_override_rules_policy_handler.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/proxy_config/proxy_override_rules_policy_handler.cc
 @@ -45,7 +45,7 @@ bool ProxyOverrideRulesPolicyHandler::Ch
      const policy::PolicyMap& policies,

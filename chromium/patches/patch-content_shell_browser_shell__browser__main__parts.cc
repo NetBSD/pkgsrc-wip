@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/shell/browser/shell_browser_main_parts.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/shell/browser/shell_browser_main_parts.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/shell/browser/shell_browser_main_parts.cc
 @@ -49,7 +49,7 @@
  #include "net/base/network_change_notifier.h"

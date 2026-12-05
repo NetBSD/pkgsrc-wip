@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/network/network_service.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- services/network/network_service.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ services/network/network_service.h
 @@ -246,7 +246,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) 
        mojo::PendingReceiver<mojom::NetworkServiceTest> receiver) override;

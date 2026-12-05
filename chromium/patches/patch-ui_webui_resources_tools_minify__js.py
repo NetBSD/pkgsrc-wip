@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/webui/resources/tools/minify_js.py.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/webui/resources/tools/minify_js.py.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/webui/resources/tools/minify_js.py
 @@ -36,6 +36,7 @@ def main(argv):
    # launching NodeJS once for every input file.

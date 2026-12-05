@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/sync/device_info_sync_client_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/sync/device_info_sync_client_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/sync/device_info_sync_client_impl.cc
 @@ -40,7 +40,7 @@ DeviceInfoSyncClientImpl::~DeviceInfoSyn
  std::string DeviceInfoSyncClientImpl::GetSigninScopedDeviceId() const {

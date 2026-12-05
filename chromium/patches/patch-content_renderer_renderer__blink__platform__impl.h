@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/renderer/renderer_blink_platform_impl.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/renderer/renderer_blink_platform_impl.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/renderer/renderer_blink_platform_impl.h
 @@ -290,7 +290,7 @@ class CONTENT_EXPORT RendererBlinkPlatfo
                                 const gpu::GPUInfo& gpu_info) const;

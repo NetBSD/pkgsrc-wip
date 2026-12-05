@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/renderer_context_menu/render_view_context_menu.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/renderer_context_menu/render_view_context_menu.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/renderer_context_menu/render_view_context_menu.cc
 @@ -306,7 +306,7 @@
  #include "url/url_constants.h"

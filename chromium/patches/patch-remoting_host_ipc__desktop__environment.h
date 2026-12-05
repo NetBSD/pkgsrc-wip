@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/ipc_desktop_environment.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- remoting/host/ipc_desktop_environment.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ remoting/host/ipc_desktop_environment.h
 @@ -174,7 +174,7 @@ class IpcDesktopEnvironmentFactory : pub
                                          ErrorCode error_code,

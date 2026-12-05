@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/app/content_main_runner_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/app/content_main_runner_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/app/content_main_runner_impl.cc
 @@ -160,13 +160,13 @@
  #include "content/browser/posix_file_descriptor_info_impl.h"

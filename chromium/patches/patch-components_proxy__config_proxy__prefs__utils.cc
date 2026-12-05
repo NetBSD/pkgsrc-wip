@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/proxy_config/proxy_prefs_utils.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/proxy_config/proxy_prefs_utils.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/proxy_config/proxy_prefs_utils.cc
 @@ -65,7 +65,7 @@ bool ProxyOverrideRulesAllowed(const Pre
                                 policy::PolicyService* policy_service) {

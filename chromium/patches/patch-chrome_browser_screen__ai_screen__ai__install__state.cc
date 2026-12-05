@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/screen_ai/screen_ai_install_state.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/screen_ai/screen_ai_install_state.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/screen_ai/screen_ai_install_state.cc
 @@ -42,7 +42,7 @@ bool ScreenAIInstallState::IsDeviceCompa
    // Check if the CPU has the required instruction set to run the Screen AI

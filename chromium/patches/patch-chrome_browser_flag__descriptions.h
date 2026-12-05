@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/flag_descriptions.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/flag_descriptions.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/flag_descriptions.h
 @@ -8753,6 +8753,20 @@ inline constexpr char kAntivirusTelemetr
      "Enables antivirus product info to be included in Safe Browsing download "

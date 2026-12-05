@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- gpu/command_buffer/service/shared_context_state.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- gpu/command_buffer/service/shared_context_state.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ gpu/command_buffer/service/shared_context_state.h
 @@ -274,7 +274,7 @@ class GPU_GLES2_EXPORT SharedContextStat
    gpu::MemoryTypeTracker* memory_type_tracker() {

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/webui/settings/site_settings_handler.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/webui/settings/site_settings_handler.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/webui/settings/site_settings_handler.cc
 @@ -132,7 +132,7 @@
  #include "url/url_constants.h"

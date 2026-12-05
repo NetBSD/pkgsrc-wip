@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/net/system_network_context_manager.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/net/system_network_context_manager.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/net/system_network_context_manager.cc
 @@ -107,7 +107,7 @@
  #include "chrome/browser/net/chrome_mojo_proxy_resolver_win.h"

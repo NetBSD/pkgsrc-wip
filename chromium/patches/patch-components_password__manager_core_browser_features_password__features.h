@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/password_manager/core/browser/features/password_features.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/password_manager/core/browser/features/password_features.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/password_manager/core/browser/features/password_features.h
 @@ -182,7 +182,7 @@ BASE_DECLARE_FEATURE(kPasswordManualFall
  BASE_DECLARE_FEATURE(kPasswordSaveInContextErrorResolution);

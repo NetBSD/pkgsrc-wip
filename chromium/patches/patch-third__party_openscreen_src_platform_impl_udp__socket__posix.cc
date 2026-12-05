@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/openscreen/src/platform/impl/udp_socket_posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- third_party/openscreen/src/platform/impl/udp_socket_posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ third_party/openscreen/src/platform/impl/udp_socket_posix.cc
 @@ -405,7 +405,7 @@ ErrorOr<UdpPacket> ReceiveMessageInterna
    // it's not a fatal error, we will just allocate kMaxUdpBufferSize

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/chrome_browser_interface_binders.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/chrome_browser_interface_binders.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/chrome_browser_interface_binders.cc
 @@ -90,7 +90,7 @@
  #endif  // BUILDFLAG(ENABLE_UNHANDLED_TAP)

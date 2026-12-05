@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/browser_commands.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/ui/browser_commands.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/ui/browser_commands.h
 @@ -352,7 +352,7 @@ void ToggleShowSearchTools(BrowserWindow
  void ShowAppMenu(BrowserWindowInterface* browser);

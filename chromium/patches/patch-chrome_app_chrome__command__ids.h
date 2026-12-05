@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/app/chrome_command_ids.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/app/chrome_command_ids.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/app/chrome_command_ids.h
 @@ -67,11 +67,11 @@
  #define IDC_TOGGLE_MULTITASK_MENU       34050

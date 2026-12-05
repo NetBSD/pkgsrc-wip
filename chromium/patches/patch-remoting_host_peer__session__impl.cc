@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/peer_session_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- remoting/host/peer_session_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ remoting/host/peer_session_impl.cc
 @@ -196,7 +196,7 @@ PeerSessionImpl::PeerSessionImpl(
    // LocalMouseInputMonitorMac filter out an echo of the injected input before

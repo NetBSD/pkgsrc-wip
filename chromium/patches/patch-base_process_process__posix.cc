@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/process/process_posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/process/process_posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/process/process_posix.cc
 @@ -25,7 +25,7 @@
  #include "base/trace_event/trace_event.h"

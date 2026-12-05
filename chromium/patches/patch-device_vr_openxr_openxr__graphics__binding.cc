@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- device/vr/openxr/openxr_graphics_binding.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- device/vr/openxr/openxr_graphics_binding.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ device/vr/openxr/openxr_graphics_binding.cc
 @@ -309,7 +309,7 @@ bool OpenXrGraphicsBinding::WaitOnBaseLa
    return WaitOnFence(*base_layer_, gpu_fence);

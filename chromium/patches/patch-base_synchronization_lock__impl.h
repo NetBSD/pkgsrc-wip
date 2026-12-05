@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/synchronization/lock_impl.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/synchronization/lock_impl.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/synchronization/lock_impl.h
 @@ -130,6 +130,10 @@ void LockImpl::Unlock() {
  }

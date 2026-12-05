@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/supervised_user/core/browser/supervised_user_preferences.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/supervised_user/core/browser/supervised_user_preferences.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/supervised_user/core/browser/supervised_user_preferences.cc
 @@ -146,7 +146,7 @@ void RegisterProfilePrefs(PrefRegistrySi
    registry->RegisterBooleanPref(prefs::kChildAccountStatusKnown, false);

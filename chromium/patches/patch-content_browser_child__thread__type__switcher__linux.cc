@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/child_thread_type_switcher_linux.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/child_thread_type_switcher_linux.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/child_thread_type_switcher_linux.cc
 @@ -9,6 +9,7 @@
  #include "base/containers/flat_map.h"

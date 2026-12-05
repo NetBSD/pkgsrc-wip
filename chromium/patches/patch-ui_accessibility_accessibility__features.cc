@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/accessibility/accessibility_features.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/accessibility/accessibility_features.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/accessibility/accessibility_features.cc
 @@ -467,7 +467,7 @@ bool IsMacAccessibilityTextOperationEnab
  }

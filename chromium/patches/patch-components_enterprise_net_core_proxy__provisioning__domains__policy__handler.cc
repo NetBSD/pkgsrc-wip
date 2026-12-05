@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/enterprise/net/core/proxy_provisioning_domains_policy_handler.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/enterprise/net/core/proxy_provisioning_domains_policy_handler.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/enterprise/net/core/proxy_provisioning_domains_policy_handler.cc
 @@ -32,7 +32,7 @@ bool ProxyProvisioningDomainsPolicyHandl
      const policy::PolicyMap& policies,

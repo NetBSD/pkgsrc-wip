@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- build/toolchain/gcc_solink_wrapper.py.orig	2026-11-11 21:01:38.000000000 +0000
+--- build/toolchain/gcc_solink_wrapper.py.orig	2026-11-30 23:13:45.000000000 +0000
 +++ build/toolchain/gcc_solink_wrapper.py
 @@ -41,7 +41,7 @@ def CollectDynSym(args):
      toc = ''

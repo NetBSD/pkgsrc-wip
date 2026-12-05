@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/ntp_tiles/most_visited_sites.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- components/ntp_tiles/most_visited_sites.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ components/ntp_tiles/most_visited_sites.cc
 @@ -52,7 +52,7 @@
  #endif

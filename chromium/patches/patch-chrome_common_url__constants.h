@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/url_constants.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/common/url_constants.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/common/url_constants.h
 @@ -717,7 +717,7 @@ inline constexpr char kProcessIsolationL
      "https://support.google.com/chrome?p=process_isolation";

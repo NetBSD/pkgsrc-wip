@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/password_manager/chrome_password_manager_client.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/browser/password_manager/chrome_password_manager_client.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/browser/password_manager/chrome_password_manager_client.cc
 @@ -1010,7 +1010,7 @@ void ChromePasswordManagerClient::Notify
  }

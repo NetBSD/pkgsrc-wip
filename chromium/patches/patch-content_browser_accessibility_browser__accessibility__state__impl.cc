@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/accessibility/browser_accessibility_state_impl.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/accessibility/browser_accessibility_state_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/accessibility/browser_accessibility_state_impl.cc
 @@ -277,7 +277,7 @@ BrowserAccessibilityStateImpl* BrowserAc
  

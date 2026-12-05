@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/rand_util_posix.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- base/rand_util_posix.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ base/rand_util_posix.cc
 @@ -30,7 +30,7 @@
  #include "base/system/sys_info.h"

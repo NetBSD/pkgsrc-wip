@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/webui_url_constants.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- chrome/common/webui_url_constants.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ chrome/common/webui_url_constants.h
 @@ -456,12 +456,12 @@ bool IsSystemWebUIHost(std::string_view 
  #endif  // BUILDFLAG(IS_CHROMEOS)

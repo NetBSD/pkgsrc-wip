@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/views/focus/focus_manager.cc.orig	2026-11-11 21:01:38.000000000 +0000
+--- ui/views/focus/focus_manager.cc.orig	2026-11-30 23:13:45.000000000 +0000
 +++ ui/views/focus/focus_manager.cc
 @@ -649,7 +649,7 @@ bool FocusManager::RedirectAcceleratorTo
      return false;

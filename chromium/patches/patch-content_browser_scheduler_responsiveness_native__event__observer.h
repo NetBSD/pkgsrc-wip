@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/scheduler/responsiveness/native_event_observer.h.orig	2026-11-11 21:01:38.000000000 +0000
+--- content/browser/scheduler/responsiveness/native_event_observer.h.orig	2026-11-30 23:13:45.000000000 +0000
 +++ content/browser/scheduler/responsiveness/native_event_observer.h
 @@ -18,7 +18,7 @@
  #include "content/public/browser/native_event_processor_observer_mac.h"
