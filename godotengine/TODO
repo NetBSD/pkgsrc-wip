@@ -1,0 +1,19 @@
+Compiling modules/camera/buffer_decoder.cpp ...
+In file included from modules/camera/camera_feed_linux.cpp:31:
+modules/camera/camera_feed_linux.h:38:10: fatal error: linux/videodev2.h: No such file or directory
+   38 | #include <linux/videodev2.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+Compiling thirdparty/manifold/src/boolean_result.cpp ...
+scons: *** [bin/obj/modules/camera/camera_feed_linux.linuxbsd.editor.x86_64.o] Error 1
+In file included from modules/camera/camera_linux.cpp:33:
+modules/camera/camera_feed_linux.h:38:10: fatal error: linux/videodev2.h: No such file or directory
+   38 | #include <linux/videodev2.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+scons: *** [bin/obj/modules/camera/camera_linux.linuxbsd.editor.x86_64.o] Error 1
+modules/camera/buffer_decoder.cpp:35:10: fatal error: linux/videodev2.h: No such file or directory
+   35 | #include <linux/videodev2.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+scons: *** [bin/obj/modules/camera/buffer_decoder.linuxbsd.editor.x86_64.o] Error 1
