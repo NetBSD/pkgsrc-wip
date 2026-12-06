@@ -1,0 +1,12 @@
+$NetBSD$
+
+--- config/cloud.cfg.tmpl.orig	2026-07-27 14:56:24.000000000 +0000
++++ config/cloud.cfg.tmpl
+@@ -339,6 +339,7 @@ system_info:
+ {% elif is_bsd %}
+   paths:
+     run_dir: /var/run/cloud-init/
++    templates_dir: /usr/pkg/etc/cloud/templates/
+ {% endif %}
+ {% if variant == "debian" %}
+   package_mirrors:

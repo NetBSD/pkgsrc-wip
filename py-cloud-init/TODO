@@ -1,14 +1,13 @@
 Ref.
   https://bugs.launchpad.net/cloud-init/+bug/2006065
 
-Make cloudinitlocal run before NETWORKING, find out why that breaks
-OpenStack/ConfigDrive, and then fix it.
-
 Add ssh config as a local cloud.cfg file.
 
+Implement something that works for finding ISO volumes for
+ConfigDrive.
+
 Check the paths. Move /var/lib/cloud to /var/db/cloud. Check for /etc
-instead of /usr/pkg/etc. Check for /usr/lib instead of
-/usr/pkg/libexec.
+instead of /usr/pkg/etc.
 
 Cloud Config modules to check:
  * SSH

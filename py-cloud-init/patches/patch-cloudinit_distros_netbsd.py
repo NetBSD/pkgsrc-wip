@@ -1,6 +1,6 @@
 $NetBSD$
 
---- cloudinit/distros/netbsd.py.orig	2026-12-05 19:42:39.009455508 +0000
+--- cloudinit/distros/netbsd.py.orig	2026-07-27 14:56:24.000000000 +0000
 +++ cloudinit/distros/netbsd.py
 @@ -46,6 +46,7 @@ class NetBSD(cloudinit.distros.bsd.BSD):
      (N.B. OpenBSD inherits from this class.)
