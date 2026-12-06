@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	atuin-18.24.8
+DISTNAME=	atuin-18.26.0
 CATEGORIES=	sysutils shells
 MASTER_SITES=	${MASTER_SITE_GITHUB:=atuinsh/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
