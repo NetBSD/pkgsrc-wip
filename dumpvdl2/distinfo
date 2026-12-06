@@ -1,0 +1,6 @@
+$NetBSD$
+
+BLAKE2s (dumpvdl2-2.7.0.tar.gz) = 6907f68d51ac47d492301d4c9a88d4672b80d0560e74dfd06dfe8c3ed3b59313
+SHA512 (dumpvdl2-2.7.0.tar.gz) = ac29399c77c00c02249e32f75b0c171c8755a409adbc9166786cefdb7e80d9733af7cec9436ebbc27750c452fb3ae786811910dab8879fad62032f8afd1ee42a
+Size (dumpvdl2-2.7.0.tar.gz) = 1720329 bytes
+SHA1 (patch-src_asn1_asn__system.h) = 2e8a9d26580b9f065ac42e3c21c3454ed773c352

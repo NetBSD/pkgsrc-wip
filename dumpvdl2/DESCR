@@ -1,0 +1,12 @@
+dumpvdl2 is a VDL Mode 2 message decoder and protocol analyzer.
+
+- Supports following SDR hardware:
+  - RTLSDR
+  - Mirics SDR
+  - SDRPlay RSP
+  - SoapySDR
+  - prerecorded IQ data from a file
+- Decodes multiple VDL2 channels simultaneously
+- Automatically reassembles multiblock ACARS messages, MIAM file transfers,
+  fragmented X.25, CLNP and COTP packets.
+- Supports various outputs and output formats

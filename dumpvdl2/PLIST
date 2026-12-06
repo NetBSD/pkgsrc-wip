@@ -1,0 +1,4 @@
+@comment $NetBSD$
+bin/dumpvdl2
+share/doc/dumpvdl2/FILTERING_EXAMPLES.md
+share/doc/dumpvdl2/README.md
