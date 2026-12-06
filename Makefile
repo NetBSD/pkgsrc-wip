@@ -2038,6 +2038,7 @@ SUBDIR+=	libGenome
 SUBDIR+=	libLLVM35
 SUBDIR+=	libLLVM38
 SUBDIR+=	libSavitar
+SUBDIR+=	libacars
 SUBDIR+=	libaio
 SUBDIR+=	libalkimia
 SUBDIR+=	libanimal
