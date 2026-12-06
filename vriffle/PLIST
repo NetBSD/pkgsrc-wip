@@ -1,0 +1,3 @@
+@comment $NetBSD$
+bin/vriffle
+share/doc/vriffle/README.md

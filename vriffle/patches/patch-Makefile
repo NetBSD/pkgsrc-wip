@@ -1,0 +1,20 @@
+$NetBSD$
+
+Honor CFLAGS and LDFLAGS.
+
+--- Makefile.orig	2026-12-06 17:34:31.357728675 +0000
++++ Makefile
+@@ -1,11 +1,11 @@ vriffle: vriffle.c
+ all: wbench vriffle
+ 
+ vriffle: vriffle.c
+-	$(CC) -O2 -mavx2 -mfma -Wall -o $@ $< \
++	$(CC) -O2 -mavx2 -mfma -Wall -o $@ $< $(CFLAGS) $(LDFLAGS) \
+ 		-lm $(shell pkg-config --cflags --libs freetype2 zlib x11 xext)
+ 
+ wbench: wbench.c
+-	$(CC) -O2 -mavx2 -Wall -o $@ $<
++	$(CC) -O2 -mavx2 -Wall -o $@ $(CFLAGS) $(LDFLAGS) $<
+ 
+ run: vriffle opticks.txt.gz
+ 	./$< opticks.txt.gz

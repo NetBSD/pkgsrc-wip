@@ -1,0 +1,7 @@
+$NetBSD$
+
+BLAKE2s (vriffle-v16.tar.gz) = e3c429c0d98bce7a5f9e9f4a6293c21620dba60f1cf998ba51b3968b88047869
+SHA512 (vriffle-v16.tar.gz) = c21d20ca606b47aa3df66ac3533dee288d64fee027f12b17639b1116660cc5d320863f89f081bdfc7a6c6d57eb1f93b154975edd2b1263200bfdb1bf51426b39
+Size (vriffle-v16.tar.gz) = 409593 bytes
+SHA1 (patch-Makefile) = 3ea9cddc4640bb20ab6e6a5593f8d32bc3d4641d
+SHA1 (patch-vriffle.c) = 044d5c2d039c4642dbca82095109ef08d5034e8b
