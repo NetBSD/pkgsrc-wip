@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	sendme-0.37.1
+DISTNAME=	sendme-0.37.2
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=n0-computer/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}

@@ -4,8 +4,8 @@ NetBSD/aarch64 (AAPCS64) defines __ALIGNBYTES as sizeof(__int128_t) - 1
 (sys/arch/arm/include/cdefs.h).  With 3, CMSG_NXTHDR() lands in padding,
 reads cmsg_len 0 and noq-udp spins forever on the first received datagram.
 
---- ../vendor/libc-0.2.190/src/unix/bsd/netbsdlike/netbsd/aarch64.rs.orig	2026-11-07 10:22:50.257978696 +0000
-+++ ../vendor/libc-0.2.190/src/unix/bsd/netbsdlike/netbsd/aarch64.rs	2026-11-07 10:22:50.260188475 +0000
+--- ../vendor/libc-0.2.191/src/unix/bsd/netbsdlike/netbsd/aarch64.rs.ORIG	2026-12-06 23:10:54.935474874 +0000
++++ ../vendor/libc-0.2.191/src/unix/bsd/netbsdlike/netbsd/aarch64.rs	2026-12-06 23:11:41.673075930 +0000
 @@ -65,7 +65,7 @@
      }
  }
