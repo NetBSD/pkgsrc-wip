@@ -822,6 +822,7 @@ SUBDIR+=	dub
 SUBDIR+=	duc
 SUBDIR+=	duf
 SUBDIR+=	dumb
+SUBDIR+=	dumpvdl2
 SUBDIR+=	dune-common
 SUBDIR+=	dune-geometry
 SUBDIR+=	dune-istl
