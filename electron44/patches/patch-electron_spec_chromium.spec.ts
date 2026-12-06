@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/chromium.spec.ts.orig	2026-11-18 22:25:18.000000000 +0000
+--- electron/spec/chromium.spec.ts.orig	2026-12-03 08:07:13.000000000 +0000
 +++ electron/spec/chromium.spec.ts
 @@ -614,15 +614,15 @@ describe('command line switches', () => 
        testLocale('asdfkl', `${currentLocale}|${currentSystemLocale}|${currentPreferredLanguages}`));
@@ -35,7 +35,16 @@ $NetBSD$
        process.arch !== 'ia32' &&
        !process.arch.startsWith('arm') &&
        !!process.env.DBUS_SESSION_BUS_ADDRESS
-@@ -4523,12 +4523,12 @@ describe('font fallback', () => {
+@@ -2271,7 +2271,7 @@ describe('chromium features', () => {
+   // fake session bus. A pick succeeds with the URIs queued through
+   // QueueResponse; with nothing queued the mock cancels it.
+   ifdescribe(
+-    process.platform === 'linux' &&
++    (process.platform === 'linux' || process.platform === 'freebsd' || process.platform === 'netbsd') &&
+       process.arch !== 'ia32' &&
+       !process.arch.startsWith('arm') &&
+       !!process.env.DBUS_SESSION_BUS_ADDRESS
+@@ -4795,12 +4795,12 @@ describe('font fallback', () => {
        expect(fonts[0].familyName).toBe('Arial');
      } else if (process.platform === 'darwin') {
        expect(fonts[0].familyName).toBe('Helvetica');
@@ -50,7 +59,7 @@ $NetBSD$
      const html = `
      <html lang="ja-JP">
        <head>
-@@ -5246,7 +5246,7 @@ describe('paste execCommand', { tags: ['
+@@ -5649,7 +5649,7 @@ describe('paste execCommand', { tags: ['
    });
  });
  

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/lib/browser/api/menu-item-roles.ts.orig	2026-11-18 22:25:18.000000000 +0000
+--- electron/lib/browser/api/menu-item-roles.ts.orig	2026-12-03 08:07:13.000000000 +0000
 +++ electron/lib/browser/api/menu-item-roles.ts
 @@ -3,7 +3,7 @@ import type { WebContents, MenuItemConst
  

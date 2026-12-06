@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-11-18 22:25:18.000000000 +0000
+--- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-12-03 08:07:13.000000000 +0000
 +++ electron/shell/browser/ui/views/menu_bar.cc
 @@ -16,7 +16,7 @@
  #include "ui/views/background.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "shell/browser/ui/gtk_util.h"
  #include "ui/gtk/gtk_util.h"  // nogncheck
  #endif
-@@ -218,7 +218,7 @@ void MenuBar::ViewHierarchyChanged(
+@@ -214,7 +214,7 @@ void MenuBar::ViewHierarchyChanged(
  
  void MenuBar::RefreshColorCache(const ui::NativeTheme* theme) {
    if (theme) {
@@ -24,7 +24,7 @@ $NetBSD$
      if (gtk_util::IsGtkAvailable()) {
        background_color_ = gtk::GetBgColor("GtkMenuBar#menubar");
        enabled_color_ =
-@@ -254,7 +254,7 @@ void MenuBar::RebuildChildren() {
+@@ -250,7 +250,7 @@ void MenuBar::RebuildChildren() {
  }
  
  void MenuBar::UpdateViewColors() {
@@ -33,7 +33,7 @@ $NetBSD$
    // set menubar background color
    SetBackground(views::CreateSolidBackground(background_color_));
  #endif
-@@ -262,7 +262,7 @@ void MenuBar::UpdateViewColors() {
+@@ -258,7 +258,7 @@ void MenuBar::UpdateViewColors() {
    // set child colors
    if (menu_model_ == nullptr)
      return;

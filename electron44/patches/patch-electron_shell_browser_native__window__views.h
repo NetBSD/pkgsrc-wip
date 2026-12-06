@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/native_window_views.h.orig	2026-11-18 22:25:18.000000000 +0000
+--- electron/shell/browser/native_window_views.h.orig	2026-12-03 08:07:13.000000000 +0000
 +++ electron/shell/browser/native_window_views.h
 @@ -33,7 +33,7 @@ namespace gin {
  class Arguments;

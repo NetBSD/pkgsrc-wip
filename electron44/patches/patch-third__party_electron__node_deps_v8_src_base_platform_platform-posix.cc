@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/v8/src/base/platform/platform-posix.cc.orig	2026-10-20 17:54:51.000000000 +0000
+--- third_party/electron_node/deps/v8/src/base/platform/platform-posix.cc.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/v8/src/base/platform/platform-posix.cc
 @@ -423,6 +423,10 @@ void* OS::GetRandomMmapAddr() {
  #endif

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/v8/src/base/platform/memory.h.orig	2026-10-20 17:54:51.000000000 +0000
+--- third_party/electron_node/deps/v8/src/base/platform/memory.h.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/v8/src/base/platform/memory.h
 @@ -27,7 +27,7 @@
  #include <malloc.h>

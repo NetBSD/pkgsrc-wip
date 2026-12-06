@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/api-content-tracing.spec.ts.orig	2026-11-18 22:25:18.000000000 +0000
+--- electron/spec/api-content-tracing.spec.ts.orig	2026-12-03 08:07:13.000000000 +0000
 +++ electron/spec/api-content-tracing.spec.ts
 @@ -23,7 +23,7 @@ const isCI = !!process.env.CI;
  const fixturesPath = path.resolve(import.meta.dirname, 'fixtures');
