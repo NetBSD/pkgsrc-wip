@@ -6089,7 +6089,6 @@ SUBDIR+=	vnstati
 SUBDIR+=	volctl
 SUBDIR+=	vpnc
 SUBDIR+=	vpr
-SUBDIR+=	vriffle
 SUBDIR+=	vscode
 SUBDIR+=	vsearch
 SUBDIR+=	vulnogram
