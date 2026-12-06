@@ -1,0 +1,7 @@
+$NetBSD$
+
+BLAKE2s (acarsdec-4.7.tar.gz) = be6cd57f1fb9f5a21930ef9207feca7f6da23cd42ba92507a87288baf14023fb
+SHA512 (acarsdec-4.7.tar.gz) = 3e6f0df8f4d6bc5ffa69824b87edd3e42966cca324b1c58a0349dfee6e34440916c8416bb289d08e091c179d0d45393bb1e9d5eaa27c167c4da63d071a5103ab
+Size (acarsdec-4.7.tar.gz) = 337783 bytes
+SHA1 (patch-netout.c) = 7dbbd087035574b060b6c084c6622f4dc2b3f3db
+SHA1 (patch-statsd.c) = 28f92d7dd0c487a05b5090f9053bcdde10e785ef

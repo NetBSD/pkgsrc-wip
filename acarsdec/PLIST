@@ -1,0 +1,3 @@
+@comment $NetBSD$
+bin/acarsdec
+share/doc/acarsdec/README.md

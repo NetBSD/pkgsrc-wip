@@ -1,0 +1,14 @@
+acarsdec is a multi-channels ACARS decoder with built-in SDR, audio and
+IQ input support.
+
+ * arbitrary number of channels decoded simultaneously (limited by bandwidth
+   and CPU power)
+ * error detection AND correction
+ * input via either multichannel audio file/stream (including raw audio),
+   ALSA soundcard, SDR devices (rtl_sdr, SoapySDR, airspy sdrplay) or
+   raw IQ file/stream
+ * multiple simultaneous outputs via file, UDP or MQTT
+ * multiple output formats: one line, full text, planeplotter, acarsserv,
+   JSON and live monitoring
+ * decoding of ARINC-622 ATS applications (ADS-C, CPDLC) via libacars library
+ * statistics reporting via StatsD-compliant interface
