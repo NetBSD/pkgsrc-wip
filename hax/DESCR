@@ -1,0 +1,6 @@
+hax is a minimalist, terminal-native coding agent written in C. It offers
+an interactive REPL and a one-shot mode, and supports a broad range of LLM
+providers including OpenAI, Anthropic, OpenRouter, DeepSeek, llama.cpp, and
+Ollama, with local models as first-class citizens. The single binary is
+lightweight, preserves native terminal scrollback, and lets you inspect
+exactly what was sent to the model and what came back.

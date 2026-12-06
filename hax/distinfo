@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (hax-0.7.0.tar.gz) = c63c6d67738c72da5a3645de2de00570468bcc4986a0edad044a0c31d184a86b
+SHA512 (hax-0.7.0.tar.gz) = 17679047f0a68dc483e1ebab66970a4caaa45af9c1175e974cf24387edeca5aeaac2f9d22d382b8e917792b9d597b5b91092224fad9de75d585a6f98f9e58417
+Size (hax-0.7.0.tar.gz) = 1181504 bytes

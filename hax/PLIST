@@ -1,0 +1,6 @@
+@comment $NetBSD$
+bin/hax
+man/man1/hax.1
+man/man5/hax-config.5
+man/man5/hax-sessions.5
+man/man7/hax-providers.7

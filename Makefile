@@ -1551,6 +1551,7 @@ SUBDIR+=	haskell-mode
 SUBDIR+=	hawk
 SUBDIR+=	hawk-scheme
 SUBDIR+=	hawknl
+SUBDIR+=	hax
 SUBDIR+=	haxe
 SUBDIR+=	haxima
 SUBDIR+=	haxor-news
