@@ -60,7 +60,6 @@ do-install:
 .include "../../x11/libXrandr/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
 .include "../../x11/xorgproto/buildlink3.mk"
-.include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"
 .include "../../audio/pulseaudio/buildlink3.mk"
 .include "../../fonts/fontconfig/buildlink3.mk"
@@ -69,6 +68,7 @@ do-install:
 .include "../../devel/wayland-protocols/buildlink3.mk"
 .include "../../devel/input-headers/buildlink3.mk"
 .include "../../devel/libexecinfo/buildlink3.mk"
+.include "../../mk/mesa.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 
 .include "../../mk/bsd.pkg.mk"
