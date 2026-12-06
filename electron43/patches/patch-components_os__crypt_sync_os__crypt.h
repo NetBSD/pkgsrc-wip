@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- components/os_crypt/sync/os_crypt.h.orig	2026-11-23 18:17:06.961935729 +0000
+--- components/os_crypt/sync/os_crypt.h.orig	2026-12-06 14:23:23.154749044 +0000
 +++ components/os_crypt/sync/os_crypt.h
 @@ -25,9 +25,9 @@ class KeychainV2;
  }

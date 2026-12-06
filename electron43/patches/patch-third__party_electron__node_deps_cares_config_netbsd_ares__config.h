@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/cares/config/netbsd/ares_config.h.orig	2026-10-13 14:09:48.000000000 +0000
+--- third_party/electron_node/deps/cares/config/netbsd/ares_config.h.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/cares/config/netbsd/ares_config.h
 @@ -119,7 +119,7 @@
  /* #undef HAVE_GETRANDOM */

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- chrome/browser/process_singleton_posix.cc.orig	2026-11-23 18:17:07.153905390 +0000
+--- chrome/browser/process_singleton_posix.cc.orig	2026-12-06 14:23:23.348419907 +0000
 +++ chrome/browser/process_singleton_posix.cc
 @@ -105,7 +105,7 @@
  #include "ui/base/l10n/l10n_util.h"

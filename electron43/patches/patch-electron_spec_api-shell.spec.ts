@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/api-shell.spec.ts.orig	2026-11-18 22:22:58.000000000 +0000
+--- electron/spec/api-shell.spec.ts.orig	2026-12-03 23:04:26.000000000 +0000
 +++ electron/spec/api-shell.spec.ts
 @@ -47,7 +47,7 @@ describe('shell module', () => {
  

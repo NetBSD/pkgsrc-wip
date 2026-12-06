@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/cares/cares.gyp.orig	2026-10-13 14:09:48.000000000 +0000
+--- third_party/electron_node/deps/cares/cares.gyp.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/cares/cares.gyp
 @@ -231,6 +231,10 @@
            'include_dirs': [ 'config/freebsd' ],

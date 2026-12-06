@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/src/node_postmortem_metadata.cc.orig	2026-10-13 14:09:48.000000000 +0000
+--- third_party/electron_node/src/node_postmortem_metadata.cc.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/src/node_postmortem_metadata.cc
 @@ -13,6 +13,10 @@
  #define NODEDBG_OFFSET(Class, Member, Type) \

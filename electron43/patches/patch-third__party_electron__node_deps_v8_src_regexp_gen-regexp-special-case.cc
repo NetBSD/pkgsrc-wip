@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/v8/src/regexp/gen-regexp-special-case.cc.orig	2026-10-13 14:09:48.000000000 +0000
+--- third_party/electron_node/deps/v8/src/regexp/gen-regexp-special-case.cc.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/v8/src/regexp/gen-regexp-special-case.cc
 @@ -9,6 +9,7 @@
  

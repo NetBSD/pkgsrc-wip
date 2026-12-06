@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/common.gypi.orig	2026-11-23 18:17:12.729328491 +0000
+--- third_party/electron_node/common.gypi.orig	2026-12-06 14:23:28.734275414 +0000
 +++ third_party/electron_node/common.gypi
-@@ -602,11 +602,11 @@
+@@ -632,11 +632,11 @@
            'NOMINMAX',
          ],
        }],

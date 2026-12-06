@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/node_modules/@sentry/cli/scripts/install.js.orig	2026-11-23 18:17:01.906296168 +0000
+--- electron/node_modules/@sentry/cli/scripts/install.js.orig	2026-12-06 14:23:17.022073286 +0000
 +++ electron/node_modules/@sentry/cli/scripts/install.js
 @@ -79,6 +79,7 @@ function getDownloadUrl(platform, arch) 
        return `${releasesUrl}-Windows-${archString}.exe`;

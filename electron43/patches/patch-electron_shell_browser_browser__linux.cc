@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/browser_linux.cc.orig	2026-11-18 22:22:58.000000000 +0000
+--- electron/shell/browser/browser_linux.cc.orig	2026-12-03 23:04:26.000000000 +0000
 +++ electron/shell/browser/browser_linux.cc
 @@ -9,7 +9,7 @@
  

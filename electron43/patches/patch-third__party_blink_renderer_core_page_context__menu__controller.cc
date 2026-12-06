@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-11-23 18:17:10.528503245 +0000
+--- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-12-06 14:23:25.247581666 +0000
 +++ third_party/blink/renderer/core/page/context_menu_controller.cc
 @@ -660,14 +660,13 @@ bool ContextMenuController::ShowContextM
      if (potential_image_node != nullptr &&

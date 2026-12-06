@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/deps/uvwasi/include/wasi_serdes.h.orig	2026-10-13 14:09:48.000000000 +0000
+--- third_party/electron_node/deps/uvwasi/include/wasi_serdes.h.orig	2026-11-21 14:12:57.000000000 +0000
 +++ third_party/electron_node/deps/uvwasi/include/wasi_serdes.h
 @@ -3,6 +3,13 @@
  

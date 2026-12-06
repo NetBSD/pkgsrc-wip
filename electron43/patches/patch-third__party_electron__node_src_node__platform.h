@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/src/node_platform.h.orig	2026-11-23 18:17:13.346116225 +0000
+--- third_party/electron_node/src/node_platform.h.orig	2026-12-06 14:23:28.841615175 +0000
 +++ third_party/electron_node/src/node_platform.h
 @@ -266,6 +266,7 @@ class NodePlatform : public MultiIsolate
   private:
