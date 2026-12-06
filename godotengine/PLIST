@@ -1,0 +1,10 @@
+@comment $NetBSD$
+bin/godot
+share/applications/org.godotengine.Godot.desktop
+share/icons/hicolor/scalable/apps/godot.svg
+share/icons/hicolor/scalable/mimetypes/x-gdscript.svg
+share/icons/hicolor/scalable/mimetypes/x-godot-project.svg
+share/icons/hicolor/scalable/mimetypes/x-godot-resource.svg
+share/icons/hicolor/scalable/mimetypes/x-godot-scene.svg
+share/icons/hicolor/scalable/mimetypes/x-godot-shader.svg
+share/mime/packages/org.godotengine.Godot.xml

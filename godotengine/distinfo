@@ -1,0 +1,17 @@
+$NetBSD$
+
+BLAKE2s (godot-4.7.2-stable.tar.xz) = f4dbab1cf31fcedc28c0991871dcfc7cf8fcb9498cc151cd263a3b9b4a412845
+SHA512 (godot-4.7.2-stable.tar.xz) = 15e23f8423003f5d32da07c34a8651e43af23b050cc0dea2d4fba6944ca445d079edb52b66fdf82b6d5739bba1fe707b9e27b8836b19f09f64f313966160f8fc
+Size (godot-4.7.2-stable.tar.xz) = 47744300 bytes
+SHA1 (patch-drivers__sdl__SCsub) = 303205e3d34bd42425ae41d73b92e3f39bdc3fba
+SHA1 (patch-drivers__sdl__SDL_build_config_private.h) = 926a7e8976bab1ba5b66f8cda8a1df1a8a18b36c
+SHA1 (patch-drivers__unix__file_access_unix.cpp) = 4306afdc42a0d6e8f0bc749c1ce4f888ab0886d6
+SHA1 (patch-modules__camera__SCsub) = bbe6e22fa8a1a7a9b0150d79d853ae9bf2c9a3d9
+SHA1 (patch-modules__camera__camera_linux.cpp) = ff7a6109657b5dbe530ff528511aa0d47d8cd83b
+SHA1 (patch-modules__openxr__SCsub) = 588fc6a2981dae0a7420d935341fab1db4ee1619
+SHA1 (patch-platform__linuxbsd__detect.py) = a61838eb1f42ef9b59745acc5167169e2274af9d
+SHA1 (patch-platform__linuxbsd__platform_config.h) = 16f8985a2e9cfa9c0db5bef84a78c02dfaff1b0c
+SHA1 (patch-platform__linuxbsd__wayland__wayland_embedder.cpp) = bc2f135f924d69c074e5efbefeb629fc2817a8f9
+SHA1 (patch-thirdparty__embree__common__sys__sysinfo.cpp) = 2b9e47e907d6c5133629ae8bae74224ced9ebb56
+SHA1 (patch-thirdparty__sdl__thread__pthread__SDL_systhread.c) = 9bfd4cc703244028ced1ec83a52380829fa27268
+SHA1 (patch-thirdparty__sdl__update-sdl.sh) = d2f34b13b6eae5dd3a5fdccffed9d1a3aef585bf

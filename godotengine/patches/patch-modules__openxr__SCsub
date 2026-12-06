@@ -1,0 +1,19 @@
+$NetBSD$
+
+NetBSD same as FreeBSD
+
+
+--- modules/openxr/SCsub
++++ modules/openxr/SCsub
+@@ -29,7 +29,10 @@
+         env_openxr.Prepend(CPPPATH=["#thirdparty/glad"])
+ 
+     # FreeBSD uses non-standard getenv functions.
+-    if not sys.platform.startswith("freebsd"):
++    if not (
++        sys.platform.startswith("freebsd")
++        or sys.platform.startswith("netbsd")
++    ):
+         env_openxr.AppendUnique(CPPDEFINES=["HAVE_SECURE_GETENV"])
+ elif env["platform"] == "windows":
+     env_openxr.AppendUnique(CPPDEFINES=["XR_OS_WINDOWS", "NOMINMAX", "XR_USE_PLATFORM_WIN32"])

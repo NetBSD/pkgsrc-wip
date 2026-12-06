@@ -1,0 +1,61 @@
+$NetBSD$
+
+split linux/bsd sdl dependencies
+
+
+--- drivers/sdl/SCsub
++++ drivers/sdl/SCsub
+@@ -119,19 +119,12 @@
+     # Platform specific sources.
+ 
+     if env["platform"] == "linuxbsd":
+-        # TODO: Check support for BSD systems.
++        import sys
++
+         env_sdl.Append(CPPDEFINES=["SDL_PLATFORM_LINUX"])
+         thirdparty_sources += [
+-            "core/linux/SDL_dbus.c",
+-            "core/linux/SDL_evdev.c",
+-            "core/linux/SDL_evdev_capabilities.c",
+-            "core/linux/SDL_evdev_kbd.c",
+-            "core/linux/SDL_threadprio.c",
+-            "core/linux/SDL_udev.c",
+             "core/unix/SDL_appid.c",
+             "core/unix/SDL_poll.c",
+-            "haptic/linux/SDL_syshaptic.c",
+-            "joystick/linux/SDL_sysjoystick.c",
+             "loadso/dlopen/SDL_sysloadso.c",
+             "thread/pthread/SDL_syscond.c",
+             "thread/pthread/SDL_sysmutex.c",
+@@ -141,7 +134,30 @@
+             "thread/pthread/SDL_systls.c",
+             "timer/unix/SDL_systimer.c",
+         ]
+-        env_sdl.Prepend(CPPPATH=[thirdparty_dir + "core/linux"])
++
++        if sys.platform.startswith("linux"):
++            thirdparty_sources += [
++                "core/linux/SDL_dbus.c",
++                "core/linux/SDL_evdev.c",
++                "core/linux/SDL_evdev_capabilities.c",
++                "core/linux/SDL_evdev_kbd.c",
++                "core/linux/SDL_threadprio.c",
++                "core/linux/SDL_udev.c",
++                "haptic/linux/SDL_syshaptic.c",
++                "joystick/linux/SDL_sysjoystick.c",
++            ]
++            env_sdl.Prepend(CPPPATH=[thirdparty_dir + "core/linux"])
++        else:
++            # BSD: HIDAPI joystick backend; no Linux evdev/js.
++            thirdparty_sources += [
++                "haptic/dummy/SDL_syshaptic.c",
++            ]
++            if env.get("dbus", False):
++                thirdparty_sources += [
++                    "core/linux/SDL_dbus.c",
++                    "core/linux/SDL_threadprio.c",
++                ]
++                env_sdl.Prepend(CPPPATH=[thirdparty_dir + "core/linux"])
+ 
+     elif env["platform"] == "macos":
+         env_sdl.Append(CPPDEFINES=["SDL_PLATFORM_MACOS"])
