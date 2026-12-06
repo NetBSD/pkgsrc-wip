@@ -1,0 +1,5 @@
+- On NetBSD, when stopping via ^C it crashes with:
+
+   Received signal Interrupt, terminating process
+   assertion "__libc_mutex_lock(mutex) == 0" failed: file "os/threads_posix.h", line 46, function "usbi_mutex_lock"
+   Abort trap
