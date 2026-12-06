@@ -1,0 +1,7 @@
+$NetBSD$
+
+BLAKE2s (libacars-2.2.3.tar.gz) = e02b44bba8df9c5a4ed5dbdc79763697310b963a4a0d33847c6d4d9354713dcc
+SHA512 (libacars-2.2.3.tar.gz) = 72d1b0d5f1652477396b7cc65660011ad3efac903881901907e49b252ecf607fd6391f798640845efdd5d77321b1d1d1e8c8c651d6a96672c7a032b40467875e
+Size (libacars-2.2.3.tar.gz) = 327557 bytes
+SHA1 (patch-libacars_arinc.c) = 88631919f79128a8304ad726f1a6837f5f49cfcd
+SHA1 (patch-libacars_asn1_asn__system.h) = 381ed87600b5380d89de1ea6156710ac0f82f52a
