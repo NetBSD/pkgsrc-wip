@@ -25,6 +25,13 @@ INSTALL_UNSTRIPPED=	yes
 
 INSTALLATION_DIRS+=	bin share/ocicl
 
+SUBST_CLASSES+=		templateshare
+SUBST_SED.templateshare+=	-e "s,%PKGSRC_SHARE%,${PREFIX}/share/ocicl/templates,g"
+SUBST_FILES.templateshare+=	src/ocicl.lisp
+SUBST_STAGE.templateshare=	pre-build
+SUBST_MESSAGE.templateshare=	Add the pkgsrc ocicl share directory to the templates list
+
+
 # Use symlinks so ASDF finds system dependencies
 pre-configure:
 	find ${WRKDIR} -type f -name \*.asd -a \! -name stumpwm.asd \

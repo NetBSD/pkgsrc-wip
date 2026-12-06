@@ -2,7 +2,7 @@ $NetBSD$
 
 Add default ssl path and cert for NetBSD
 
---- systems/pure-tls-20261112-17da78e/src/context.lisp.orig	2026-12-03 02:18:11.497498288 +0000
+--- systems/pure-tls-20261112-17da78e/src/context.lisp.orig	2026-11-13 13:27:46.000000000 +0000
 +++ systems/pure-tls-20261112-17da78e/src/context.lisp
 @@ -488,6 +488,7 @@ rewritten in place, as rotating a root may do."
                   "/etc/pki/tls/certs/ca-bundle.crt"        ; RHEL/CentOS
