@@ -1,0 +1,14 @@
+$NetBSD$
+
+BLAKE2s (Aseprite-v1.3.18.6-Source.zip) = 230e341c72909cfe5b7aba81c38d6e66ec65cb860dd0c4ce5baa553b374e05f1
+SHA512 (Aseprite-v1.3.18.6-Source.zip) = 75922f7ce7bda140550229e21ac4e59dff638011ccb56a882dde75d56ec49ad35afe7065d71ac735106ca3e22f41d726bbfc1cbcc4ae2760be9efa6b0f21072e
+Size (Aseprite-v1.3.18.6-Source.zip) = 80151325 bytes
+BLAKE2s (aseprite-skia-m124-08a5439a6b.zip) = 7057da5b017856a9ab1348d7716c54014279f28cee83ea36e137bfcbcd65163f
+SHA512 (aseprite-skia-m124-08a5439a6b.zip) = 10428d36c16c1f3d2b887a9bf573103ebf6347bca7e5af7e0229df61d9e8decfe141b26333f6985086c3d1d9b12ebb00b67d0f7b0d992a8d200704d49d52e797
+Size (aseprite-skia-m124-08a5439a6b.zip) = 71240611 bytes
+SHA1 (patch-CMakeLists.txt) = a4f925a32e56c59a012566adb404d6fa76f947c8
+SHA1 (patch-cmake_FindJpegTurbo.cmake) = ca28826f42469e5d618b61218aae6289e2627201
+SHA1 (patch-laf_base_thread.cpp) = 79d58853c29dbe24876270d8fb112f1cd9920f3b
+SHA1 (patch-laf_base_version.h) = bbe414682c2d1a33165c6199e369f1c6d487129d
+SHA1 (patch-third__party_CMakeLists.txt) = 280c7070cde6938e5b01cfb563900c1c8c72e2f9
+SHA1 (patch-third__party_lua_lprefix.h) = c3ebb08e1884c6c596b47817ba475455e787c04f

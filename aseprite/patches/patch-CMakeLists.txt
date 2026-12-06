@@ -1,0 +1,34 @@
+$NetBSD$
+
+Add USE_SHARED_WEBP and USE_SHARED_LIBARCHIVE options so the build can use
+the system libwebp/libarchive packages instead of the bundled copies.
+
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -74,6 +74,8 @@
+ option(USE_SHARED_PIXMAN  "Use your installed copy of pixman" off)
+ option(USE_SHARED_FREETYPE "Use shared FreeType library" off)
+ option(USE_SHARED_HARFBUZZ "Use shared HarfBuzz library" off)
++option(USE_SHARED_WEBP    "Use your installed copy of libwebp" off)
++option(USE_SHARED_LIBARCHIVE "Use your installed copy of libarchive" off)
+ option(ENABLE_ASEPRITE_EXE "Compile main Aseprite executable" on)
+ option(ENABLE_MEMLEAK      "Enable memory-leaks detector (only for developers)" off)
+ option(ENABLE_NEWS         "Enable the news in Home tab" on)
+@@ -382,9 +384,14 @@
+       set(WEBP_FOUND OFF)
+     endif()
+   else()
+-    set(WEBP_FOUND ON)
+-    set(WEBP_LIBRARIES webp webpdemux libwebpmux)
+-    set(WEBP_INCLUDE_DIR ${LIBWEBP_DIR}/src)
++    if(USE_SHARED_WEBP)
++      set(WEBP_FOUND ON)
++      set(WEBP_LIBRARIES webp webpdemux webpmux)
++    else()
++      set(WEBP_FOUND ON)
++      set(WEBP_LIBRARIES webp webpdemux libwebpmux)
++      set(WEBP_INCLUDE_DIR ${LIBWEBP_DIR}/src)
++    endif()
+   endif()
+ endif()
+ 

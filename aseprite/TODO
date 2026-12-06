@@ -1,7 +1,3 @@
-Fix build.
-
-Clean up package so it doesn't build/install stuff it doesn't need.
-
 Make it start:
 Unable to create user-interface display.
 Details: Unknown error
