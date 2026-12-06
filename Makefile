@@ -122,6 +122,7 @@ SUBDIR+=	a2ps-sharatype
 SUBDIR+=	aarch64-none-elf-binutils
 SUBDIR+=	aarch64-none-elf-gcc
 SUBDIR+=	abc
+SUBDIR+=	acarsdec
 SUBDIR+=	accountsservice
 SUBDIR+=	acl
 SUBDIR+=	acme-client
