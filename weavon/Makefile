@@ -12,6 +12,13 @@ LICENSE=	apache-2.0 AND mit
 
 RUSTFLAGS+=	-C link-arg=${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.lua}/lib
 
+INSTALLATION_DIRS+=	bin
+
+# The workspace root is a virtual manifest, so `cargo install --path .`
+# would fail; install the already-built CLI binary directly.
+do-install:
+	${INSTALL_PROGRAM} ${CARGO_WRKSRC}/target/release/weavon ${DESTDIR}${PREFIX}/bin/weavon
+
 .include "cargo-depends.mk"
 
 .include "../../lang/rust/cargo.mk"

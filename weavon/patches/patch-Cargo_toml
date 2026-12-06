@@ -1,0 +1,19 @@
+$NetBSD$
+
+Enable ThinLTO in the release profile.  The upstream release binary is built
+with `cargo build --profile dist`, which uses fat LTO.  pkgsrc builds with
+`cargo build --release` (no LTO), and without LTO the Lua 5.4 objects that
+`weavon-lua` bundles into its rlib are dropped by the linker: the symbols they
+provide (`luaopen_base`, `luaL_openlibs`, ...) are referenced by `mlua`, which
+is linked after `weavon-lua`, so the archive member is never pulled in.  ThinLTO
+makes rustc extract and link the bundled native objects separately, fixing the
+static-library link order.
+
+--- Cargo.toml.orig	2026-12-05 00:00:00.000000000 +0000
++++ Cargo.toml
+@@ -173,4 +173,5 @@
+ [profile.release]
+ debug = false
++lto = "thin"
+ 
+ # Release binaries for distribution. `release` stays fast for local benchmarks.
