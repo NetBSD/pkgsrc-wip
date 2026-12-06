@@ -4,13 +4,14 @@
 # package only builds the gateway (agentcc-gateway). Keep the version in one
 # place (VERSION below); DISTNAME and PKGNAME are derived from it so updating
 # is a one-line change and `make fetch` keeps working.
-VERSION=	1.58.0
+VERSION=	1.64.0
 DISTNAME=	future-agi-${VERSION}
 PKGNAME=	agentcc-gateway-${VERSION}
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=future-agi/}
 GITHUB_PROJECT=	future-agi
 GITHUB_TAG=	v${VERSION}
+PAX=		/bin/pax
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/future-agi/future-agi/
@@ -48,13 +49,16 @@ post-install:
 .include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"
 
-# PAX tool variable is not being set by go-module.mk's USE_TOOLS+= pax in
-# this pkgsrc version; set it explicitly for the do-install step.
-PAX=		/bin/pax
 
 # patches/ contains fixes not yet upstream:
-#   - patch-internal_routing_failover.go: round-robin/weighted routing was
-#     biased when failover is enabled (router selected twice per request).
-#   - patch-internal_server_handlers.go: wire ExecuteWithFirst into the
-#     non-stream and streaming failover paths.
+#   - patch-internal_routing_failover.go: round-robin (and adaptive while it
+#     learns) advanced its counter twice per request when failover is enabled,
+#     pinning traffic to one target.
+#   - patch-internal_routing_router.go: Router.HasTarget, so the server can
+#     tell whether the provider it resolved routes the request's model.
+#   - patch-internal_server_handlers.go, patch-internal_server_provider_failover.go:
+#     start the failover traversal from the provider the request resolved.
+#   - patch-internal_server_adaptive_routing_test.go,
+#     patch-internal_server_provider_health_test.go: fail the first routed
+#     target, since that target now serves the first attempt.
 # Regenerate with: diff -u ... > patches/patch-...  then `make distinfo`.

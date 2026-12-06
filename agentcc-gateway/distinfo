@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (future-agi-1.58.0.tar.gz) = 3b9a4f4909b3e05c38934e8aaa50f8b1410c6e1d875ed5bd2fe3bfc0fa3248d3
-SHA512 (future-agi-1.58.0.tar.gz) = 546f4134e6871e53baaf8f256bbd2196286dfed92609d1621910e551ed18b71c2a961553f6e07df61a5a220ea14c915629e9d80b97455d1f158c666b9c72fdd1
-Size (future-agi-1.58.0.tar.gz) = 82613350 bytes
+BLAKE2s (future-agi-1.64.0.tar.gz) = f50062c884d1cedac41630c6cfc1625cbea35c4e0991291125e5165c57cec51c
+SHA512 (future-agi-1.64.0.tar.gz) = 7293cc86cbe7177c5f0031d894bbd76b134d4b4f82d3dab9ab3924a49bb97c0e62e0bbdea0fe89dd727e55ac18b1690c16eac0c747f5658c9b76a5207c15701c
+Size (future-agi-1.64.0.tar.gz) = 113513639 bytes
 BLAKE2s (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 03371e0ad30714eb81f3613e1d710ab1771554035bcf8b4cd97e7bc4f2d5eadb
 SHA512 (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = c1b9f572957bc4ed1ad0c61d22b7b5d6a4c863df2aaeb4cf914e304af21d949c9cfc53dc8eb67aacdf3dd56f339ee6f4a1f5fa464121d9db79b7b3febfb3251b
 Size (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 45 bytes
@@ -102,5 +102,9 @@ Size (gopkg.in_yaml.v3_@v_v3.0.1.mod) = 95 bytes
 BLAKE2s (gopkg.in_yaml.v3_@v_v3.0.1.zip) = 2e80fa896e65b1ae160400012c71aeac70e22a31cac82ec4921c85a93d65774c
 SHA512 (gopkg.in_yaml.v3_@v_v3.0.1.zip) = d57b0d42c71ad6503415e42979b51b0dc7f6344072c728ab2e3d4bab88da7b7d775e7f261868909f990f6b44aed6c533966c97bbe333a0acd65fc8bac9d1d4ff
 Size (gopkg.in_yaml.v3_@v_v3.0.1.zip) = 104623 bytes
-SHA1 (patch-internal_routing_failover.go) = bef1b608b8ddd5175ebfc7979791544405d9360a
-SHA1 (patch-internal_server_handlers.go) = 4c8a428c615d17febc68d2c8e0efa852b03f9670
+SHA1 (patch-internal_routing_failover.go) = 88bf640da19b056141fd4717f5367f6b18b6b4d7
+SHA1 (patch-internal_routing_router.go) = 5024dccbe142665636363817d349752edd43273d
+SHA1 (patch-internal_server_adaptive_routing_test.go) = 19305bb9a1bc43d7e11fac7488f694f9ec74c8f4
+SHA1 (patch-internal_server_handlers.go) = a8d6b06f78b6f0bad1520af297a68b11a5c442c7
+SHA1 (patch-internal_server_provider_failover.go) = d791ed668c65d49f93bf6dd8e1d4080c359edebe
+SHA1 (patch-internal_server_provider_health_test.go) = 30a67e651960fee407e188bd6e63bf57ea4b3cc3

@@ -1,4 +1,4 @@
-wip/agentcc-gateway: Import agentcc-gateway-1.54.0
+wip/agentcc-gateway: Import agentcc-gateway-1.64.0
 
 Agent Command Center (agentcc-gateway) is a high-performance,
 OpenAI-compatible LLM gateway written in Go. It sits between an
