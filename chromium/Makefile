@@ -412,7 +412,7 @@ INSTALLATION_DIRS+=	share/applications
 INSTALLATION_DIRS+=	share/doc/${CHROMIUM}
 
 ICON_SIZES=		22_mono 24 48 64 128 256
-.for i in ${ICON_SIZES}
+.for i in ${ICON_SIZES} 32
 ICONS_DIR${i}+=		share/icons/hicolor/${i}x${i}/apps
 INSTALLATION_DIRS+=	${ICONS_DIR${i}}
 .endfor
@@ -442,6 +442,9 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/chrome/app/theme/chromium/product_logo_${i}.png \
 		${DESTDIR}${PREFIX}/${ICONS_DIR${i}}/${CHROMIUM}.png
 .endfor
+	${INSTALL_DATA} ${WRKSRC}/chrome/app/theme/chromium/linux/product_logo_32.xpm \
+		${DESTDIR}${PREFIX}/${ICONS_DIR32}/${CHROMIUM}.xpm
+
 .for i in locales resources
 	cd ${WRKSRC}/out/${BUILDTYPE} && \
 		${FIND} ${i} -type f -print | pax -rw -pmp ${DESTDIR}${PREFIX}/lib/${CHROMIUM}
