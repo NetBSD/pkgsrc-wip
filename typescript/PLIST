@@ -1,2 +1,2 @@
-@comment $NetBSD: PLIST,v 1.2 2026/10/01 12:45:21 kikadf Exp $
-bin/tsgo
+@comment $NetBSD$
+bin/tsc
