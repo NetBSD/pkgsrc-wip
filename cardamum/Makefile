@@ -17,7 +17,7 @@ USE_LANGUAGES=	c c++
 
 .include "cargo-depends.mk"
 
-USE_TOOLS+=	cmake
+USE_TOOLS+=	cmake pkg-config
 
 RUST_REQ=	1.89
 
