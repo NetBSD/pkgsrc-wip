@@ -78,7 +78,7 @@ EXTRA_LDFLAGS=		-L${PREFIX}/lib
 USE_TOOLS+=		pkg-config
 
 TOOL_DEPENDS+=		ninja-build-[0-9]*:../../devel/ninja-build
-TOOL_DEPENDS+=		gn-[0-9]*:../../wip/gn
+TOOL_DEPENDS+=		gn-[0-9]*:../../devel/gn
 TOOL_DEPENDS+=		cmake-[0-9]*:../../devel/cmake
 
 SUBST_CLASSES+=		path

@@ -16,7 +16,7 @@ HOMEPAGE=	https://github.com/aseprite/aseprite/
 COMMENT=	Animated sprite editor & pixel art tool
 LICENSE=	aseprite-license
 
-TOOL_DEPENDS+=	gn-[0-9]*:../../wip/gn
+TOOL_DEPENDS+=	gn-[0-9]*:../../devel/gn
 TOOL_DEPENDS+=	ninja-build-[0-9]*:../../devel/ninja-build
 
 WRKSRC=		${WRKDIR}
