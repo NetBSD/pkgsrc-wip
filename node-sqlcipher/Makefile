@@ -7,7 +7,7 @@ CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_GITHUB:=signalapp/}
 GITHUB_TAG=		v${PKGVERSION_NOREV}
 
-#TODO: MASTER_SITES for node_modules
+MASTER_SITES+=		https://distfiles.borderland.hu/
 DISTFILES+=		node-sqlcipher-node_modules-${SQLCIPHER_VER}.tar.gz
 DISTFILES+=		${DEFAULT_DISTFILES}
 
