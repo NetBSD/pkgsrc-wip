@@ -10,6 +10,7 @@ HOMEPAGE=	https://github.com/weavon/weavon/
 COMMENT=	Fast Rust drop-in replacement for Pandoc 3.13
 LICENSE=	apache-2.0 AND mit
 
+RUST_REQ=	1.88.0
 RUSTFLAGS+=	-C link-arg=${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.lua}/lib
 
 INSTALLATION_DIRS+=	bin
