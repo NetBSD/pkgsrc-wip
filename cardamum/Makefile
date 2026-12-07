@@ -6,7 +6,7 @@ MASTER_SITES=	${MASTER_SITE_GITHUB:=pimalaya/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/pimalaya/calendula/
+HOMEPAGE=	https://github.com/pimalaya/cardamum/
 COMMENT=	CLI to manage calendars
 LICENSE=	apache-2.0 OR mit
 
