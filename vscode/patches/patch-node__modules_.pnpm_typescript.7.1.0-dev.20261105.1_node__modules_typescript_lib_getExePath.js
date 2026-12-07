@@ -58,7 +58,7 @@ $NetBSD$
 -    }
 -
 +    let exeDir = "@PREFIX@/bin";
-+    let binName = "tsgo";
++    let binName = "tsc";
      let exe = path.join(exeDir, binName);
      if (process.platform === "win32") {
          exe += ".exe";

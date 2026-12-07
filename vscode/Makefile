@@ -1,10 +1,10 @@
 # $NetBSD: $
 
-DISTNAME=		vscode-1.147.0
+DISTNAME=		vscode-1.149.0
 CATEGORIES=		editors
 MASTER_SITES=		${MASTER_SITE_GITHUB:=microsoft/}
 GITHUB_TAG=		${PKGVERSION_NOREV}
-SOURCE_COMMIT_HASH=	69047191fc427f2f92828279aae1d90d8eeda7ab
+SOURCE_COMMIT_HASH=	fd90a6deb021003d28f232fd2199a70348aa3d28
 
 NODE_MODULES=		vscode-node_modules-${PKGVERSION_NOREV}.tar.gz
 MASTER_SITES+=		https://distfiles.borderland.hu/
@@ -22,7 +22,8 @@ USE_TOOLS+=		zip gmake pkg-config pax bash
 USE_CXX_FEATURES+=	c++20
 
 TOOL_DEPENDS+=		jq-[0-9]*:../../devel/jq
-TOOL_DEPENDS+=		typescript-[0-9]*:../../lang/typescript
+# vscode-1.149.0 uses typescript-7.1-dev, no stable release yet
+TOOL_DEPENDS+=		typescript-[0-9]*:../../wip/typescript
 TOOL_DEPENDS+=		ripgrep-[0-9]*:../../textproc/ripgrep
 TOOL_DEPENDS+=		wabt-[0-9]*:../../wip/wabt
 
