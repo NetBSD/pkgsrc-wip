@@ -1,0 +1,23 @@
+@comment $NetBSD$
+bin/comodoro
+man/man1/comodoro-account-check.1
+man/man1/comodoro-account-list.1
+man/man1/comodoro-account.1
+man/man1/comodoro-completion.1
+man/man1/comodoro-get.1
+man/man1/comodoro-json-schema.1
+man/man1/comodoro-manual.1
+man/man1/comodoro-mcp.1
+man/man1/comodoro-pause.1
+man/man1/comodoro-repl.1
+man/man1/comodoro-resume.1
+man/man1/comodoro-server-start.1
+man/man1/comodoro-server.1
+man/man1/comodoro-set.1
+man/man1/comodoro-start.1
+man/man1/comodoro-stop.1
+man/man1/comodoro-watch.1
+man/man1/comodoro.1
+share/bash-completion/completions/comodoro
+share/fish/vendor_completions.d/comodoro.fish
+share/zsh/site-functions/_comodoro

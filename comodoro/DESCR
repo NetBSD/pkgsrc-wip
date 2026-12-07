@@ -1,0 +1,16 @@
+CLI to manage timers
+
+Features
+
+ - Shared timer: one server owns it, any number of clients drive it and watch it
+ - Status bars without polling: comodoro watch prints the timer on every change
+   the server pushes
+ - Local socket and TCP: either transport, or both at once
+ - Open protocol: plain JSON-RPC 2.0, drivable from any language
+ - Any cycles: Pomodoro or any named durations, looping forever or a fixed
+   number of times
+ - Hooks: a command, a desktop notification or both on any timer event, the
+   cycle given as variables
+ - REPL running commands one per line, and MCP server serving the timer to an
+   AI agent
+ - JSON output of every command, described by comodoro json-schema

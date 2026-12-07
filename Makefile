@@ -578,6 +578,7 @@ SUBDIR+=	comblas
 SUBDIR+=	commandergenius
 SUBDIR+=	common-mml
 SUBDIR+=	commoncpp2
+SUBDIR+=	comodoro
 SUBDIR+=	compare
 SUBDIR+=	compat32_expat
 SUBDIR+=	compat32_fontconfig
