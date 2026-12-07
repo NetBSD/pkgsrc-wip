@@ -3,6 +3,9 @@ $NetBSD$
 Add USE_SHARED_WEBP and USE_SHARED_LIBARCHIVE options so the build can use
 the system libwebp/libarchive packages instead of the bundled copies.
 
+With the skia backend, fall back to the system libwebp when Skia was
+built against it instead of a bundled copy.
+
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
 @@ -74,6 +74,8 @@
@@ -14,7 +17,18 @@ the system libwebp/libarchive packages instead of the bundled copies.
  option(ENABLE_ASEPRITE_EXE "Compile main Aseprite executable" on)
  option(ENABLE_MEMLEAK      "Enable memory-leaks detector (only for developers)" off)
  option(ENABLE_NEWS         "Enable the news in Home tab" on)
-@@ -382,9 +384,14 @@
+@@ -375,16 +377,24 @@
+     find_library(WEBP_LIBRARIES webp
+       NAMES libwebp # required for Windows
+       PATHS "${SKIA_LIBRARY_DIR}" NO_DEFAULT_PATH)
+-    set(WEBP_INCLUDE_DIR "${SKIA_DIR}/third_party/externals/libwebp/src")
+     if(WEBP_LIBRARIES)
++      set(WEBP_INCLUDE_DIR "${SKIA_DIR}/third_party/externals/libwebp/src")
+       set(WEBP_FOUND ON)
++    elseif(USE_SHARED_WEBP)
++      set(WEBP_FOUND ON)
++      set(WEBP_LIBRARIES webp webpdemux webpmux)
+     else()
        set(WEBP_FOUND OFF)
      endif()
    else()
