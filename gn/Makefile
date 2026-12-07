@@ -12,9 +12,9 @@ HOMEPAGE=	https://gn.googlesource.com/gn/
 COMMENT=	Meta-build system that generates build files for Ninja
 LICENSE=	modified-bsd
 
-REPLACE_PYTHON=	build/gen.py
-
 TOOL_DEPENDS+=	ninja-build-[0-9]*:../../devel/ninja-build
+
+REPLACE_PYTHON=	build/gen.py
 
 USE_LANGUAGES=	c c++
 
@@ -34,7 +34,6 @@ do-build:
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/out/gn ${DESTDIR}${PREFIX}/bin
-
 
 .include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"
