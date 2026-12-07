@@ -5798,6 +5798,7 @@ SUBDIR+=	terraform-provider-postgresql
 SUBDIR+=	terraform-provider-random3
 SUBDIR+=	terraform-provider-time
 SUBDIR+=	terraform-provider-tls
+SUBDIR+=	terraform-provider-upcloud
 SUBDIR+=	terrascan
 SUBDIR+=	tesseract-game
 SUBDIR+=	tesseract-game-svn
