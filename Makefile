@@ -449,6 +449,7 @@ SUBDIR+=	canto-daemon
 SUBDIR+=	canu
 SUBDIR+=	capicxx-core-runtime
 SUBDIR+=	carburetta
+SUBDIR+=	cardamum
 SUBDIR+=	cardpeek
 SUBDIR+=	cargo-deb
 SUBDIR+=	carla

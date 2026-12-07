@@ -1,0 +1,14 @@
+CLI to manage contacts
+
+Features
+
+ - Unified API for addressbooks and cards, the same on every backend
+ - Protocol-specific APIs exposing the full surface of CardDAV, JMAP, Microsoft
+   Graph, Google People and vdir
+ - Local stores: vdir and pimdir, the offline store Neverest syncs
+ - One query language to search cards, whatever the backend
+ - Card editing from field flags, a vCard file or your own editor
+ - REPL and MCP server running commands over a connection kept for the session
+ - JSON output of every command, described by cardamum json-schema
+ - TLS via Rustls (rustls-ring default, rustls-aws) or Native TLS (native-tls),
+   client certificates included
