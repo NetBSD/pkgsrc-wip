@@ -9,7 +9,7 @@ GITHUB_PROJECT=		Signal-Desktop
 GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 NODE_MODULES=		signal-desktop-node_modules-${PKGVERSION_NOREV}.tar.gz
-#MASTER_SITES+=		https://distfiles.borderland.hu/
+MASTER_SITES+=		https://distfiles.borderland.hu/
 DISTFILES+=		${NODE_MODULES}
 DISTFILES+=		${DEFAULT_DISTFILES}
 
