@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	weavon-0.2.0
+DISTNAME=	weavon-0.3.0
 CATEGORIES=	converters
 MASTER_SITES=	${MASTER_SITE_GITHUB:=weavon/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
@@ -14,10 +14,7 @@ RUSTFLAGS+=	-C link-arg=${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.lua}/lib
 
 INSTALLATION_DIRS+=	bin
 
-# The workspace root is a virtual manifest, so `cargo install --path .`
-# would fail; install the already-built CLI binary directly.
-do-install:
-	${INSTALL_PROGRAM} ${CARGO_WRKSRC}/target/release/weavon ${DESTDIR}${PREFIX}/bin/weavon
+CARGO_INSTALL_ARGS=	install --path crates/weavon-cli --root ${DESTDIR}${PREFIX} ${DEFAULT_CARGO_ARGS}
 
 .include "cargo-depends.mk"
 
