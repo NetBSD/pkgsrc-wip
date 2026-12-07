@@ -2889,6 +2889,7 @@ SUBDIR+=	ouch
 SUBDIR+=	outguess
 SUBDIR+=	overgod
 SUBDIR+=	overgrowth
+SUBDIR+=	ovhcloud-cli
 SUBDIR+=	owamp
 SUBDIR+=	owntone
 SUBDIR+=	oww-nox11
