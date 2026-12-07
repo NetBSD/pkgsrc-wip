@@ -1,6 +1,6 @@
 # $NetBSD$
 
-VERSION=		2.0.0
+VERSION=		2.0.1
 DISTNAME=		fibers-${VERSION}
 PKGNAME=		guile-fibers-${VERSION}
 MASTER_SITES=		${MASTER_SITE_CODEBERG:=guile/}
@@ -13,7 +13,7 @@ HOMEPAGE=	https://codeberg.org/guile/fibers
 COMMENT=	Go-like concurrency for Guile in the tradition of Concurrent ML
 LICENSE=	gnu-lgpl-v3
 
-# Upstream seems to think it's better not to provide a "make dist" artifact.
+# Upstream thinks it's better not to provide a "make dist" artifact.
 # Instead, the "release" is a git snapshot.
 USE_TOOLS+=	pkg-config autoconf automake makeinfo
 GNU_CONFIGURE=	yes

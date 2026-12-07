@@ -1,5 +1,5 @@
 $NetBSD$
 
-BLAKE2s (fibers-2.0.0.tar.gz) = 010fdceb0519dac898ce224e65c0288d0651d66d91ce18643902c575fd8fcf22
-SHA512 (fibers-2.0.0.tar.gz) = 959a73f8c4e55488e5ca7cf362ab0423c7d350887bf54ce462f2a1c74dddf8317b8be867a7467c94048513041e1889b82f4aa7b8d308440bb9acfb95a4457989
-Size (fibers-2.0.0.tar.gz) = 128005 bytes
+BLAKE2s (fibers-2.0.1.tar.gz) = d38d58e600854637953ca2bfe144fb689e52835a61370ecd2e3a7fef8f47db37
+SHA512 (fibers-2.0.1.tar.gz) = e5561ccfbb020e7e8fd83e99fe9ce0b75fb2cf32b5e6b4d810d08d2854a903af6eea749cbb402390b7cdc9e071bededa751f329454181a8b7dd295f5917a4fd6
+Size (fibers-2.0.1.tar.gz) = 128693 bytes

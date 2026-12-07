@@ -1,4 +1,4 @@
-devel/guile-fibers: Add version 2.0.0
+devel/guile-fibers: Add version 2.0.1
 
 Fibers is a facility that provides Go-like concurrency for Guile
 Scheme, in the tradition of Concurrent ML.
