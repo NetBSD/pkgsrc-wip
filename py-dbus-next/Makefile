@@ -1,16 +1,23 @@
 # $NetBSD$
 
-DISTNAME=	dbus_next-0.1.3
-PKGNAME=	${PYPKGPREFIX}-dbus-next-0.1.3
+DISTNAME=	dbus_next-0.2.3
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	sysutils python
-MASTER_SITES=	https://files.pythonhosted.org/packages/74/fd/22ea28b12c501e8d9586ce8547889e8ad83e6e6149fcf1edc7e3e900d068/
+MASTER_SITES=	${MASTER_SITE_PYPI:=d/dbus-next/}
 
-MAINTAINER=	kamelderouiche@yahoo.com
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/altdesktop/python-dbus-next
 COMMENT=	Zero-dependency DBus library for Python with asyncio support
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-asyncio>=0.14.0:../../devel/py-test-asyncio
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=2.11.1:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-timeout>=1.4.2:../../devel/py-test-timeout
+
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	315 # no_type_check_decorator
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

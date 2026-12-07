@@ -1,20 +1,21 @@
 @comment $NetBSD$
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/dbus_next/__init__.py
 ${PYSITELIB}/dbus_next/__init__.pyc
 ${PYSITELIB}/dbus_next/__init__.pyo
+${PYSITELIB}/dbus_next/__version__.py
+${PYSITELIB}/dbus_next/__version__.pyc
+${PYSITELIB}/dbus_next/__version__.pyo
 ${PYSITELIB}/dbus_next/_private/__init__.py
 ${PYSITELIB}/dbus_next/_private/__init__.pyc
 ${PYSITELIB}/dbus_next/_private/__init__.pyo
 ${PYSITELIB}/dbus_next/_private/address.py
 ${PYSITELIB}/dbus_next/_private/address.pyc
 ${PYSITELIB}/dbus_next/_private/address.pyo
-${PYSITELIB}/dbus_next/_private/auth.py
-${PYSITELIB}/dbus_next/_private/auth.pyc
-${PYSITELIB}/dbus_next/_private/auth.pyo
 ${PYSITELIB}/dbus_next/_private/constants.py
 ${PYSITELIB}/dbus_next/_private/constants.pyc
 ${PYSITELIB}/dbus_next/_private/constants.pyo
@@ -24,6 +25,9 @@ ${PYSITELIB}/dbus_next/_private/marshaller.pyo
 ${PYSITELIB}/dbus_next/_private/unmarshaller.py
 ${PYSITELIB}/dbus_next/_private/unmarshaller.pyc
 ${PYSITELIB}/dbus_next/_private/unmarshaller.pyo
+${PYSITELIB}/dbus_next/_private/util.py
+${PYSITELIB}/dbus_next/_private/util.pyc
+${PYSITELIB}/dbus_next/_private/util.pyo
 ${PYSITELIB}/dbus_next/aio/__init__.py
 ${PYSITELIB}/dbus_next/aio/__init__.pyc
 ${PYSITELIB}/dbus_next/aio/__init__.pyo
@@ -33,6 +37,9 @@ ${PYSITELIB}/dbus_next/aio/message_bus.pyo
 ${PYSITELIB}/dbus_next/aio/proxy_object.py
 ${PYSITELIB}/dbus_next/aio/proxy_object.pyc
 ${PYSITELIB}/dbus_next/aio/proxy_object.pyo
+${PYSITELIB}/dbus_next/auth.py
+${PYSITELIB}/dbus_next/auth.pyc
+${PYSITELIB}/dbus_next/auth.pyo
 ${PYSITELIB}/dbus_next/constants.py
 ${PYSITELIB}/dbus_next/constants.pyc
 ${PYSITELIB}/dbus_next/constants.pyo
@@ -60,6 +67,7 @@ ${PYSITELIB}/dbus_next/message_bus.pyo
 ${PYSITELIB}/dbus_next/proxy_object.py
 ${PYSITELIB}/dbus_next/proxy_object.pyc
 ${PYSITELIB}/dbus_next/proxy_object.pyo
+${PYSITELIB}/dbus_next/py.typed
 ${PYSITELIB}/dbus_next/service.py
 ${PYSITELIB}/dbus_next/service.pyc
 ${PYSITELIB}/dbus_next/service.pyo

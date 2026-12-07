@@ -1,5 +1,5 @@
 $NetBSD$
 
-RMD160 (dbus_next-0.1.3.tar.gz) = c95e4f8724b4c90e909b9f013c08ae5d7c7d755d
-SHA512 (dbus_next-0.1.3.tar.gz) = 3346ce07fbd0121b296ab348e35d7307baf57f223bd363d21a6f3b6340fc552457372aa2ee8e5779f9950d82644a22591337ee55667cc1ce4cf310cfb798ebcb
-Size (dbus_next-0.1.3.tar.gz) = 55690 bytes
+BLAKE2s (dbus_next-0.2.3.tar.gz) = 79dfc3f23646e3abe472b35e14dcae8f0aacd35e7d5b04bc27a04c77b9b623ed
+SHA512 (dbus_next-0.2.3.tar.gz) = 05d0ab0d6035fb65e73632c2cd5e9fdd377afad12186a6bd7301bcb7fb151bbffcb51aa1579fd1c7bf45e3904e43b7eebf1e43ee881751b28c36ad41ac9d96e4
+Size (dbus_next-0.2.3.tar.gz) = 71112 bytes
