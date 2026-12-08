@@ -13,7 +13,6 @@ COMMENT=	Flexible and fast web server
 LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}/webserver-${GIT_COMMIT}
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes

@@ -1,5 +1,4 @@
 # $NetBSD$
-#
 
 PKGNAME=	p5-mha4mysql-node-0.56
 GIT_COMMIT=	ef26bdeeeb16c4c1c5e37bdaa276d118ffdd85e7
@@ -13,7 +12,6 @@ COMMENT=	Master High Availability Manager and tools for MySQL
 LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}/mha4mysql-node-${GIT_COMMIT}
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 DEPENDS+=	p5-DBD-mysql>=1:../../databases/p5-DBD-mysql
 DEPENDS+=	p5-DBI>=1.13:../../databases/p5-DBI

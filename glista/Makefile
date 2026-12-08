@@ -1,5 +1,4 @@
 # $NetBSD$
-#
 
 DISTNAME=	glista-0.3
 CATEGORIES=	time gnome
@@ -8,8 +7,6 @@ MASTER_SITES=	https://storage.googleapis.com/google-code-archive-downloads/v2/co
 MAINTAINER=	kamel.derouiche@gmail.com
 HOMEPAGE=	http://prematureoptimization.org/glista/
 COMMENT=	Simple task list management utility
-
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 USE_DIRS+=	xdg-1.4
 GNU_CONFIGURE=	yes

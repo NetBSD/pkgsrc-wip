@@ -13,7 +13,6 @@ GIT_REPO.todo.txt-cli=	https://github.com/ginatrapani/todo.txt-cli.git
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://todotxt.com/
 
-PKG_DESTDIR_SUPPORT=	user-destdir
 DEPENDS=		bash>=4.3:../../shells/bash
 DEPENDS+=		bash-completion>=2.1:../../shells/bash-completion
 

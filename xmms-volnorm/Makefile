@@ -1,5 +1,4 @@
 # $NetBSD$
-#
 
 DISTNAME=	volnorm-0.8.3
 PKGNAME=	xmms-${DISTNAME}
@@ -10,8 +9,6 @@ MAINTAINER=	izaac@setec.org
 HOMEPAGE=	https://volnorm.sourceforge.net/index.html
 COMMENT=	Volumne normalizer for XMMS
 LICENSE=	gnu-gpl-v2
-
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes

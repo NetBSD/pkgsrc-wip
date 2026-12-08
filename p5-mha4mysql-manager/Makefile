@@ -12,7 +12,6 @@ COMMENT=	Master High Availability Manager and tools for MySQL
 LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}/mha4mysql-manager-${GIT_COMMIT}
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 DEPENDS+=	p5-DBD-mysql>=4:../../databases/p5-DBD-mysql
 DEPENDS+=	p5-DBI>=1:../../databases/p5-DBI

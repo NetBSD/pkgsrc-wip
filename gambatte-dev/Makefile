@@ -1,5 +1,4 @@
 # $NetBSD: Makefile,v 1.1 2013/12/24 13:24:17 othyro Exp $
-#
 
 DISTNAME=	gambatte_src-r550
 PKGNAME=	${DISTNAME:C/_.*/-dev-5.5.0/1}
@@ -12,8 +11,6 @@ COMMENT=	Game Boy Color emulator
 LICENSE=	gnu-gpl-v2
 
 TOOL_DEPENDS+=	scons-[0-9]*:../../devel/scons
-
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 USE_LANGUAGES=		c c++
 INSTALLATION_DIRS=	bin share/doc/gambatte

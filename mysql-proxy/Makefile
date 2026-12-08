@@ -1,5 +1,4 @@
 # $NetBSD: Makefile,v 1.6 2014/10/10 14:06:04 fhajny Exp $
-#
 
 DISTNAME=	mysql-proxy-0.8.5
 PKGNAME=	${DISTNAME:S/mysql/mysql${_MYSQL_VERSION}/}
@@ -10,8 +9,6 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://dev.mysql.com/downloads/mysql-proxy/
 COMMENT=	Monitor, analyze, or transform the communication of MySQL
 LICENSE=	gnu-gpl-v2
-
-PKG_DESTDIR_SUPPORT=	user-destdir
 
 LUA_VERSIONS_ACCEPTED=		51
 MYSQL_VERSIONS_ACCEPTED=	56 55
