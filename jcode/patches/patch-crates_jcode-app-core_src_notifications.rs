@@ -7,7 +7,7 @@ one, so gate it on "unix except macOS" rather than on Linux.
 
 --- crates/jcode-app-core/src/notifications.rs.orig
 +++ crates/jcode-app-core/src/notifications.rs
-@@ -709,7 +709,10 @@
+@@ -800,7 +800,10 @@
              reap_notification_child(child);
          }
      }
@@ -18,8 +18,8 @@ one, so gate it on "unix except macOS" rather than on Linux.
 +    #[cfg(all(unix, not(target_os = "macos")))]
      {
          let _ = (subtitle, sound);
-         if let Ok(child) = std::process::Command::new("notify-send")
-@@ -724,7 +727,7 @@
+         if let Ok(child) = jcode_env::command("notify-send")
+@@ -815,7 +818,7 @@
              reap_notification_child(child);
          }
      }

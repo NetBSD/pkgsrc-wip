@@ -43,7 +43,7 @@ notify-send arm calls a function that does not exist on the BSDs.
  fn reap_notification_child(mut child: std::process::Child) {
      let _ = std::thread::Builder::new()
          .name("jcode-notification-child".to_string())
-@@ -347,7 +366,9 @@
+@@ -362,7 +381,9 @@
          }
      }
  
@@ -52,9 +52,9 @@ notify-send arm calls a function that does not exist on the BSDs.
 +    // BSDs alike; gate on "unix minus macOS" so BSD desktops get notices too.
 +    #[cfg(all(unix, not(target_os = "macos")))]
      {
-         if let Ok(child) = std::process::Command::new("notify-send")
+         if let Ok(child) = jcode_env::command("notify-send")
              .arg("--app-name=jcode")
-@@ -388,7 +409,7 @@
+@@ -403,7 +424,7 @@
              .spawn();
      }
  
