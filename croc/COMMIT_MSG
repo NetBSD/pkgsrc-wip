@@ -1,10 +1,4 @@
-croc: Update to version 11.6.9
+croc: Update to version 11.7.2
 
 What's Changed
-chore: add fyra stack relay by @addidotlol in #1482
-fix: restore remembered zip option for sends by @pcbeingused33 in #1483
-fix: restore remembered upload limit for sends by @pcbeingused33 in #1484
-fix: update tests for current public relay pool by @schollz in #1485
-docs: document relay room and join limit options by @kayaal34 in #1486
-chore: update dependencies by @schollz in #1488
-
+fix: banner croc-update by @schollz in #1497

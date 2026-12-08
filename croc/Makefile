@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.32 2026/07/08 18:32:31 bsiegert Exp $
 
-DISTNAME=	croc-11.6.9
+DISTNAME=	croc-11.7.2
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=schollz/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
@@ -44,6 +44,7 @@ pre-build:
 
 post-install:
 	${RM} -f ${DESTDIR}${PREFIX}/bin/install
+	${RM} -f ${DESTDIR}${PREFIX}/bin/go-peer
 
 .include "go-modules.mk"
 .include "../../lang/go/go-module.mk"
