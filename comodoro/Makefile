@@ -7,7 +7,7 @@ GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/pimalaya/comodoro/
-COMMENT=	CLI to manage calendars
+COMMENT=	CLI to manage timers
 LICENSE=	apache-2.0 OR mit
 
 # See, https://github.com/briansmith/ring/issues/1999
