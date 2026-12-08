@@ -1,4 +1,4 @@
-zig-git: update to v.0.18.0-dev.1180+2e9bb03df
+zig-git: update to zig-git-0.18.0pre1697nb20261208
 
 Development snapshot of Zig master, built against LLVM 23 from wip/llvm
 (lang/zig 0.17.0 follows lang/llvm 22; Zig master requires LLVM 23.x).

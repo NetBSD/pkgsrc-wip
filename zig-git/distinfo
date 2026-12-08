@@ -1,4 +1,4 @@
 $NetBSD$
 
 SHA1 (patch-CMakeLists.txt) = bb3561135250f31f0023700bb13625eaafabae88
-SHA1 (patch-build.zig) = 98d6c64e74024312e8e27191103c6c90ad10d840
+SHA1 (patch-build.zig) = 46cef59cec636d8f80d44311bf24bf43c17449dd
