@@ -15,7 +15,7 @@ RUSTFLAGS+=	-C link-arg=${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.lua}/lib
 
 INSTALLATION_DIRS+=	bin
 
-CARGO_INSTALL_ARGS=	install --path crates/weavon-cli --root ${DESTDIR}${PREFIX} ${DEFAULT_CARGO_ARGS}
+CARGO_INSTALL_PATH=	crates/weavon-cli
 
 .include "cargo-depends.mk"
 
