@@ -6004,6 +6004,7 @@ SUBDIR+=	unmo3
 SUBDIR+=	unnethack
 SUBDIR+=	unrealtournament-server
 SUBDIR+=	up
+SUBDIR+=	upcloud-cli
 SUBDIR+=	uperf
 SUBDIR+=	uprof
 SUBDIR+=	ups-nut
