@@ -1,4 +1,4 @@
-editors/fresh: Update to version 0.5.10
+editors/fresh: Update to version 0.5.11. Rework the trash patch for NetBSD.
 
 Packaged in wip by Chavdar Ivanov.
 
