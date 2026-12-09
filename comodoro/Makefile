@@ -22,6 +22,7 @@ USE_TOOLS+=	pkg-config
 RUST_REQ=	1.89
 
 INSTALLATION_DIRS=	bin
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 INSTALLATION_DIRS+=	share/bash-completion/completions
 INSTALLATION_DIRS+=	share/fish/vendor_completions.d
 INSTALLATION_DIRS+=	share/zsh/site-functions
@@ -32,12 +33,15 @@ RUSTFLAGS+=		-C link-arg=${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.dbus}/lib
 BIN_CMD=		${WRKSRC}/target/release/comodoro
 
 pre-install:
+	${MKDIR} ${WRKSRC}/man1
+	cd ${WRKSRC} && ${BIN_CMD} manuals --dir ${WRKSRC}/man1
 	cd ${WRKSRC} && ${BIN_CMD} completion bash > comodoro.bash
 	cd ${WRKSRC} && ${BIN_CMD} completion fish > comodoro.fish
 	cd ${WRKSRC} && ${BIN_CMD} completion zsh > comodoro.zsh
 
 do-install:
 	${INSTALL_PROGRAM} ${BIN_CMD} ${DESTDIR}${PREFIX}/bin
+	${INSTALL_DATA} ${WRKSRC}/man1/*.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 	${INSTALL_DATA} ${WRKSRC}/comodoro.bash ${DESTDIR}${PREFIX}/share/bash-completion/completions/comodoro
 	${INSTALL_DATA} ${WRKSRC}/comodoro.fish ${DESTDIR}${PREFIX}/share/fish/vendor_completions.d/comodoro.fish
 	${INSTALL_DATA} ${WRKSRC}/comodoro.zsh ${DESTDIR}${PREFIX}/share/zsh/site-functions/_comodoro
