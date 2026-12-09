@@ -1,0 +1,26 @@
+$NetBSD$
+
+Add OS_NETBSD to the critical_wait.h include guard and the
+SetParentSync declaration so they are visible on NetBSD
+(mirrors OS_LINUX).
+
+--- native/util.h
++++ native/util.h
+@@ -17,7 +17,7 @@
+ #include "include/cef_task.h"
+ #include "critical_wait.h"
+ 
+-#if defined(OS_LINUX)
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+ #include "critical_wait.h"
+ #endif
+ 
+@@ -113,7 +113,7 @@
+                CefWindowHandle parentHandle,
+                base::OnceClosure callback);
+ 
+-#if defined(OS_LINUX)
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+ void SetParentSync(CefWindowHandle browserHandle,
+                    CefWindowHandle parentHandle,
+                    CriticalWait* waitCond,

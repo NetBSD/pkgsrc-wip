@@ -1,0 +1,8 @@
+JCEF (Java Chromium Embedded Framework) is a lightweight Java library
+that allows embedding the CEF browser into Java applications. It is
+used by JetBrains IDEs (IntelliJ IDEA, PyCharm, WebStorm, etc.) to
+render web content inside the IDE.
+
+This package provides the JCEF native library (libjcef.so), the helper
+process (jcef_helper), and the Java jar (jcef.jar) for linking against
+the separately installed libcef package.

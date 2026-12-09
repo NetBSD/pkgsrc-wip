@@ -1,0 +1,16 @@
+$NetBSD$
+
+Add OS_NETBSD to the GetDrawableOfCanvas guard so the X11 canvas
+function is declared on NetBSD (mirrors OS_LINUX).
+
+--- native/jni_util.h
++++ native/jni_util.h
+@@ -29,7 +29,7 @@
+ 
+ #if defined(OS_WIN)
+ HWND GetHwndOfCanvas(jobject canvas, JNIEnv* env);
+-#elif defined(OS_LINUX)
++#elif defined(OS_LINUX) || defined(OS_NETBSD)
+ unsigned long GetDrawableOfCanvas(jobject canvas, JNIEnv* env);
+ #endif
+ 

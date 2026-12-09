@@ -1,0 +1,6 @@
+Add wip/jcef: JetBrains Chromium Embedded Framework (JCEF)
+
+JCEF is a lightweight Java library for embedding the CEF browser into
+Java applications. It is used by JetBrains IDEs to render web content
+inside the IDE. This package provides jcef.jar, libjcef.so and
+jcef_helper, linking against the separately installed wip/libcef.

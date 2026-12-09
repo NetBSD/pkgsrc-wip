@@ -1,0 +1,98 @@
+$NetBSD$
+
+# remote_CMakeLists_txt
+
+--- remote/CMakeLists.txt.orig
++++ remote/CMakeLists.txt
+@@ -6,7 +6,6 @@
+ set(Boost_NO_WARN_NEW_VERSIONS 1)
+ find_package(Boost REQUIRED COMPONENTS filesystem)
+ find_package(Thrift CONFIG REQUIRED)
+-vcpkg_bring_host_thrift()
+ 
+ SET_CEF_TARGET_OUT_DIR()
+ 
+@@ -15,37 +14,7 @@
+         cef_client.thrift
+         shared.thrift)
+ 
+-foreach (FILE ${THRIFT_FILES})
+-    message(STATUS "Compile ${FILE} to C++...")
+-    execute_process(
+-            COMMAND ${THRIFT_COMPILER_HOST} --gen cpp -r ${CMAKE_CURRENT_SOURCE_DIR}/${FILE}
+-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+-            RESULT_VARIABLE thrift_result
+-    )
+-    if (thrift_result AND NOT STATUS EQUAL 0)
+-        message(FATAL_ERROR "Failed to compile ${FILE}: ${thrift_result}")
+-    endif ()
+-
+-    message(STATUS "Compile ${FILE} to Java...")
+-    execute_process(
+-            COMMAND ${THRIFT_COMPILER_HOST} --gen java:generated_annotations=suppress -out ${CMAKE_SOURCE_DIR}/java ${CMAKE_CURRENT_SOURCE_DIR}/${FILE}
+-            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/java
+-            RESULT_VARIABLE thrift_result
+-    )
+-    if (thrift_result AND NOT STATUS EQUAL 0)
+-        message(FATAL_ERROR "Failed to compile ${FILE}: ${thrift_result}")
+-    endif ()
+-endforeach ()
+-
+-message(STATUS "Patching java interfaces at ${CMAKE_SOURCE_DIR}/java/com/jetbrains/cef/remote/thrift_codegen...")
+-execute_process(
+-        COMMAND ${Python_EXECUTABLE} "${CMAKE_SOURCE_DIR}/jb/tools/common/patch_thrift_interfaces.py" "${CMAKE_SOURCE_DIR}/java/com/jetbrains/cef/remote/thrift_codegen/"
+-        RESULT_VARIABLE result
+-)
+-
+-if (result AND NOT STATUS EQUAL 0)
+-    message(FATAL_ERROR "Failed to run the patch script: ${thrift_result}")
+-endif ()
++message(STATUS "Using pre-generated thrift codegen files.")
+ 
+ include_directories(${Boost_INCLUDE_DIRS})
+ 
+@@ -59,7 +28,7 @@
+     set(Boost_USE_STATIC_RUNTIME OFF)
+ endif ()
+ 
+-if (OS_LINUX)
++if (OS_LINUX OR OS_NETBSD)
+     add_link_options(-static-libstdc++)
+ endif ()
+ 
+@@ -234,7 +203,7 @@
+     add_executable(${EXECUTABLE_NAME} MACOSX_BUNDLE ${SERVER_SOURCES})
+ endif ()
+ 
+-if (OS_LINUX)
++if (OS_LINUX OR OS_NETBSD)
+     list(APPEND SERVER_SOURCES ../native/critical_wait_posix.cpp)
+     add_executable(${EXECUTABLE_NAME} ${SERVER_SOURCES})
+ endif ()
+@@ -307,7 +276,7 @@
+     COPY_FILES("${EXECUTABLE_NAME}" "icudtl.dat" "${CEF_TARGET_OUT_DIR}/lib" "${CEF_TARGET_OUT_DIR}/bin")
+ endif ()
+ 
+-if (OS_LINUX)
++if (OS_LINUX OR OS_NETBSD)
+     ADD_LOGICAL_TARGET("libcef_lib" "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
+     COPY_FILES("${EXECUTABLE_NAME}" "${CEF_BINARY_FILES}" "${CEF_BINARY_DIR}" "${CEF_TARGET_OUT_DIR}")
+     COPY_FILES(${EXECUTABLE_NAME} "${CEF_RESOURCE_FILES}" "${CEF_RESOURCE_DIR}" "${CEF_TARGET_OUT_DIR}")
+@@ -413,7 +382,7 @@
+             windows/WindowsPipe.cpp
+             PlatformUtilsWin.cpp
+     )
+-elseif (OS_LINUX)
++elseif (OS_LINUX OR OS_NETBSD)
+     list(APPEND shared_mem_helper_SOURCES
+             ../native/JavaKeyCode2X11.cpp
+             PlatformUtilsLinux.cpp
+@@ -444,7 +413,7 @@
+     target_compile_options(shared_mem_helper PRIVATE -Wno-missing-template-arg-list-after-template-kw)
+ endif ()
+ 
+-if (OS_LINUX)
++if (OS_LINUX OR OS_NETBSD)
+     target_link_libraries(shared_mem_helper rt)
+ 
+     # Export only JNI symbols (especially important when statically linking other libraries, e.g., libstdc++)

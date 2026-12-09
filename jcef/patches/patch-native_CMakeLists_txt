@@ -1,0 +1,75 @@
+$NetBSD$
+
+Add NetBSD (OS_NETBSD) support to the native CMake build:
+- Add OS_NETBSD branches alongside OS_LINUX for source lists and target setup
+- Use -Wl,-R$ORIGIN instead of CMake's INSTALL_RPATH (NetBSD ld doesn't
+  understand GNU -rpath syntax)
+
+--- native/CMakeLists.txt.orig	2026-11-13 14:59:00.000000000 +0300
++++ native/CMakeLists.txt	2026-12-09 05:20:00.275544582 +0300
+@@ -165,6 +165,15 @@
+   util_linux.cpp
+   util_posix.cpp
+   )
++set(JCEF_SRCS_NETBSD
++  critical_wait_posix.cpp
++  jni_util_linux.cpp
++  JavaKeyCode2X11.cpp
++  temp_window_x11.cc
++  temp_window_x11.h
++  util_linux.cpp
++  util_posix.cpp
++  )
+ set(JCEF_SRCS_MAC
+   critical_wait_posix.cpp
+   temp_window_mac.h
+@@ -194,6 +203,9 @@
+ set(JCEF_HELPER_SRCS_LINUX
+   util_posix.cpp
+   )
++set(JCEF_HELPER_SRCS_NETBSD
++  util_posix.cpp
++  )
+ set(JCEF_HELPER_SRCS_MAC
+   util_posix.cpp
+   )
+@@ -220,7 +232,7 @@
+   set(JCEF_HELPER_TARGET "jcef_helper")
+ endif()
+ 
+-if(OS_LINUX OR OS_WINDOWS)
++if(OS_LINUX OR OS_NETBSD OR OS_WINDOWS)
+   # Logical target used to link the libcef library on Linux and Windows.
+   # On macOS the CEF framework is loaded dynamically at startup.
+   ADD_LOGICAL_TARGET("libcef_lib" "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
+@@ -234,7 +246,7 @@
+ # Linux configuration.
+ #
+ 
+-if(OS_LINUX)
++if(OS_LINUX OR OS_NETBSD)
+   # On Linux make JCEF g++ version independent
+   # e.g. allows JCEF to work on CentOS 7 while being built by a compiler with newer libstdc++
+   add_link_options(-static-libstdc++)
+@@ -246,8 +258,9 @@
+   target_link_libraries(${JCEF_HELPER_TARGET} libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS})
+ 
+   # Set rpath so that libraries can be placed next to the executable.
+-  set_target_properties(${JCEF_HELPER_TARGET} PROPERTIES INSTALL_RPATH "$ORIGIN")
+-  set_target_properties(${JCEF_HELPER_TARGET} PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE)
++  # NetBSD ld uses -R (not -rpath), and CMap's INSTALL_RPATH generates
++  # GNU-style flags that NetBSD ld rejects. Pass -Wl,-R$ORIGIN directly.
++  target_link_options(${JCEF_HELPER_TARGET} PRIVATE "-Wl,-R\$ORIGIN")
+ 
+   # JCEF library target.
+   add_library(${JCEF_TARGET} SHARED ${JCEF_SRCS})
+@@ -270,8 +283,7 @@
+   set_target_properties(${JCEF_TARGET} PROPERTIES LINK_DEPENDS ${JCEF_VERSION_SCRIPT})
+ 
+   # Set rpath so that libraries can be placed next to the library.
+-  set_target_properties(${JCEF_TARGET} PROPERTIES INSTALL_RPATH "$ORIGIN")
+-  set_target_properties(${JCEF_TARGET} PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE)
++  target_link_options(${JCEF_TARGET} PRIVATE "-Wl,-R\$ORIGIN")
+ 
+   # Copy binary and resource files to the target output directory.
+   COPY_FILES("${JCEF_TARGET}" "${CEF_BINARY_FILES}" "${CEF_BINARY_DIR}" "${CEF_TARGET_OUT_DIR}")

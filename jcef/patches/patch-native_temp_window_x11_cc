@@ -1,0 +1,18 @@
+$NetBSD$
+
+Add forward declaration and extern "C" prototype for cef_get_xdisplay,
+which is exported by libcef.so but not declared in any header included
+by this file on NetBSD.
+
+--- native/temp_window_x11.cc
++++ native/temp_window_x11.cc
+@@ -10,6 +10,9 @@
+ #include "include/cef_app.h"
+ #include "util.h"
+ 
++typedef struct _XDisplay XDisplay;
++extern "C" XDisplay* cef_get_xdisplay(void);
++
+ namespace {
+ 
+ ::Display* g_xdisplay = nullptr;

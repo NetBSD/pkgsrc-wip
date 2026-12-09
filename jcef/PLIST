@@ -1,0 +1,4 @@
+@comment $NetBSD$
+lib/jcef/jcef.jar
+lib/jcef/jcef_helper
+lib/jcef/libjcef.so

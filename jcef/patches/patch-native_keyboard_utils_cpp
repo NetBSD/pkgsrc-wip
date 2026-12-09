@@ -1,0 +1,50 @@
+$NetBSD$
+
+Add OS_NETBSD to the platform dispatch and X11 keyboard code
+guards so keyboard translation works on NetBSD (mirrors OS_LINUX).
+
+--- native/keyboard_utils.cpp
++++ native/keyboard_utils.cpp
+@@ -2,19 +2,21 @@
+ 
+ #include <jni.h>
+ 
+-#if defined(OS_MAC) || defined(OS_LINUX) || defined(OS_WIN)
++#if defined(OS_MAC) || defined(OS_LINUX) || defined(OS_NETBSD) || defined(OS_WIN)
+ // nothing
+ #elif defined(__APPLE__)
+ #define OS_MAC
+ #elif defined(__linux__)
+ #define OS_LINUX
++#elif defined(__NetBSD__)
++#define OS_NETBSD
+ #elif defined(_WIN32)
+ #define OS_WIN
+ #else
+-std::static_assert(false, "Unknown OS");
++static_assert(false, "Unknown OS");
+ #endif
+ 
+-#if defined(OS_LINUX)
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+ #define XK_3270  // for XK_3270_BackTab
+ #include <X11/XF86keysym.h>
+ #include <X11/keysym.h>
+@@ -329,7 +331,7 @@
+ }
+ #endif
+ 
+-#if defined(OS_LINUX)
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+ // From ui/events/keycodes/keyboard_codes_posix.h.
+ enum KeyboardCode {
+   VKEY_BACK = 0x08,
+@@ -1242,7 +1244,7 @@
+   }
+ #endif
+ 
+-#if defined(OS_LINUX)
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+   int keyCode, keyLocation;
+   if (!CallJNIMethodI_V(env, cls, jKeyEvent, "getKeyCode", &keyCode) ||
+       !CallJNIMethodI_V(env, cls, jKeyEvent, "getKeyLocation", &keyLocation)) {

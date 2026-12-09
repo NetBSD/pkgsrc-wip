@@ -1,0 +1,25 @@
+$NetBSD$
+
+Add OS_NETBSD to the temp window header so the X11 implementation is
+selected on NetBSD (same as Linux).
+
+--- native/temp_window.h.orig	2026-11-13 14:59:00.000000000 +0300
++++ native/temp_window.h	2026-12-09 05:20:00.275544582 +0300
+@@ -8,7 +8,7 @@
+ 
+ #if defined(OS_WIN)
+ #include "temp_window_win.h"
+-#elif defined(OS_LINUX)
++#elif defined(OS_LINUX) || defined(OS_NETBSD)
+ #include "temp_window_x11.h"
+ #elif defined(OS_MAC)
+ #include "temp_window_mac.h"
+@@ -16,7 +16,7 @@
+ 
+ #if defined(OS_WIN)
+ typedef TempWindowWin TempWindow;
+-#elif defined(OS_LINUX)
++#elif defined(OS_LINUX) || defined(OS_NETBSD)
+ typedef TempWindowX11 TempWindow;
+ #elif defined(OS_MAC)
+ typedef TempWindowMac TempWindow;
