@@ -1893,6 +1893,7 @@ SUBDIR+=	java-xmlrpc
 SUBDIR+=	jazz2-resurrection
 SUBDIR+=	jbmgen
 SUBDIR+=	jc
+SUBDIR+=	jcef
 SUBDIR+=	jcode
 SUBDIR+=	jd
 SUBDIR+=	jdim-current
