@@ -1,0 +1,13 @@
+--- cef/libcef_dll/libcef.lst.orig	2026-12-08 15:54:04.802293521 +0300
++++ cef/libcef_dll/libcef.lst	2026-12-08 15:54:04.808575042 +0300
+@@ -5,5 +5,10 @@
+ {
+   /* Only export necessary symbols from libcef.so. */
+   global: cef_*;
++  /* Rust std / crate symbols embedded into libcef.so (consumers link against it). */
++  _RNv*;
++  __rust_*;
++  /* C++ API symbols (mangled) needed by consumers like JCEF. */
++  _Z*;
+   local: *;
+ };

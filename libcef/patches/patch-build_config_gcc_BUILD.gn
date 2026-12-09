@@ -1,0 +1,19 @@
+--- build/config/gcc/BUILD.gn.orig	2026-12-08 15:54:04.799436375 +0300
++++ build/config/gcc/BUILD.gn	2026-12-08 15:54:04.805596620 +0300
+@@ -31,7 +31,15 @@
+ #
+ # See http://gcc.gnu.org/wiki/Visibility
+ config("symbol_visibility_hidden") {
+-  cflags = [ "-fvisibility=hidden" ]
++  if (current_os == "netbsd") {
++    # NetBSD: export all C++ symbols so that consumers (e.g. JCEF) can link
++    # against libcef.so and libcef_dll_wrapper_so.so without pulling in the
++    # static archives. The version script (libcef.lst) still restricts what is
++    # exported from libcef.so; the wrapper has no version script at all.
++    cflags = [ "-fvisibility=default" ]
++  } else {
++    cflags = [ "-fvisibility=hidden" ]
++  }
+   rustflags = [ "-Zdefault-visibility=hidden" ]
+ 
+   # Visibility attribute is not supported on AIX.

@@ -1,0 +1,18 @@
+$NetBSD$
+
+* Add crashpad_is_bsd to the crash_report_database_generic.cc guard so the
+  generic CrashReportDatabase (crashpad::CrashReportDatabase::Initialize) is built
+  for BSD. Applied after the existing crashpad client BUILD.gn patch.
+
+--- third_party/crashpad/crashpad/client/BUILD.gn	2026-12-05 11:46:55.211063183 +0300
++++ third_party/crashpad/crashpad/client/BUILD.gn	2026-12-05 11:47:20.716518990 +0300
+@@ -159,7 +159,8 @@
+     ]
+   }
+ 
+-  if (crashpad_is_linux || crashpad_is_android || crashpad_is_fuchsia) {
++  if (crashpad_is_linux || crashpad_is_android || crashpad_is_fuchsia ||
++      crashpad_is_bsd) {
+     sources += [
+       "crash_report_database_generic.cc",
+       "crashpad_info_note.S",

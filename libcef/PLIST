@@ -392,4 +392,5 @@ include/cef/wrapper/cef_util_win.h
 include/cef/wrapper/cef_xml_object.h
 include/cef/wrapper/cef_zip_archive.h
 lib/cef/libcef.so
+lib/cef/libcef_dll_wrapper_so.so
 share/doc/libcef-150.0.7871.186/README

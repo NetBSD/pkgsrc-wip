@@ -153,7 +153,9 @@ SUBST_SED.pulse+=	-e 's,@PULSE@,${WITH_PA},g'
 BUILDTYPE=	Release
 MAKE_ENV+=	BUILDTYPE=${BUILDTYPE}
 MAKE_ENV+=	GPERF=${PREFIX}/bin/gperf
-TARGET=		libcef
+# libcef_dll_wrapper_so is the shared-library variant of the CEF wrapper (see
+# patch-zcef_BUILD.gn_wrapper.so); consumers such as JCEF link against it.
+TARGET=		libcef libcef_dll_wrapper_so
 
 # CEF (Chromium Embedded Framework) wrapper - overlaid into the Chromium tree
 # as //cef and built as the //cef:libcef ninja target.  Branch 7871 is the
@@ -188,6 +190,10 @@ GN_ARGS+=	enable_remoting=false
 GN_ARGS+=	enable_widevine=true
 # CEF integration: build the //cef:libcef target.
 GN_ARGS+=	enable_cef=true
+# Pin the wrapper-side CEF API version so CEF_API_HASH_PLATFORM resolves to a
+# generated hash (the default EXPERIMENTAL/999999 has no hash entry). 15000
+# matches the CEF 150 binary that JCEF consumes.
+GN_ARGS+=	cef_api_version=15000
 # Blink heap TLS model must be "local-dynamic" when linking into libcef.so.
 GN_ARGS+=	blink_heap_inside_shared_library=true
 GN_ARGS+=	fatal_linker_warnings=false
@@ -414,6 +420,7 @@ INSTALLATION_DIRS+=	share/doc/${PKGNAME}
 
 do-install:
 	${INSTALL_LIB} ${BUILDDIR}/libcef.so ${DESTDIR}${PREFIX}/lib/cef
+	${INSTALL_LIB} ${BUILDDIR}/libcef_dll_wrapper_so.so ${DESTDIR}${PREFIX}/lib/cef
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/include/cef
 	cd ${WRKSRC}/cef/include && \
 		${FIND} . -type f -name '*.h' -print | pax -rw -pmp ${DESTDIR}${PREFIX}/include/cef

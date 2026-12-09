@@ -1,0 +1,53 @@
+--- cef/BUILD.gn
++++ cef/BUILD.gn
+@@ -1284,6 +1284,50 @@
+   use_libcxx_modules = false
+ }
+ 
++# Shared-library variant of the CEF wrapper so that consumers (e.g. JCEF) can
++# link against libcef_dll_wrapper.so instead of pulling the static archive.
++# It links against :libcef and exports its full symbol set (no version script).
++shared_library("libcef_dll_wrapper_so") {
++  # Necessary because the libcef target is testonly.
++  testonly = true
++
++  # Override Chromium's global -fvisibility=hidden so that all wrapper
++  # functions are exported from the shared library. Target cflags come after
++  # global configs on the command line, and the last -fvisibility wins.
++  cflags = [ "-fvisibility=default" ]
++  cflags_cc = [ "-fvisibility-inlines-hidden" ]
++
++  sources = includes_common +
++            gypi_paths.autogen_cpp_includes +
++            gypi_paths2.includes_capi +
++            gypi_paths.autogen_capi_includes +
++            gypi_paths2.includes_wrapper +
++            gypi_paths2.libcef_dll_wrapper_sources_base +
++            gypi_paths2.libcef_dll_wrapper_sources_common +
++            gypi_paths.autogen_client_side
++
++  if (is_mac) {
++    sources += gypi_paths2.libcef_dll_wrapper_sources_mac
++  }
++
++  if (is_win) {
++    sources += gypi_paths2.libcef_dll_wrapper_sources_win
++    libs = [
++      "crypt32.lib",
++      "wintrust.lib",
++    ]
++  }
++
++  defines = [ "WRAPPING_CEF_SHARED" ]
++
++  configs += [ ":libcef_dll_wrapper_config" ]
++  public_configs = [ ":libcef_dll_wrapper_config" ]
++
++  deps = [ ":cef_make_headers", ":libcef" ]
++
++  use_libcxx_modules = false
++}
++
+ 
+ #
+ # cef_sandbox target.
