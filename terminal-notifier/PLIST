@@ -1,0 +1,8 @@
+@comment $NetBSD$
+Applications/terminal-notifier.app/Contents/Info.plist
+Applications/terminal-notifier.app/Contents/MacOS/terminal-notifier
+Applications/terminal-notifier.app/Contents/PkgInfo
+Applications/terminal-notifier.app/Contents/Resources/Terminal.icns
+Applications/terminal-notifier.app/Contents/Resources/en.lproj/InfoPlist.strings
+Applications/terminal-notifier.app/Contents/_CodeSignature/CodeResources
+bin/terminal-notifier
