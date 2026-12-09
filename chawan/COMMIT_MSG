@@ -1,9 +1,11 @@
-www/chawan: update to 0.5.3
+www/chawan: update to 0.5.4
 
-* fix incorrect serialization of some IPv6 URLs
-* fix JS_GetTypedArrayBuffer length reporting in QJS
-* fix navigation to URL with hash trimming off hash sometimes
-* fix parsing of non-array charset labels in config
-* fix broken window.open shim
-* fix various memory safety bugs in QJS
-* fix meta refresh in inactive tab freezing the UI
+* fix broken overflow check in punycode parsing
+* fix crash on node.before(node)
+* fix escaped newline handling in CSS strings
+* fix closure var ref overflow in QuickJS
+* fix missing overflow checks for array allocations in QuickJS
+* fix missing scope overflow check in QuickJS
+* fix man: handler accepting options as a section
+* update stb_image[_write] to latest version
+
