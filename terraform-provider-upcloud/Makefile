@@ -13,7 +13,7 @@ LICENSE=	mit
 GO_BUILD_PATTERN=	.
 
 TERRAFORM_PROVIDER_BIN=		terraform-provider-upcloud
-TERRAFORM_PROVIDER_NAMESPACE=	upcloudltd
+TERRAFORM_PROVIDER_NAMESPACE=	UpCloudLtd
 TERRAFORM_PROVIDER_TYPE=	upcloud
 
 .include "go-modules.mk"
