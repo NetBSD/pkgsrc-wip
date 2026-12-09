@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	et-6.2.8
+DISTNAME=	et-7.1.1
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=MisterTea/}
 GITHUB_PROJECT=	EternalTerminal
@@ -8,7 +8,7 @@ GITHUB_TAG=	et-v${PKGVERSION_NOREV}
 DIST_SUBDIR=	${GITHUB_PROJECT}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/MisterTea/EternalTerminal/
+HOMEPAGE=	https://eternalterminal.dev/
 COMMENT=	Remote shell to automatically reconnect
 LICENSE=	apache-2.0
 
@@ -21,6 +21,8 @@ GCC_REQD+=	9  # uses std::filesystem
 
 CMAKE_CONFIGURE_ARGS+=	-DDISABLE_VCPKG=ON
 CMAKE_CONFIGURE_ARGS+=	-DDISABLE_TELEMETRY=ON
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_BASH_COMPLETION=OFF
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_ZSH_COMPLETION=OFF
 
 PKGCONFIG_OVERRIDE+=	external_imported/Catch2/CMake/catch2.pc.in
 PKGCONFIG_OVERRIDE+=	external_imported/UniversalStacktrace/external/Catch2/CMake/catch2.pc.in

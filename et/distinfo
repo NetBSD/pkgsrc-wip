@@ -1,6 +1,9 @@
 $NetBSD$
 
-BLAKE2s (EternalTerminal/et-6.2.8.tar.gz) = 8067439ac6b25ca0767ebb9a5c49ddfe2c71823c20fbd34178c75598334f5d06
-SHA512 (EternalTerminal/et-6.2.8.tar.gz) = 0ec06dee3d51e89eb7c03ba062cb771dca228ad06685104361c5e3cc7239a91d67530c95c686c4ede41584ad0f894aa35013499bd3a051b8da7bd0303d4fa9ae
-Size (EternalTerminal/et-6.2.8.tar.gz) = 23387724 bytes
-SHA1 (patch-CMakeLists.txt) = bf820a7c3e4521cf77c207b2d140d712b56ec79a
+BLAKE2s (EternalTerminal/et-7.1.1.tar.gz) = afef1dd720b739bdf9223f40feb13b0badea1cc8820627bd59d94b92470f21e3
+SHA512 (EternalTerminal/et-7.1.1.tar.gz) = 5f15ee7892835ec54cd9d72788c7a17f71b027c2e75d268182487db11bfcfbf1c4a6e9d595af9cc88c95e7aae8ab343917a3207c803da97f4291f865be14ed4b
+Size (EternalTerminal/et-7.1.1.tar.gz) = 31976482 bytes
+SHA1 (patch-CMakeLists.txt) = 3650b6bcbb13ffabec0f11039467178581818aea
+SHA1 (patch-test_integration__tests_EtctlOsc133Test.cpp) = 9b4ed496263de42c076195db333c41396a59632a
+SHA1 (patch-test_integration__tests_RouterRestartTest.cpp) = 345307f98fc29ac9ccd0bff4f8f3bf03ff90fae4
+SHA1 (patch-test_integration__tests_TerminalTest.cpp) = 9ac933d7daa802e0a6d8606ca61623a861bbbdb5
