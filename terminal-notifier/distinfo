@@ -3,4 +3,4 @@ $NetBSD$
 BLAKE2s (terminal-notifier-3.1.0.tar.gz) = 2291c474ae3b15bd0a48860984619f851701b0bc2ac48482b6bde3f3f97256ae
 SHA512 (terminal-notifier-3.1.0.tar.gz) = 17b81f05293cd6e088eb448a9af6ea05f7b1a7cfe890ee293ed28d73e9450a549e0fd6cb02490916cef786f91acfb57bd8eb886d736964e413cf503d2b05cb50
 Size (terminal-notifier-3.1.0.tar.gz) = 606194 bytes
-SHA1 (patch-Makefile) = 40bf6a063bd47cc875b3fc20c1f786fde184635d
+SHA1 (patch-Makefile) = e5cd8ef9cb7dce1700d3f49e9657e85e5ebc8b08

@@ -22,6 +22,8 @@ ONLY_FOR_PLATFORM+=	Darwin-[2-9][0-9].*-*
 
 INSTALLATION_DIRS+=	Applications
 
+INSTALL_ENV+=		APPDIR=${DESTDIR}${PREFIX}/Applications
+
 # Upstream makefile lacks a all target.
 BUILD_TARGET=		app
 
