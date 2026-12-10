@@ -44,3 +44,6 @@ Review the Makefile and move the meson options into options.mk.
 I found a ton of directories in /tmp each of which seemed to have a
 script in it called ds-identify after running "make test". This is
 clearly not right.
+
+This package has known vulnerabilities, please investigate and fix if possible:
+  CVE-2026-122155
