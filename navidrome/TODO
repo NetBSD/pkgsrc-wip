@@ -1,1 +1,4 @@
 Untested.
+
+This package has known vulnerabilities, please investigate and fix if possible:
+  CVE-2026-149162
