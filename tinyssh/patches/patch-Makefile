@@ -2,9 +2,9 @@ $NetBSD$
 
 Fix man pages path
 
---- Makefile.orig	2026-07-05 16:30:58.158119256 +0000
+--- Makefile.orig	2026-12-10 02:01:03.687347621 +0000
 +++ Makefile
-@@ -1047,15 +1047,15 @@ tinysshnoneauthd: tinysshd
+@@ -924,15 +924,15 @@ tinysshnoneauthd: tinysshd
  
  install: $(BINARIES) $(LINKS)
  	mkdir -p $(DESTDIR)$(PREFIX)/sbin
@@ -24,4 +24,4 @@ Fix man pages path
 +	$(INSTALL) -m 0644 man/tinysshnoneauthd.8 $(DESTDIR)$(PREFIX)/man/man8/tinysshnoneauthd.8
  
  clean:
- 	rm -f *.log libs $(OBJLIB) $(OBJALL) $(BINARIES) $(TESTCRYPTOBINARIES) $(LINKS) $(AUTOHEADERS) $(TESTOUT)
+ 	$(MAKE) -C tests clean
