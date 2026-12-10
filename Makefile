@@ -4344,6 +4344,7 @@ SUBDIR+=	py-multitasking
 SUBDIR+=	py-multivar-horner
 SUBDIR+=	py-munch
 SUBDIR+=	py-murmurhash
+SUBDIR+=	py-mutmut
 SUBDIR+=	py-mvpoly
 SUBDIR+=	py-myfitter
 SUBDIR+=	py-mys

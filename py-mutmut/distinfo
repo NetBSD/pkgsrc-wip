@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (mutmut-3.10.0.tar.gz) = 34b34e66e0451cad85e7450a848a0ded9a4ccbeb9d8783b0975b9628deb7d2bd
+SHA512 (mutmut-3.10.0.tar.gz) = 750d4d5291027fb9e5cb40f732e12c905cf0e528a99faf9d26e945d134a705204472d16074b7aaebf1737a83750381fffe87141af4095a6fb6d0015e4d7b56d6
+Size (mutmut-3.10.0.tar.gz) = 106325 bytes
