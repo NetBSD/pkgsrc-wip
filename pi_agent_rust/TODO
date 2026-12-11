@@ -3,3 +3,5 @@ error[E0554]: `#![feature]` may not be used on the stable release channel
   |
 1 | #![cfg_attr(unix, feature(unix_send_signal))]
   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+https://github.com/Dicklesworthstone/pi_agent_rust/issues/295
