@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (future-agi-1.65.0.tar.gz) = faaaf40a2af6655b10e5ca96d75e51d1bd7bbef76336338a89e012798fb8ae30
-SHA512 (future-agi-1.65.0.tar.gz) = 35f5637698eb348d270a5cb715b0ec94c8c8783dda2669932b2c58e407cd124d23f8b1101b98afa8cc83e5e3975ffea498deee6e15e4be03ea827bc5ce1a10c4
-Size (future-agi-1.65.0.tar.gz) = 114415424 bytes
+BLAKE2s (future-agi-1.66.0.tar.gz) = 73dbb219891fa0a09797162c524d445a69e5d123f64bacff5804a23ea6490fbf
+SHA512 (future-agi-1.66.0.tar.gz) = 12fe7eafdb454dc8e1b8f6e132b0ed97e03b95a5c028512b422aed766ac36bed0390a50cfdecbebd281d72d4b13621087f6cf8f284ed72b46faef3c2019d237d
+Size (future-agi-1.66.0.tar.gz) = 115695934 bytes
 BLAKE2s (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 03371e0ad30714eb81f3613e1d710ab1771554035bcf8b4cd97e7bc4f2d5eadb
 SHA512 (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = c1b9f572957bc4ed1ad0c61d22b7b5d6a4c863df2aaeb4cf914e304af21d949c9cfc53dc8eb67aacdf3dd56f339ee6f4a1f5fa464121d9db79b7b3febfb3251b
 Size (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 45 bytes
@@ -105,6 +105,6 @@ Size (gopkg.in_yaml.v3_@v_v3.0.1.zip) = 104623 bytes
 SHA1 (patch-internal_routing_failover.go) = 88bf640da19b056141fd4717f5367f6b18b6b4d7
 SHA1 (patch-internal_routing_router.go) = 5024dccbe142665636363817d349752edd43273d
 SHA1 (patch-internal_server_adaptive_routing_test.go) = 19305bb9a1bc43d7e11fac7488f694f9ec74c8f4
-SHA1 (patch-internal_server_handlers.go) = a8d6b06f78b6f0bad1520af297a68b11a5c442c7
+SHA1 (patch-internal_server_handlers.go) = 89b9d56eb171ebf4893f9056b2b12b04e3029d83
 SHA1 (patch-internal_server_provider_failover.go) = d791ed668c65d49f93bf6dd8e1d4080c359edebe
 SHA1 (patch-internal_server_provider_health_test.go) = 30a67e651960fee407e188bd6e63bf57ea4b3cc3
