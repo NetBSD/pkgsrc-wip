@@ -2799,7 +2799,6 @@ SUBDIR+=	onnxruntime
 SUBDIR+=	oolite
 SUBDIR+=	oops
 SUBDIR+=	oorexx-svn
-SUBDIR+=	opa
 SUBDIR+=	opal
 SUBDIR+=	opax
 SUBDIR+=	opd
