@@ -179,7 +179,6 @@ SUBDIR+=	anthy-dic-jis34
 SUBDIR+=	antlr
 SUBDIR+=	antlr3-c
 SUBDIR+=	anvil
-SUBDIR+=	anville
 SUBDIR+=	aoi
 SUBDIR+=	aokell
 SUBDIR+=	aols-freetds
