@@ -3290,6 +3290,7 @@ SUBDIR+=	php-tclink
 SUBDIR+=	php-uuid
 SUBDIR+=	php-xdiff
 SUBDIR+=	php-zmq
+SUBDIR+=	pi_agent_rust
 SUBDIR+=	pico-web-database
 SUBDIR+=	picolisp
 SUBDIR+=	picolisp64

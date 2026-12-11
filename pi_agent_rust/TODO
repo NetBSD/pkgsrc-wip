@@ -1,0 +1,5 @@
+error[E0554]: `#![feature]` may not be used on the stable release channel
+ --> /tmp/wip/pi_agent_rust/work/vendor/ftui-runtime-0.9.0/src/lib.rs:1:19
+  |
+1 | #![cfg_attr(unix, feature(unix_send_signal))]
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
