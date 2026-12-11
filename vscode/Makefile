@@ -24,6 +24,7 @@ USE_CXX_FEATURES+=	c++20
 TOOL_DEPENDS+=		jq-[0-9]*:../../devel/jq
 # vscode-1.149.0 uses typescript-7.1-dev, no stable release yet
 TOOL_DEPENDS+=		typescript-[0-9]*:../../wip/typescript
+TOOL_DEPENDS+=		pnpm-[0-9]*:../../devel/pnpm
 TOOL_DEPENDS+=		ripgrep-[0-9]*:../../textproc/ripgrep
 TOOL_DEPENDS+=		wabt-[0-9]*:../../wip/wabt
 
