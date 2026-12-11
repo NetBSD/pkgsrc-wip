@@ -4332,7 +4332,6 @@ SUBDIR+=	py-msal-extensions
 SUBDIR+=	py-msdas
 SUBDIR+=	py-msedge-selenium-tools
 SUBDIR+=	py-msgraph-core
-SUBDIR+=	py-msoffcrypto-tool
 SUBDIR+=	py-msrest
 SUBDIR+=	py-mssql2
 SUBDIR+=	py-msumastro
