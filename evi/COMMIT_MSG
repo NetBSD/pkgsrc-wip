@@ -1,0 +1,5 @@
+ditors/evi: Add evi version 10.0-preview-0
+
+Packaged in wip by François Varas
+
+EVi, a hard-fork of Vim v9.1.0 (Jan 2024) before AI was used in the project. https://evi-editor.codeberg.page/

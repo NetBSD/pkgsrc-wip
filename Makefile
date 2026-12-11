@@ -926,6 +926,7 @@ SUBDIR+=	etos
 SUBDIR+=	eureka1
 SUBDIR+=	eventd
 SUBDIR+=	evernote-mode
+SUBDIR+=	evi
 SUBDIR+=	evilvte
 SUBDIR+=	evisum
 SUBDIR+=	evolution
