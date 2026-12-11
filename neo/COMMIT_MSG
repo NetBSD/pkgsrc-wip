@@ -1,3 +1,3 @@
-install devel/neo v.0.6.2 
+install devel/neo v.3.0.0-alpha1
 
-Yet another command line coding agent
+Yet another command line coding agent written in Rust

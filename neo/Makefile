@@ -1,18 +1,22 @@
 # $NetBSD$
 
-DISTNAME=	neo-0.6.2
+DISTNAME=	v3.0.0-alpha.1
+PKGNAME=	${GITHUB_PROJECT}-${DISTNAME:S,^v,,}
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=owainlewis/}
-GITHUB_TAG=	v${PKGVERSION_NOREV}
+GITHUB_PROJECT=	neo
+GITHUB_TAG=	refs/tags/v3.0.0-alpha.1
+DIST_SUBDIR=	${GITHUB_PROJECT}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/owainlewis/neo/
 COMMENT=	AI-powered coding agent for the terminal
 LICENSE=	mit
 
-GO_BUILD_PATTERN=	./cmd/neo
+WRKSRC=		${WRKDIR}/neo-3.0.0-alpha.1
+USE_LANGUAGES=	c
 
-.include "go-modules.mk"
+.include "cargo-depends.mk"
 
-.include "../../lang/go/go-module.mk"
+.include "../../lang/rust/cargo.mk"
 .include "../../mk/bsd.pkg.mk"
