@@ -2679,3 +2679,5 @@ Size (zune-inflate-0.2.54.crate) = 37973 bytes
 BLAKE2s (zune-jpeg-0.5.15.crate) = a84f7dadac3e88940bbacdbca0735a6db3062999448469d4434c5b6fbfe352a5
 SHA512 (zune-jpeg-0.5.15.crate) = 99f072129bc11873b25886d73392012a08636575c85ed9237fb8ad247a66ff188b2bd67aa303931f94501735c24ceac24d414186e7ef5010a639f08fbdc855af
 Size (zune-jpeg-0.5.15.crate) = 88879 bytes
+SHA1 (patch-Cargo.toml) = 1b19376904f832dea63e6289cb9eff854ae7ae21
+SHA1 (patch-src_tools_structured__json.rs) = c52e489d6c3527e4c7e89edaf755b45b42487cba

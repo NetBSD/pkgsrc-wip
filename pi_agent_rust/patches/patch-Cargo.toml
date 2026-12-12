@@ -1,0 +1,15 @@
+$NetBSD$
+
+Apply the same cfg for NetBSD.
+
+--- Cargo.toml.orig	2026-12-12 15:23:13.512528624 +0000
++++ Cargo.toml
+@@ -485,7 +485,7 @@ filedescriptor = "=0.8.3"
+ # FreeBSD: third-party libs live under /usr/local and rquickjs-sys doesn't
+ # ship pre-generated bindings for this target, so regenerate at build time
+ # via the `bindgen` feature (uses /usr/bin/clang from the base system).
+-[target.'cfg(target_os = "freebsd")'.dependencies]
++[target.'cfg(any(target_os = "freebsd", target_os = "netbsd"))'.dependencies]
+ rquickjs = { version = "0.12.2", features = ["futures", "loader", "bindgen"] }
+ 
+ # Android (including Termux on-device): rquickjs-sys 0.11 ships pre-generated
