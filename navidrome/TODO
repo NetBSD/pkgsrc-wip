@@ -1,3 +1,11 @@
+File upstream bug report that FFmpegPath is ignored.
+
+File upstream bug report that LogFile is ignored.
+
+File upstream bug report that even with --logfile, it writes a lot to stdout/stderr.
+
+File upstream bug report about daemon/background mode.
+
 Untested.
 
 This package has known vulnerabilities, please investigate and fix if possible:
