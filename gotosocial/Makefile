@@ -2,7 +2,7 @@
 
 DISTNAME=	gotosocial-0.23.0
 CATEGORIES=	www
-MASTER_SITES=	${MASTER_SITE_CODEBERG:=superseriousbusiness/gotosocial/releases/download/v${PKGVERSION_NOREV}/}
+MASTER_SITES=	${MASTER_SITE_CODEBERG:=superseriousbusiness/gotosocial/releases/download/v${PKGVERSION_NOREV}-rc2/}
 SRC_DISTFILE=	gotosocial-${PKGVERSION_NOREV}-rc2-source-code.tar.gz
 WRKSRC=		${WRKDIR}/gotosocial-${PKGVERSION_NOREV}-source-code
 
