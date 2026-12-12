@@ -1,6 +1,6 @@
 $NetBSD$
 
-headers and rpath
+headers, rpath, and SPIRV-Tools libs for system glslang
 
 
 --- platform/linuxbsd/detect.py
@@ -22,3 +22,13 @@ headers and rpath
      env.Append(
          CPPDEFINES=[
              "LINUXBSD_ENABLED",
+@@ -542,7 +552,8 @@
+             env.ParseConfig("pkg-config vulkan --cflags --libs")
+         if not env["builtin_glslang"]:
+             # No pkgconfig file so far, hardcode expected lib name.
+-            env.Append(LIBS=["glslang", "SPIRV", "glslang-default-resource-limits"])
++            # pkgsrc glslang is built against external SPIRV-Tools, link it too.
++            env.Append(LIBS=["glslang", "SPIRV", "glslang-default-resource-limits", "SPIRV-Tools-opt", "SPIRV-Tools"])
+ 
+     if env["opengl3"]:
+         env.Append(CPPDEFINES=["GLES3_ENABLED"])
