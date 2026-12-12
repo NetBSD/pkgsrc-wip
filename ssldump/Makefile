@@ -13,6 +13,8 @@ LICENSE=	original-bsd
 
 CFLAGS.SunOS+=	-Du_int16_t=uint16_t
 
+CMAKE_CONFIGURE_ARGS+=  -DCMAKE_INSTALL_BINDIR=sbin
+
 .include "../../devel/cmake/build.mk"
 .include "../../devel/libnet/buildlink3.mk"
 .include "../../textproc/json-c/buildlink3.mk"
