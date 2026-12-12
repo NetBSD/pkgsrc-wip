@@ -4072,6 +4072,7 @@ SUBDIR+=	py-hfk
 SUBDIR+=	py-hg-cinnabarclone
 SUBDIR+=	py-hg-git-devel
 SUBDIR+=	py-hgapi
+SUBDIR+=	py-hglib
 SUBDIR+=	py-hickle
 SUBDIR+=	py-hidapi
 SUBDIR+=	py-hidapi-git
