@@ -1,4 +1,4 @@
-sysutils/atuin: import atuin-18.24.8
+sysutils/atuin: import atuin-18.28.0
 
 Atuin replaces your existing shell history with a SQLite database and
 records extra context (exit code, cwd, duration, host, session) for each
