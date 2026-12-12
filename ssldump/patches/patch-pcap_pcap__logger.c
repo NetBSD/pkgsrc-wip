@@ -2,8 +2,8 @@ $NetBSD$
 
 Follow OpenBSD logic for NetBSD
 
---- /usr/work/amd64/wip/ssldump/work/ssldump-2.0/pcap/pcap_logger.c.orig	2026-12-12 21:04:53.403133012 +0000
-+++ /usr/work/amd64/wip/ssldump/work/ssldump-2.0/pcap/pcap_logger.c
+--- pcap/pcap_logger.c.orig	2026-12-12 21:04:53.403133012 +0000
++++ pcap/pcap_logger.c
 @@ -1,7 +1,7 @@
  
  #include <pcap.h>
