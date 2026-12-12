@@ -12,12 +12,17 @@ fi
 
 name="gotosocial"
 rcvar=${name}
+: ${gotosocial_user:=@GOTOSOCIAL_USER@}
+: ${gotosocial_group:=@GOTOSOCIAL_GROUP@}
+: ${gotosocial_home:=@GOTOSOCIAL_DB@}
+
 
 command="@PREFIX@/bin/gotosocial"
 : ${gotosocial_config:=@PKG_SYSCONFDIR@/config.yaml}
 command_args="--config-path ${gotosocial_config} server start 2>&1 | logger -t ${name} -p daemon.info &"
 required_files="${gotosocial_config}"
 
+start_cmd="gotosocial_start"
 start_precmd="gotosocial_precmd"
 
 gotosocial_precmd()
@@ -38,12 +43,18 @@ gotosocial_precmd()
 	if ! @TEST@ -f @GOTOSOCIAL_DB@/storage/certs; then
 		@MKDIR@ -m 0755 @GOTOSOCIAL_DB@/storage/certs
 	fi
-	@CHOWN@ @GOTOSOCIAL_USER@:@GOTOSOCIAL_GROUP@ @GOTOSOCIAL_CHROOT@
-	# @CHOWN@ @GOTOSOCIAL_USER@:@GOTOSOCIAL_GROUP@ @GOTOSOCIAL_DATA@
 	@CP@ -R @EGDIR@/web/assets @GOTOSOCIAL_DATA@
-	#@CP@ -R @EGDIR@/web/source @GOTOSOCIAL_DATA@
 	@CP@ -R @EGDIR@/web/template @GOTOSOCIAL_DATA@
+	@CHOWN@ ${gotosocial_user}:${gotosocial_group} @GOTOSOCIAL_CHROOT@
+	@CHOWN@ -R ${gotosocial_user}:${gotosocial_group} @GOTOSOCIAL_DATA@
+	@CHOWN@ -R ${gotosocial_user}:${gotosocial_group} @GOTOSOCIAL_DB@
 }
 
+gotosocial_start()
+{
+	echo "Starting ${name}."
+	cd ${gotosocial_home}
+	/usr/bin/su -m ${gotosocial_user} -c "${command} ${command_args}"
+}
 load_rc_config $name
 run_rc_command "$1"

@@ -1,13 +1,9 @@
-# $NetBSD: Makefile,v 1.63 2026/07/08 18:32:44 bsiegert Exp $
+# $NetBSD: Makefile,v 1.73 2026/12/09 08:36:41 bsiegert Exp $
 
-CODEBERG_PROJECT=	gotosocial
-CODEBERG_TAG=		0.22.1
-CATEGORIES=		www
-
-DISTNAME=	gotosocial-${CODEBERG_TAG}-source-code
-PKGNAME=	${DISTNAME:S/-source-code//}
-MASTER_SITES=	${MASTER_SITE_CODEBERG:=superseriousbusiness/}
-SRC_DISTFILE=	gotosocial-${CODEBERG_TAG}-source-code.tar.gz
+DISTNAME=	gotosocial-0.23.0
+CATEGORIES=	www
+MASTER_SITES=	${MASTER_SITE_CODEBERG:=superseriousbusiness/gotosocial/releases/download/v${PKGVERSION_NOREV}/}
+SRC_DISTFILE=	gotosocial-${PKGVERSION_NOREV}-rc2-source-code.tar.gz
 WRKSRC=		${WRKDIR}/gotosocial-${PKGVERSION_NOREV}-source-code
 
 MAINTAINER=	nikita@NetBSD.org
@@ -17,7 +13,7 @@ LICENSE=	gnu-agpl-v3
 
 USE_TOOLS+=	pax tar
 
-ASSETS=		gotosocial_${PKGVERSION_NOREV}_web-assets.tar.gz
+ASSETS=		gotosocial_${PKGVERSION_NOREV}-rc2_web-assets.tar.gz
 DISTFILES=	${SRC_DISTFILE} ${ASSETS}
 
 EXTRACT_ONLY=	${SRC_DISTFILE} ${ASSETS}

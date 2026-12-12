@@ -1,13 +1,21 @@
-gotosocial: upstream/codeberg version tracking enhancement
+www/gotosocial: update to 0.23.0-rc2
 
 # Summary
-Functionnal and cosmetic change. This WIP package should be held back until next gotosocial upstream update.
+WIP towards 0.23.0, currently on release candidate 2. please do not import.
+
+Highights:
+* rc script now drops privileges.
+* Full-text search support
+* Server configuration page (options moving out of config.yaml)
+* Create relay actors
+* Experimental DB migration CLI tool (sqlite to postgres and vice-versa)
+* Support for "remove_from_followers" API call
+* Improved handling of Peertube and Lemmy posts
 
 # Changelog
-Add a codeberg tag tracking variable in the Makefile, like many packages pulled from Github for consistency,
-easier upstream version changes tracking, and make this package maintenance easier too.
+See release notes: https://codeberg.org/superseriousbusiness/gotosocial/releases
 
 # Verifications
-- pkglint
-- build using pkgsrc-trunk and bob
-- deployed in production
+* pkglint
+* build using pkgsrc-trunk
+* deployed in production

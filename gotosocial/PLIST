@@ -1,5 +1,7 @@
-@comment $NetBSD: PLIST,v 1.18 2026/06/30 09:44:11 wiz Exp $
+@comment $NetBSD$
+bin/database-transfer
 bin/gotosocial
+bin/sqlite-repl
 share/examples/gotosocial/config.yaml
 share/examples/gotosocial/docker-compose.yaml
 share/examples/gotosocial/gotosocial.service
@@ -43,6 +45,7 @@ share/examples/gotosocial/web/assets/dist/index.css
 share/examples/gotosocial/web/assets/dist/login-info.css
 share/examples/gotosocial/web/assets/dist/page.css
 share/examples/gotosocial/web/assets/dist/profile-gallery.css
+share/examples/gotosocial/web/assets/dist/profile-relay.css
 share/examples/gotosocial/web/assets/dist/profile.css
 share/examples/gotosocial/web/assets/dist/settings-style.css
 share/examples/gotosocial/web/assets/dist/settings.js
@@ -201,6 +204,7 @@ share/examples/gotosocial/web/source/css/index.css
 share/examples/gotosocial/web/source/css/login-info.css
 share/examples/gotosocial/web/source/css/page.css
 share/examples/gotosocial/web/source/css/profile-gallery.css
+share/examples/gotosocial/web/source/css/profile-relay.css
 share/examples/gotosocial/web/source/css/profile.css
 share/examples/gotosocial/web/source/css/status.css
 share/examples/gotosocial/web/source/css/tag.css
@@ -211,6 +215,8 @@ share/examples/gotosocial/web/source/frontend/prism.js
 share/examples/gotosocial/web/source/frontend_prerender/index.js
 share/examples/gotosocial/web/source/index.js
 share/examples/gotosocial/web/source/package.json
+share/examples/gotosocial/web/source/settings/components/account-card.tsx
+share/examples/gotosocial/web/source/settings/components/accounts-list-with-action-buttons.tsx
 share/examples/gotosocial/web/source/settings/components/authorization/index.tsx
 share/examples/gotosocial/web/source/settings/components/authorization/login.tsx
 share/examples/gotosocial/web/source/settings/components/back-button.tsx
@@ -219,6 +225,7 @@ share/examples/gotosocial/web/source/settings/components/check-list.tsx
 share/examples/gotosocial/web/source/settings/components/combo-box.tsx
 share/examples/gotosocial/web/source/settings/components/datetime.tsx
 share/examples/gotosocial/web/source/settings/components/error.tsx
+share/examples/gotosocial/web/source/settings/components/fields.tsx
 share/examples/gotosocial/web/source/settings/components/filterable-domain-actions-list.tsx
 share/examples/gotosocial/web/source/settings/components/form/inputs.tsx
 share/examples/gotosocial/web/source/settings/components/form/mutation-button.tsx
@@ -227,12 +234,13 @@ share/examples/gotosocial/web/source/settings/components/languages.tsx
 share/examples/gotosocial/web/source/settings/components/loading.tsx
 share/examples/gotosocial/web/source/settings/components/pageable-list.tsx
 share/examples/gotosocial/web/source/settings/components/profile.tsx
+share/examples/gotosocial/web/source/settings/components/profileimage.tsx
 share/examples/gotosocial/web/source/settings/components/relaydetailform.tsx
 share/examples/gotosocial/web/source/settings/components/relayflags.tsx
 share/examples/gotosocial/web/source/settings/components/relaylistentry.tsx
+share/examples/gotosocial/web/source/settings/components/relaymatchers.tsx
 share/examples/gotosocial/web/source/settings/components/relaynew.tsx
 share/examples/gotosocial/web/source/settings/components/status.tsx
-share/examples/gotosocial/web/source/settings/components/user-logout-card.tsx
 share/examples/gotosocial/web/source/settings/components/username-lozenge.tsx
 share/examples/gotosocial/web/source/settings/components/website.tsx
 share/examples/gotosocial/web/source/settings/index.tsx
@@ -266,8 +274,10 @@ share/examples/gotosocial/web/source/settings/lib/query/admin/domain-permissions
 share/examples/gotosocial/web/source/settings/lib/query/admin/domain-permissions/process.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/domain-permissions/subscriptions.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/domain-permissions/update.ts
+share/examples/gotosocial/web/source/settings/lib/query/admin/dynamicconfig/index.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/http-header-permissions/index.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/index.ts
+share/examples/gotosocial/web/source/settings/lib/query/admin/relay-actors/index.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/relay-subscriptions/index.ts
 share/examples/gotosocial/web/source/settings/lib/query/admin/reports/index.ts
 share/examples/gotosocial/web/source/settings/lib/query/gts-api.ts
@@ -287,6 +297,7 @@ share/examples/gotosocial/web/source/settings/lib/types/application.ts
 share/examples/gotosocial/web/source/settings/lib/types/custom-emoji.ts
 share/examples/gotosocial/web/source/settings/lib/types/debug.ts
 share/examples/gotosocial/web/source/settings/lib/types/domain.ts
+share/examples/gotosocial/web/source/settings/lib/types/dynamicconfig.ts
 share/examples/gotosocial/web/source/settings/lib/types/http-header-permissions.ts
 share/examples/gotosocial/web/source/settings/lib/types/instance.ts
 share/examples/gotosocial/web/source/settings/lib/types/interaction.ts
@@ -317,6 +328,7 @@ share/examples/gotosocial/web/source/settings/views/admin/actions/media/index.ts
 share/examples/gotosocial/web/source/settings/views/admin/actions/media/purge.tsx
 share/examples/gotosocial/web/source/settings/views/admin/debug/apurl/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/debug/caches/index.tsx
+share/examples/gotosocial/web/source/settings/views/admin/dynamicconfig/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/emoji/category-select.tsx
 share/examples/gotosocial/web/source/settings/views/admin/emoji/local/detail.tsx
 share/examples/gotosocial/web/source/settings/views/admin/emoji/local/new-emoji.tsx
@@ -327,13 +339,18 @@ share/examples/gotosocial/web/source/settings/views/admin/emoji/remote/steal-thi
 share/examples/gotosocial/web/source/settings/views/admin/http-header-permissions/create.tsx
 share/examples/gotosocial/web/source/settings/views/admin/http-header-permissions/detail.tsx
 share/examples/gotosocial/web/source/settings/views/admin/http-header-permissions/overview.tsx
+share/examples/gotosocial/web/source/settings/views/admin/instance/index.tsx
+share/examples/gotosocial/web/source/settings/views/admin/instance/info.tsx
 share/examples/gotosocial/web/source/settings/views/admin/instance/ruledetail.tsx
 share/examples/gotosocial/web/source/settings/views/admin/instance/rules.tsx
-share/examples/gotosocial/web/source/settings/views/admin/instance/settings.tsx
 share/examples/gotosocial/web/source/settings/views/admin/instances/detail/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/instances/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/instances/search/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/menu.tsx
+share/examples/gotosocial/web/source/settings/views/admin/relay-actors/detail.tsx
+share/examples/gotosocial/web/source/settings/views/admin/relay-actors/index.tsx
+share/examples/gotosocial/web/source/settings/views/admin/relay-actors/new.tsx
+share/examples/gotosocial/web/source/settings/views/admin/relay-actors/relationships.tsx
 share/examples/gotosocial/web/source/settings/views/admin/relay-subscriptions/detail.tsx
 share/examples/gotosocial/web/source/settings/views/admin/relay-subscriptions/index.tsx
 share/examples/gotosocial/web/source/settings/views/admin/relay-subscriptions/new.tsx
@@ -438,6 +455,7 @@ share/examples/gotosocial/web/template/page_header.tmpl
 share/examples/gotosocial/web/template/page_ogmeta.tmpl
 share/examples/gotosocial/web/template/page_stylesheets.tmpl
 share/examples/gotosocial/web/template/profile-gallery.tmpl
+share/examples/gotosocial/web/template/profile-relay.tmpl
 share/examples/gotosocial/web/template/profile.tmpl
 share/examples/gotosocial/web/template/profile_about_user.tmpl
 share/examples/gotosocial/web/template/profile_fields.tmpl
