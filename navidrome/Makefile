@@ -76,7 +76,7 @@ post-extract:
 	${CP} ${FILESDIR}/navidrome.toml ${WRKSRC}
 
 post-install:
-	${INSTALL_DATA} ${FILESDIR}/navidrome.toml ${DESTDIR}${PREFIX}/share/examples/navidrome
+	${INSTALL_DATA} ${WRKSRC}/navidrome.toml ${DESTDIR}${PREFIX}/share/examples/navidrome
 
 .include "go-modules.mk"
 
