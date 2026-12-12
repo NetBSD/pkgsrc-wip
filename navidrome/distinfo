@@ -924,3 +924,4 @@ Size (navidrome-0.64.2.tar.gz) = 9313533 bytes
 BLAKE2s (navidrome-v0.64.2.frontend.tar.gz) = f711f285e2f17a7d5a481fdacfe088359ce5299d720d5d8ae83c6925b0aacff2
 SHA512 (navidrome-v0.64.2.frontend.tar.gz) = df094c007fcd2829cfb6ff3e2906ec764682a0004fbad61fdc0c156f1bcac140be8ad7a6adee9e3087ab23f32405969285da1be3c4d2085801641d3c404f5c09
 Size (navidrome-v0.64.2.frontend.tar.gz) = 8924651 bytes
+SHA1 (patch-conf_configuration.go) = f41636309f4fd6221ccedd9f4629bc2001032fae

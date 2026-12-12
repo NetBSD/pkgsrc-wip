@@ -14,16 +14,17 @@ HOMEPAGE=	https://www.navidrome.org/
 COMMENT=	Your Personal Streaming Service
 LICENSE=	gnu-gpl-v3
 
-TOOL_DEPENDS+=	nodejs>=0:../../lang/nodejs
-
 USE_LANGUAGES=	c
 USE_TOOLS+=	gmake
 
 GO_BUILD_PATTERN=	-tags=netgo,sqlite_fts5
 GO_BUILD_PATTERN+=	-ldflags="-X github.com/navidrome/navidrome/consts.gitSha=$(GITID) -X github.com/navidrome/navidrome/consts.gitTag=$(PKGVERSION_NOREV)"
 
+INSTALLATION_DIRS+=	share/examples/navidrome
+
 #.if make(create-asserts)
 #ALLOW_NETWORK_ACCESS=	yes
+#TOOL_DEPENDS+=	nodejs>=0:../../lang/nodejs
 #.endif
 #
 # maintainer-only: upload the result
@@ -38,6 +39,9 @@ GO_BUILD_PATTERN+=	-ldflags="-X github.com/navidrome/navidrome/consts.gitSha=$(G
 
 post-extract:
 	${MV} ${WRKDIR}/navidrome-frontend/* ${WRKSRC}/ui/build/
+
+post-install:
+	${INSTALL_DATA} ${FILESDIR}/navidrome.toml ${DESTDIR}${PREFIX}/share/examples/navidrome
 
 .include "go-modules.mk"
 
