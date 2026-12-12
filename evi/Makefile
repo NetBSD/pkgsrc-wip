@@ -5,7 +5,7 @@ CATEGORIES=	local
 MASTER_SITES=	${MASTER_SITE_CODEBERG:=evi-editor/evi/archive/}
 
 MAINTAINER=	francois@varas-genestier.net
-HOMEPAGE=	https://codeberg.org/evi-editor/evi/archive/
+HOMEPAGE=	https://evi-editor.codeberg.page/
 COMMENT=	EVi, the programmer's editor
 LICENSE=	gnu-gpl-v3
 
