@@ -1,0 +1,15 @@
+$NetBSD$
+
+Follow OpenBSD logic for NetBSD
+
+--- /usr/work/amd64/wip/ssldump/work/ssldump-2.0/base/pcap-snoop.c.in.orig	2026-12-12 21:05:40.642370508 +0000
++++ /usr/work/amd64/wip/ssldump/work/ssldump-2.0/base/pcap-snoop.c.in
+@@ -48,7 +48,7 @@
+ 
+ #include <pcap.h>
+ #include <unistd.h>
+-#ifndef __OpenBSD__
++#if !defined(__OpenBSD__) && !defined(__NetBSD__)
+ #include <pcap-bpf.h>
+ #endif
+ #ifndef _WIN32

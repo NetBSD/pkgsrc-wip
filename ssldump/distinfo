@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.15 2021/10/26 11:18:03 nia Exp $
+
+BLAKE2s (ssldump-2.0.tar.gz) = 79fcc57328a0bf69e026d5aca39360b1dbdfa9e41025540effbcc929f135ae5c
+SHA512 (ssldump-2.0.tar.gz) = f620492d521d454b386dbfa51fe7b9e9feb9372607be195f6071a99ce69deafc57e126cf49a60de4ae5784578449e3bb4afa9e503854a37a909c8f0a21ba2b44
+Size (ssldump-2.0.tar.gz) = 201353 bytes
+SHA1 (patch-base_snoop.c.in) = b25bb1cbbf9f3ad7409b6e3ce8baa276d16db350
+SHA1 (patch-pcap_pcap-logger.c.in) = f3e0d5905097f187adac71b0eb389bd42ea56f04
