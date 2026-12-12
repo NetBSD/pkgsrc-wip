@@ -13,5 +13,7 @@ LICENSE=	mit
 
 USE_LANGUAGES=	# none
 
+DEPENDS+=	${PYPKGPREFIX}-mercurial-[0-9]*:../../devel/py-mercurial
+
 .include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"
