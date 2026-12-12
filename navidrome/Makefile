@@ -22,38 +22,41 @@ GO_BUILD_PATTERN+=	-ldflags="-X github.com/navidrome/navidrome/consts.gitSha=${G
 
 INSTALLATION_DIRS+=	share/examples/navidrome
 
-DATADIR=	${VARBASE}/lib/navidrome
-LOGDIR=		${VARBASE}/log/navidrome
-
-SUBST_CLASSES+=		fix-cfg
-SUBST_STAGE.fix-cfg=	pre-configure
-SUBST_MESSAGE.fix-cfg=	Adding pkgsrc paths in sample config
-SUBST_FILES.fix-cfg=	navidrome.toml
-SUBST_SED.fix-cfg+=	-e "s,.LogFile=.*,LogFile=${LOGDIR}/navidrome.log,"
-SUBST_SED.fix-cfg+=	-e "s,.FFmpegPath=.*,FFmpegPath=${PREFIX}/bin/ffmpeg9,"
-
-BUILD_DEFS+=		NAVIDROME_USER NAVIDROME_GROUP VARBASE
-FILES_SUBST+=		NAVIDROME_USER=${NAVIDROME_USER:Q}
-FILES_SUBST+=		NAVIDROME_GROUP=${NAVIDROME_GROUP:Q}
-FILES_SUBST+=		DATADIR=${DATADIR:Q}
-FILES_SUBST+=		LOGDIR=${LOGDIR:Q}
-
-NAVIDROME_USER?=	navidrome
-NAVIDROME_GROUP?=	navidrome
-OWN_DIRS_PERMS+=	${DATADIR} ${NAVIDROME_USER} ${NAVIDROME_GROUP} 0700
-OWN_DIRS_PERMS+=	${LOGDIR} ${NAVIDROME_USER} ${NAVIDROME_GROUP} 0700
-PKG_USERS_VARS+=	NAVIDROME_USER
-PKG_GROUPS_VARS+=	NAVIDROME_GROUP
-PKG_GROUPS=		${NAVIDROME_GROUP}
-PKG_USERS=		${NAVIDROME_USER}:${NAVIDROME_GROUP}
+# rc.d script disabled because:
 # - no daemon mode
-# - spews on stdout/stderr
+# - writes to stdout/stderr even if logfile flag is passed
+
+#DATADIR=	${VARBASE}/lib/navidrome
+#LOGDIR=	${VARBASE}/log/navidrome
+
+#SUBST_CLASSES+=	fix-cfg
+#SUBST_STAGE.fix-cfg=	pre-configure
+#SUBST_MESSAGE.fix-cfg=	Adding pkgsrc paths in sample config
+#SUBST_FILES.fix-cfg=	navidrome.toml
+#SUBST_SED.fix-cfg+=	-e "s,.LogFile=.*,LogFile=${LOGDIR}/navidrome.log,"
+#SUBST_SED.fix-cfg+=	-e "s,.FFmpegPath=.*,FFmpegPath=${PREFIX}/bin/ffmpeg9,"
+
+#BUILD_DEFS+=		NAVIDROME_USER NAVIDROME_GROUP VARBASE
+#FILES_SUBST+=		NAVIDROME_USER=${NAVIDROME_USER:Q}
+#FILES_SUBST+=		NAVIDROME_GROUP=${NAVIDROME_GROUP:Q}
+#FILES_SUBST+=		DATADIR=${DATADIR:Q}
+#FILES_SUBST+=		LOGDIR=${LOGDIR:Q}
+
+#NAVIDROME_USER?=	navidrome
+#NAVIDROME_GROUP?=	navidrome
+#OWN_DIRS_PERMS+=	${DATADIR} ${NAVIDROME_USER} ${NAVIDROME_GROUP} 0700
+#OWN_DIRS_PERMS+=	${LOGDIR} ${NAVIDROME_USER} ${NAVIDROME_GROUP} 0700
+#PKG_USERS_VARS+=	NAVIDROME_USER
+#PKG_GROUPS_VARS+=	NAVIDROME_GROUP
+#PKG_GROUPS=		${NAVIDROME_GROUP}
+#PKG_USERS=		${NAVIDROME_USER}:${NAVIDROME_GROUP}
 #RCD_SCRIPTS=		navidrome
 
 CONF_FILES+=	${PREFIX}/share/examples/navidrome/navidrome.toml \
 		${PKG_SYSCONFDIR}/navidrome.toml
 
-TOOL_DEPENDS+=		nodejs>=0:../../lang/nodejs
+# needed for 'create-assets' only
+#TOOL_DEPENDS+=		nodejs>=0:../../lang/nodejs
 .if make(create-assets)
 ALLOW_NETWORK_ACCESS=	yes
 MAKE_ENV+=		NODE_OPTIONS="--max-old-space-size=2048"
