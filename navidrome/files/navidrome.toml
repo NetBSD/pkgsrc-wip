@@ -37,7 +37,7 @@
 
 # Controls whether the server will run its Anonymous Data Collection feature
 # to help improve the project.
-#EnableInsightsCollector=true
+#EnableInsightsCollector=false
 
 # Advanced configuration
 
