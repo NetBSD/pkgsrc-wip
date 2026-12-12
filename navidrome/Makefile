@@ -1,7 +1,7 @@
 # $NetBSD$
 
-DISTNAME=	navidrome-0.64.2
-GITID=		101145742f4762164202cb4858c9126258bdc463
+DISTNAME=	navidrome-0.65.0
+GITID=		b2debbb31c4c75cfede0c9f757c1abd03de476d4
 CATEGORIES=	audio net www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=navidrome/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
@@ -29,12 +29,12 @@ INSTALLATION_DIRS+=	share/examples/navidrome
 #DATADIR=	${VARBASE}/lib/navidrome
 #LOGDIR=	${VARBASE}/log/navidrome
 
-#SUBST_CLASSES+=	fix-cfg
-#SUBST_STAGE.fix-cfg=	pre-configure
-#SUBST_MESSAGE.fix-cfg=	Adding pkgsrc paths in sample config
-#SUBST_FILES.fix-cfg=	navidrome.toml
+SUBST_CLASSES+=		fix-cfg
+SUBST_STAGE.fix-cfg=	pre-configure
+SUBST_MESSAGE.fix-cfg=	Adding pkgsrc paths in sample config
+SUBST_FILES.fix-cfg=	navidrome.toml
+SUBST_SED.fix-cfg+=	-e "s,.FFmpegPath=.*,FFmpegPath="'"'"${PREFIX}/bin/ffmpeg9"'"'","
 #SUBST_SED.fix-cfg+=	-e "s,.LogFile=.*,LogFile=${LOGDIR}/navidrome.log,"
-#SUBST_SED.fix-cfg+=	-e "s,.FFmpegPath=.*,FFmpegPath=${PREFIX}/bin/ffmpeg9,"
 
 #BUILD_DEFS+=		NAVIDROME_USER NAVIDROME_GROUP VARBASE
 #FILES_SUBST+=		NAVIDROME_USER=${NAVIDROME_USER:Q}
