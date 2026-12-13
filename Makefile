@@ -3748,7 +3748,6 @@ SUBDIR+=	py-cubicweb
 SUBDIR+=	py-curlify
 SUBDIR+=	py-cutadapt
 SUBDIR+=	py-cva
-SUBDIR+=	py-cvelib
 SUBDIR+=	py-cvf
 SUBDIR+=	py-cvss
 SUBDIR+=	py-cvxpy
