@@ -1,0 +1,21 @@
+$NetBSD$
+
+Add check for sys/midiio.h
+
+Looks like it's actually not needed but I'm keeping it for now.
+
+--- configure.orig	2026-10-30 20:52:31.000000000 +0000
++++ configure
+@@ -11152,6 +11152,12 @@ then :
+   printf '%s\n' "#define HAVE_SYS_LINK_H 1" >>confdefs.h
+ 
+ fi
++ac_fn_c_check_header_compile "$LINENO" "sys/midiio.h" "ac_cv_header_sys_midiio_h" "$ac_includes_default"
++if test "x$ac_cv_header_sys_midiio_h" = xyes
++then :
++  printf "%s\n" "#define HAVE_SYS_MIDIIO_H 1" >>confdefs.h
++
++fi
+ ac_fn_c_check_header_compile "$LINENO" "sys/modem.h" "ac_cv_header_sys_modem_h" "$ac_includes_default"
+ if test "x$ac_cv_header_sys_modem_h" = xyes
+ then :

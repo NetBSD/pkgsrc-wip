@@ -1,0 +1,5 @@
+In recent versions of NetBSD, disabling several security features
+is necessary to run WINE:
+
+# sysctl -w vm.user_va0_disable=0
+# sysctl -w machdep.user_ldt=1
