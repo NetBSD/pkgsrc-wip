@@ -1,0 +1,29 @@
+wip/lean4-git: Update to 4.38.0
+
+  Development snapshot of Lean master at 1382035de969 (upstream reports 4.38.0-pre).
+  
+  Changes since the previous snapshot:
+
+  - Pin GIT_REVISION and PKGREVISION, git-package.mk otherwise takes PKGREVISION
+  from the current UTC date, so a build crossing midnight changes PKGNAME,
+  install-check-version then cleans and rebuilds from inside the install phase,
+  without the barrier that creates the check directories.
+  
+  - Pass the packaged cadical and leantar to the superbuild so it does not clone
+  or download them during the build; cadical3 has no buildlink3.mk, so the header
+  and static library are staged under ${WRKDIR}: the compiler wrapper rewrites
+  -I${PREFIX}/include to ${BUILDLINK_DIR}/include, where cadical.hpp is absent.
+  
+  - Regenerate patch-src_CMakeLists.txt and patch-src_runtime_process.cpp.
+  The CMake linker hunks only needed re-anchoring. Upstream moved IO.Process.spawn
+  into src/runtime/uv/process.cpp, so the clearenv, environ and execvpe hunks are
+  obsolete; the NetBSD thread id fix remains, and the NetBSD pthread.h include is
+  now explicit.
+  
+  - New patches for the new runtime: renameIfNew on NetBSD without linux/fs.h or
+  renameat2, CaDiCaL 3.1 which removed reset_constraint, and lean.h fallbacks using
+  __builtin_isnan/__builtin_signbit. Each is applied to both src and the checked-in
+  stage0 copy, since the bootstrap compiles both trees.
+  
+  - Regenerate PLIST; drop the unused lean4-4.33.1 distfile checksums.
+

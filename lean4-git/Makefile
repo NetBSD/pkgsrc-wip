@@ -1,10 +1,15 @@
 # $NetBSD: Makefile,v 1.8 2026/08/21 12:55:48 wiz Exp $
 
-DISTNAME=	lean4-4.33.1
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_GITHUB:=leanprover/}
-#GITHUB_TAG=	v${PKGVERSION_NOREV}
-GIT_REPO=	https://github.com/leanprover/lean4
+DISTNAME=		lean4-4.38.0
+CATEGORIES=		math
+MASTER_SITES=		${MASTER_SITE_GITHUB:=leanprover/}
+#GITHUB_TAG=		v${PKGVERSION_NOREV}
+GIT_REPO=		https://github.com/leanprover/lean4
+GIT_REVISION=		1382035de9691d28d2811becb1fe5542b28411bc
+.if empty(GIT_REVISION)
+PKG_FAIL_REASON+=	"GIT_REVISION must be set"
+.endif
+PKGREVISION=		20261213
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://lean-lang.org/
@@ -33,6 +38,23 @@ CMAKE_CONFIGURE_ARGS+=	-DSTAGE1_CMAKE_INSTALL_PREFIX=${PREFIX}
 # don't install these binaries, they are dependencies
 CMAKE_CONFIGURE_ARGS+=	-DSTAGE1_INSTALL_CADICAL=OFF
 CMAKE_CONFIGURE_ARGS+=	-DSTAGE1_INSTALL_LEANTAR=OFF
+
+# Use the packaged cadical and leantar rather than cloning or downloading
+# them during the build, where network access is not permitted.  CMake only
+# skips its own cadical fetch when all three of these are set.
+CMAKE_CONFIGURE_ARGS+=	-DCADICAL=${PREFIX}/bin/cadical
+CMAKE_CONFIGURE_ARGS+=	-DCADICAL_LIB=${WRKDIR}/cadical/lib/libcadical.a
+CMAKE_CONFIGURE_ARGS+=	-DCADICAL_INCLUDE_DIR=${WRKDIR}/cadical/include
+CMAKE_CONFIGURE_ARGS+=	-DLEANTAR=${PREFIX}/bin/leantar
+
+# cadical3 has no buildlink3.mk, so the compiler wrapper rewrites
+# -I${PREFIX}/include to ${BUILDLINK_DIR}/include, where cadical.hpp is not
+# present.  Stage the header and static library under ${WRKDIR}, which the
+# wrapper leaves untouched.
+pre-configure:
+	${MKDIR} ${WRKDIR}/cadical/include ${WRKDIR}/cadical/lib
+	${CP} ${PREFIX}/include/cadical.hpp ${WRKDIR}/cadical/include/
+	${CP} ${PREFIX}/lib/libcadical.a ${WRKDIR}/cadical/lib/
 
 # LDFLAGS from environment are ignored
 CMAKE_CONFIGURE_ARGS+=	-DTOOLCHAIN_SHARED_LINKER_FLAGS=${LDFLAGS:Q}

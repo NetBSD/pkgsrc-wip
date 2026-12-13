@@ -1,13 +1,14 @@
 $NetBSD$
 
-BLAKE2s (lean4-4.33.1.tar.gz) = 8639ccf7f54d47e4e90e21cd266b71698f7f9009fb2126b48553195308a4d335
-SHA512 (lean4-4.33.1.tar.gz) = 72808891827abfa02c52e15cf64fc96c48a02738f5aac0331a009772512e8cad0cae18373615a734e850328d8422d32e374289805bfcaef2852efc8234867c76
-Size (lean4-4.33.1.tar.gz) = 86700313 bytes
-SHA1 (patch-src_CMakeLists.txt) = c6620d0ca4c6f5d2fccf4e8e97462661c1a9d38d
+SHA1 (patch-src_CMakeLists.txt) = 920e065ae98ef947dcf3c5e2186e834322ad8a4a
 SHA1 (patch-src_Leanc.lean) = 156025c502ceb1afc67288c107cdca99b6968cc6
-SHA1 (patch-src_include_lean_lean.h) = 017a9c5b5ac185a122a831f6fe4a64e94d9caad9
+SHA1 (patch-src_include_lean_lean.h) = 1a654234ebfcbd7ac11c222e0288e9e11a36841f
 SHA1 (patch-src_lake_Lake_Build_Common.lean) = d629442adea33b122932170b0ed13397760716d4
-SHA1 (patch-src_runtime_process.cpp) = 2a064f747f0448be92e6426e1ba91e34e9d5ca60
-SHA1 (patch-stage0_src_CMakeLists.txt) = 9605c8287537786cec326e6d6f041faa4ce3f1ae
-SHA1 (patch-stage0_src_include_lean_lean.h) = b138c9a082107a667ee3df0623c2ab0e6b2a546f
-SHA1 (patch-stage0_src_runtime_process.cpp) = afc46a9ee553a370da3a29ba1e907c6351a5eb1c
+SHA1 (patch-src_runtime_cadical.cpp) = 433bb7c47019c094ddb9d7135804db41fadbd9e9
+SHA1 (patch-src_runtime_io.cpp) = b993e12a709aafafd09eb2ad2acc3c2306d78b77
+SHA1 (patch-src_runtime_process.cpp) = a5de383cf89c37f82c793f92963567be36f87bfc
+SHA1 (patch-stage0_src_CMakeLists.txt) = f01a5fefa51d36a7b165406830c0d932dff07013
+SHA1 (patch-stage0_src_include_lean_lean.h) = 2e7748dd512530dee0b8106c24d61c3914396f9b
+SHA1 (patch-stage0_src_runtime_cadical.cpp) = 87dba5bdc7458c9132fccc0358d8b8d384acf348
+SHA1 (patch-stage0_src_runtime_io.cpp) = bc16441d80749b00563c75fde338ba886448986d
+SHA1 (patch-stage0_src_runtime_process.cpp) = bcd8ad1835c52b6f3229f58626a326ce4e96d06b
