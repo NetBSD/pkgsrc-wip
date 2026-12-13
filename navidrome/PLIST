@@ -1,3 +1,0 @@
-@comment $NetBSD$
-bin/navidrome
-share/examples/navidrome/navidrome.toml
