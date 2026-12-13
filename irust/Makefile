@@ -1,8 +1,8 @@
 # $NetBSD$
 
 GITHUB_PROJECT=	IRust
-GITHUB_TAG=	refs/tags/irust@1.77.1
-DISTNAME=	irust-1.77.1
+GITHUB_TAG=	refs/tags/irust@1.77.2
+DISTNAME=	irust-1.77.2
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sigmaSd/}
 DIST_SUBDIR=	${GITHUB_PROJECT}
@@ -14,7 +14,7 @@ LICENSE=	mit
 
 CARGO_INSTALL_ARGS?=	install --path crates/irust --root ${DESTDIR}${PREFIX} ${DEFAULT_CARGO_ARGS}
 
-WRKSRC=		${WRKDIR}/IRust-irust-1.77.1
+WRKSRC=		${WRKDIR}/IRust-irust-1.77.2
 USE_LANGUAGES=	c
 
 .include "cargo-depends.mk"
