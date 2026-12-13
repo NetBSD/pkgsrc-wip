@@ -64,12 +64,20 @@ LDFLAGS+=	${COMPILER_RPATH_FLAG}${PREFIX}/lib/lean
 REPLACE_BASH+=	src/bin/leanmake
 REPLACE_BASH+=	stage0/src/bin/leanmake
 
+# The C++ standard library on NetBSD resolves _Unwind_Resume from libgcc_s,
+# and the clang driver does not add it when linking with -lstdc++.
+.include "../../mk/bsd.prefs.mk"
+LEANC_EXTRA_LINKER_FLAGS=
+.if ${OPSYS} == "NetBSD"
+LEANC_EXTRA_LINKER_FLAGS=	, \"-lgcc_s\"
+.endif
+
 # avoid pkgsrc cwrapper cc in installed file
 SUBST_CLASSES+=		cc
 SUBST_FILES.cc+=	src/Leanc.lean
 SUBST_FILES.cc+=	src/lake/Lake/Build/Common.lean
 SUBST_SED.cc+=		-e "s,@LEANC_CC@,${CC},"
-SUBST_SED.cc+=		-e "s!@LINKER_FLAGS@!\"${COMPILER_RPATH_FLAG}${PREFIX}/lib\", \"${COMPILER_RPATH_FLAG}${PREFIX}/lib/lean\"!"
+SUBST_SED.cc+=		-e "s!@LINKER_FLAGS@!\"${COMPILER_RPATH_FLAG}${PREFIX}/lib\", \"${COMPILER_RPATH_FLAG}${PREFIX}/lib/lean\"${LEANC_EXTRA_LINKER_FLAGS}!"
 SUBST_STAGE.cc=		pre-configure
 SUBST_MESSAGE.cc=	Setting compiler path.
 
