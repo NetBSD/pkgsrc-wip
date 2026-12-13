@@ -29,12 +29,24 @@ INSTALLATION_DIRS+=	share/examples/navidrome
 #DATADIR=	${VARBASE}/lib/navidrome
 #LOGDIR=	${VARBASE}/log/navidrome
 
+# XXX: this needs to be before go-module.mk
+.include "go-modules.mk"
+
+# XXX if this is included after bsd.prefs.mk, RELRO fails
+.include "../../lang/go/go-module.mk"
+
 SUBST_CLASSES+=		fix-cfg
 SUBST_STAGE.fix-cfg=	pre-configure
 SUBST_MESSAGE.fix-cfg=	Adding pkgsrc paths in sample config
 SUBST_FILES.fix-cfg=	navidrome.toml
 SUBST_SED.fix-cfg+=	-e "s,.FFmpegPath=.*,FFmpegPath="'"'"${PREFIX}/bin/ffmpeg9"'"'","
 #SUBST_SED.fix-cfg+=	-e "s,.LogFile=.*,LogFile=${LOGDIR}/navidrome.log,"
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "NetBSD"
+# by default uses kqueue, and that runs out of file descriptors too quickly
+SUBST_SED.fix-cfg+=	-e "s,.Scanner.Schedule=.*,Scanner.Schedule="'"'"@every 1h"'"'","
+SUBST_SED.fix-cfg+=	-e "s,.Scanner.WatcherWait=.*,Scanner.WatcherWait=0,"
+.endif
 
 #BUILD_DEFS+=		NAVIDROME_USER NAVIDROME_GROUP VARBASE
 #FILES_SUBST+=		NAVIDROME_USER=${NAVIDROME_USER:Q}
@@ -78,8 +90,5 @@ post-extract:
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/navidrome.toml ${DESTDIR}${PREFIX}/share/examples/navidrome
 
-.include "go-modules.mk"
-
-.include "../../lang/go/go-module.mk"
 EXTRACT_ONLY+=	navidrome-v0.64.2.frontend.tar.gz
 .include "../../mk/bsd.pkg.mk"
