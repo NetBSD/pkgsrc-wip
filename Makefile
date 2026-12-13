@@ -1964,7 +1964,6 @@ SUBDIR+=	kdeutils1
 SUBDIR+=	kea-git
 SUBDIR+=	keama-git
 SUBDIR+=	kefir
-SUBDIR+=	kermit
 SUBDIR+=	kgrab
 SUBDIR+=	kgraphviewer
 SUBDIR+=	khard-git
