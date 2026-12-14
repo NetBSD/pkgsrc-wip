@@ -1,0 +1,22 @@
+  - The -Wno-foo directives are fine for compilers supporting them,
+    but I suspect are problematic on older compilers.  They probably
+    need a guard based on the compiler type and version.
+
+  - There are out-of-bounds writes warned about.  Hard to say what we
+    should insist on, but these seem likely fixable.
+
+  - pkglint has complaints
+
+      ERROR: Makefile: Each package must define its LICENSE.
+      NOTE: Makefile:18: This variable value should be aligned to column 25 instead of 17.
+      WARN: PLIST:46: "share/locale/de/LC_MESSAGES/tnt.mo" should be sorted before "share/tnt/doc/tntrem.hlp.fr".
+      WARN: patches/hold: Unknown directory name.
+      ERROR: patches/patch-aa:3: Each patch must be documented.
+      ERROR: patches/patch-ac:3: Each patch must be documented.
+      ERROR: patches/patch-ad:3: Each patch must be documented.
+      ERROR: patches/patch-ae:3: Each patch must be documented.
+      ERROR: patches/patch-intl_Makefile.in:3: Each patch must be documented.
+      6 errors, 8 warnings and 1 note found.
+      (Run "pkglint -e" to show explanations.)
+      (Run "pkglint -fs" to show what can be fixed automatically.)
+      (Run "pkglint -F" to automatically fix some issues.)
