@@ -1,6 +1,6 @@
 # $NetBSD$
 
-VERSION=		2.0.1
+VERSION=		2.0.2
 DISTNAME=		fibers-${VERSION}
 PKGNAME=		guile-fibers-${VERSION}
 MASTER_SITES=		${MASTER_SITE_CODEBERG:=guile/}
