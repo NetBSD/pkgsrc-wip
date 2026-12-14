@@ -1,0 +1,5 @@
+A robust html-to-markdown converter that transforms HTML (even entire
+websites) into clean, readable Markdown.
+
+It supports complex formatting, customizable options, and plugins for
+full control over the conversion process.
