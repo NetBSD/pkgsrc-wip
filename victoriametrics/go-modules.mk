@@ -1,4 +1,3 @@
-===> Extracting for victoriametrics-1.156.0
 # $NetBSD$
 
 GO_MODULE_FILES+=	cel.dev/expr/@v/v0.25.3.mod

@@ -5,6 +5,7 @@
 # used by wip/victorialogs-vlogscli/Makefile
 
 VICTORIALOGS_VERS=	1.54.0
+PKGREVISION=		1
 DISTNAME=		VictoriaLogs-${VICTORIALOGS_VERS}
 CATEGORIES=		sysutils
 MASTER_SITES=		${MASTER_SITE_GITHUB:=VictoriaMetrics/}
