@@ -114,6 +114,10 @@ do-install:
 	cd ${WRKSRC} && ${PKGSRC_SETENV} ${MAKE_ENV} ./install.sh \
 		${DESTDIR}${PREFIX}
 
+# Nim's install.sh only installs nim into ${DESTDIR}${PREFIX}/bin if it
+# will evaluate to /usr/bin or /usr/local/bin. In our case, it will only
+# put it into ${DESTDIR}${PREFIX}/nim/bin. Because of this, not only the
+# tools from the packaging guideline are symlinked but nim too.
 .for fn in nim nimble nimsuggest nimgrep
 	${INSTALL} ${WRKSRC}/bin/${fn} ${DESTDIR}${PREFIX}/nim/bin/${fn}
 	${LN} -sf ${DESTDIR}${PREFIX}/nim/bin/${fn} ${DESTDIR}${PREFIX}/bin/${fn}
