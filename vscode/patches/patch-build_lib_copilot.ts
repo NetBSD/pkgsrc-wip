@@ -12,11 +12,3 @@ $NetBSD$
  	const copilotPackagePlatformArch = toCopilotPackagePlatformArch(platform, arch);
  	if (!copilotPlatforms.includes(copilotPackagePlatformArch)) {
  		return;
-@@ -266,6 +267,7 @@ export function ensureCopilotPlatformPac
-  * this artifact is present.
-  */
- export function prepareBuiltInCopilotRipgrepShim(platform: string, arch: string, builtInCopilotExtensionDir: string, appNodeModulesDir: string, options: PrepareBuiltInCopilotOptions = {}): void {
-+	return;
- 	const { nodePlatform, nodeArch } = toNodePlatformArch(platform, arch);
- 	const platformArch = `${nodePlatform}-${nodeArch}`;
- 	const copilotPackagePlatformArch = toCopilotPackagePlatformArch(platform, arch);

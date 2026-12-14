@@ -1,17 +1,16 @@
 $NetBSD: distinfo,v 1.82 2024/12/21 15:30:31 schwarz Exp $
 
-BLAKE2s (vscode-1.149.0.tar.gz) = 27f5b2c22531e81b21727268bda7ccd5729cd84b5d714eb41fb317ceffb8bbfc
-SHA512 (vscode-1.149.0.tar.gz) = b548ccd30a32ed1b308862379f20103ac84965cbc1953f57fb7aec21a49b486c35aec5a9f6c0008dcc2b9735ca8c136613b2e2b62185cf9683e767f637296eef
-Size (vscode-1.149.0.tar.gz) = 92414465 bytes
-BLAKE2s (vscode-node_modules-1.149.0.tar.gz) = 1626a46ed21eadbc6eea6f94402fa4f975c621580d5edca6e2e5790f46139074
-SHA512 (vscode-node_modules-1.149.0.tar.gz) = bb91d960fa8dcddd0a5d4ee3877e4967c201d17e342c96b09bb7651030292a863a30a694099ddafa814271c517d54063417072be530d71fabde6fec02ca5cca5
-Size (vscode-node_modules-1.149.0.tar.gz) = 459717591 bytes
-SHA1 (patch-build_lib_copilot.ts) = f45522bd314b860503f5a1a8e42303b3e66f128c
+BLAKE2s (vscode-1.150.0.tar.gz) = 14aa962c394343e413c0e799c3de22bb3db2830b044435915b9c7444b9d55a38
+SHA512 (vscode-1.150.0.tar.gz) = bde698fea0fb71d3de3a9ac4ba526d6e927c76e90d577caecd82e395880168f34a96146f91d7f73dbfed208d3417098912e20dbe5e66c9df15c444ccdac10171
+Size (vscode-1.150.0.tar.gz) = 93437851 bytes
+BLAKE2s (vscode-node_modules-1.150.0.tar.gz) = 96eb2976d8a4871d855705140e2cdefdf179b2d1f4a57b29f604553b175f336f
+SHA512 (vscode-node_modules-1.150.0.tar.gz) = 5f456dd34c05db0d7eaabbdd524638000f767ffe15593d7bbec1e60eabbcdf4eef52ddaabf78d8b616c55b4b6c493fe88e621f68b4e95e62ae41c6ae09557329
+Size (vscode-node_modules-1.150.0.tar.gz) = 460221987 bytes
+SHA1 (patch-build_lib_copilot.ts) = a0f43c878aa39fc639a4471b730069ddabe552d1
 SHA1 (patch-build_lib_electron.ts) = a1b1d8bbd481adb5ecb38cd0157d31bb5261b4aa
 SHA1 (patch-build_lib_extensions.ts) = fe16d9d4fa252bbca077de8187975c4af6405088
 SHA1 (patch-build_lib_nodeCompileCache.ts) = efdafbbca89190df9163e546ce0cc3105ca83a46
 SHA1 (patch-build_lib_osProxyResolver.ts) = d76f5177a4e6546bcc26c8a82b6eee524622d5b4
-SHA1 (patch-extensions_copilot_script_postinstall.ts) = 288120011190110b2428971a82ea1c8d03fde667
 SHA1 (patch-extensions_emmet_src_test_testUtils.ts) = 80068d3fb56ea36d7966428e13b6c3dd9cb51bfa
 SHA1 (patch-extensions_microsoft-authentication_esbuild.mts) = 39b4f40cbe698245f73e7d8ce8f336d73f33cb0a
 SHA1 (patch-extensions_vscode-api-tests_src_utils.ts) = c5ad554a553627ad1cbd6224ac65ae344d3cb709
@@ -30,8 +29,8 @@ SHA1 (patch-node__modules_.pnpm_kerberos.2.1.1_node__modules_kerberos_src_unix_k
 SHA1 (patch-node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__callbacks__12__inl.h) = 2bbb8d0a6c4988aa922a0b89c6fb5e5168bc78ba
 SHA1 (patch-node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__callbacks__pre__12__inl.h) = 8a6325bdf61c21a1833fca42e5a5751cd37f9251
 SHA1 (patch-node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__implementation__12__inl.h) = 8996dbdad209c28bf2f4e69bfd25520dc5232f36
-SHA1 (patch-node__modules_.pnpm_native-keymap.3.4.0_node__modules_native-keymap_binding.gyp) = 99d95d24343f15bdcda6502a888a2af0ffea1490
-SHA1 (patch-node__modules_.pnpm_node-pty.1.2.0-beta.18_node__modules_node-pty_src_unix_pty.cc) = 06073cfcb95c910e971961dcf02885c30b078d7a
+SHA1 (patch-node__modules_.pnpm_native-keymap.3.5.0_node__modules_native-keymap_binding.gyp) = 5164c58eaaa6a2e81a7f18d358e65a7f8f46cf97
+SHA1 (patch-node__modules_.pnpm_node-pty.1.2.0-beta.19_node__modules_node-pty_src_unix_pty.cc) = 482ebb2a2256e1e9a3aed0996ef9c3c4c96b803c
 SHA1 (patch-node__modules_.pnpm_playwright-core.1.61.1_node__modules_playwright-core_lib_serverRegistry.js) = 79eda995392c6abf5f8be1508addae3c8908236e
 SHA1 (patch-node__modules_.pnpm_ssh2.1.17.0_node__modules_ssh2_lib_protocol_crypto_src_binding.cc) = 7cd4358000f478eb22a29e77225959076159bf2b
 SHA1 (patch-node__modules_.pnpm_typescript.7.1.0-dev.20261105.1_node__modules_typescript_lib_getExePath.js) = 0299c9340658ba434fee4ed819fb8416d9af0dd7
@@ -40,10 +39,7 @@ SHA1 (patch-remote_node__modules_.pnpm_kerberos.2.1.1_node__modules_kerberos_bin
 SHA1 (patch-remote_node__modules_.pnpm_kerberos.2.1.1_node__modules_kerberos_src_kerberos__common.h) = 7bb56adbfa97991b516dbd5fb5ac3601c7a5521a
 SHA1 (patch-remote_node__modules_.pnpm_kerberos.2.1.1_node__modules_kerberos_src_unix_kerberos__gss.cc) = 3080f5b1399e425fcafad13ce2d902032b4e22be
 SHA1 (patch-remote_node__modules_.pnpm_kerberos.2.1.1_node__modules_kerberos_src_unix_kerberos__gss.h) = 924276fb0a9ed8d74dbd39384f4a724d0361e194
-SHA1 (patch-remote_node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__callbacks__12__inl.h) = 725a179779ae0affe13bb55aa1fe518ef1bdff5c
-SHA1 (patch-remote_node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__callbacks__pre__12__inl.h) = 66afc5848d829c56a2eeb47ec1147ccff9d02067
-SHA1 (patch-remote_node__modules_.pnpm_nan.2.26.2_node__modules_nan_nan__implementation__12__inl.h) = 5157a0d2ea566d9c2b8e3d2329ed727f89393d40
-SHA1 (patch-remote_node__modules_.pnpm_node-pty.1.2.0-beta.18_node__modules_node-pty_src_unix_pty.cc) = c2f71eac86a21e081b93776e696f053270318cde
+SHA1 (patch-remote_node__modules_.pnpm_node-pty.1.2.0-beta.19_node__modules_node-pty_src_unix_pty.cc) = a08f7993f5b5cd5e19a81a2f7aa9663271b1b85d
 SHA1 (patch-resources_linux_bin_code.sh) = befe711cb6d15c48f9fa29d33bbfb9c159729ffa
 SHA1 (patch-resources_server_bin_helpers_check-requirements-linux.sh) = 90f14dad3ed64eb9664120bccd08b09546d51bc4
 SHA1 (patch-src_bootstrap-node.ts) = 0d20be9750811fdb558d9379ba352cdb993044aa

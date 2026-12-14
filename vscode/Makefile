@@ -1,6 +1,6 @@
 # $NetBSD: $
 
-DISTNAME=		vscode-1.149.0
+DISTNAME=		vscode-1.150.0
 CATEGORIES=		editors
 MASTER_SITES=		${MASTER_SITE_GITHUB:=microsoft/}
 GITHUB_TAG=		${PKGVERSION_NOREV}
@@ -39,12 +39,6 @@ SUBST_FILES.vars+=	node_modules/.pnpm/typescript@7.1.0-dev.20261105.1/node_modul
 SUBST_FILES.vars+=	src/vs/platform/native/electron-main/nativeHostMainService.ts
 SUBST_FILES.vars+=	code-oss.sh
 SUBST_VARS.vars+=	PREFIX
-
-SUBST_CLASSES+=		npm
-SUBST_STAGE.npm=	pre-configure
-SUBST_MESSAGE.npm=	Prepare npm wrapper script
-SUBST_FILES.npm+=	npm-wrapper.sh
-SUBST_SED.npm+=		-e 's,%%NPM_REAL%%,${PREFIX}/bin/npm,g'
 
 SUBST_CLASSES+=		res
 SUBST_STAGE.res=	pre-configure
@@ -150,8 +144,6 @@ cache-tarball: makesum
 post-extract:
 	# Install scripts
 	${CP} ${FILESDIR}/code.sh.in ${WRKSRC}/code-oss.sh
-	${CP} ${FILESDIR}/npm-wrapper.sh.in ${WRKSRC}/npm-wrapper.sh
-	${CHMOD} +x ${WRKSRC}/npm-wrapper.sh
 
 	# Create moduleignore file
 	${CP} ${WRKSRC}/build/.moduleignore.linux \
@@ -188,9 +180,6 @@ do-configure:
 		zip -q -r ${WRKDIR}/.home/.cache/electron/${ELECTRON_URL_HASH}/${ELECTRON_ZIP} .
 	cd ${WRKDIR}/.home/.cache/electron/${ELECTRON_URL_HASH} && \
 		${ECHO} "${RUN_ZIP_HASH:sh} *${ELECTRON_ZIP}" > ${WRKSRC}/build/checksums/electron.txt
-
-	# Own npm wrapper for working npm pack without network
-	${CP} ${WRKSRC}/npm-wrapper.sh ${TOOLS_DIR}/bin/npm
 
 	# Copy rg binary to vscode pathes
 .for rgpath in ${RIPGREP_PATHES}
