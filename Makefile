@@ -2381,6 +2381,7 @@ SUBDIR+=	marathon-scenarios
 SUBDIR+=	marathon-tempus-irae
 SUBDIR+=	mark
 SUBDIR+=	markdown-editor
+SUBDIR+=	markdown-reader
 SUBDIR+=	markless
 SUBDIR+=	marsyas
 SUBDIR+=	mashpodder
