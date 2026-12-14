@@ -10,6 +10,10 @@ HOMEPAGE=	https://html-to-markdown.com/
 COMMENT=	Convert HTML to Markdown
 LICENSE=	mit
 
+GOFLAGS+=		-ldflags ' \
+			-X main.version=${PKGVERSION_NOREV} \
+			-X main.commit= \
+			-X main.date='
 GO_BUILD_PATTERN=	./cli/html2markdown
 
 .include "go-modules.mk"

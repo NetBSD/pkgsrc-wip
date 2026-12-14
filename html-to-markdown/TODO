@@ -1,3 +1,0 @@
-- Investigate if we should pass some GOFLAGS for version number
-  When running via `html2markdown --version' or `html2markdown --help' the
-  version is not set... Probably we should pass some GOFLAGS.
