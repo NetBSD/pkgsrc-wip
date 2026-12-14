@@ -1734,6 +1734,7 @@ SUBDIR+=	hs-x11-extras
 SUBDIR+=	hs-xdg-basedir
 SUBDIR+=	hs-xmobar
 SUBDIR+=	ht2html
+SUBDIR+=	html-to-markdown
 SUBDIR+=	html-xml-utils
 SUBDIR+=	html2latex
 SUBDIR+=	htmldoc
