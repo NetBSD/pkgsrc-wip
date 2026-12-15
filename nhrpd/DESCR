@@ -1,0 +1,6 @@
+nhrpd is a lightweight, privilege-separated Next Hop Resolution Protocol
+(RFC 2332) and multipoint GRE (mGRE) daemon for BSD systems.
+
+It supports Cisco DMVPN Phase 1-3 interoperability (including Traffic
+Indication redirects and behind-spoke CIDR shortcuts), Cisco Type 9 NHRP
+authentication, multicast replication, and MPLS-over-GRE encapsulation.

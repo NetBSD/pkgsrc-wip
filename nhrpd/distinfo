@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (nhrpd-1.0.tar.gz) = 67ca12a53a7c4d865ce000905d1f50330233fe545d2a7a9659d382e1beea1480
+SHA512 (nhrpd-1.0.tar.gz) = a0bbf586272ccd30bd2412152c6f6608d3b6c79b3abb5050df954ee931756688f66d1e4b963f8231503afdc5922ea7bf06c0101cac70d15f2da4f6003ee94608
+Size (nhrpd-1.0.tar.gz) = 15154 bytes

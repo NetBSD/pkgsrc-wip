@@ -1,0 +1,5 @@
+@comment $NetBSD$
+man/man8/nhrpd.8
+sbin/nhrpd
+share/doc/nhrpd/LICENSE
+share/examples/rc.d/nhrpd
