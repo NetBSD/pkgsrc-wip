@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/chrome_paths_internal.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/common/chrome_paths_internal.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/common/chrome_paths_internal.h
-@@ -53,7 +53,7 @@ void GetUserCacheDirectory(const base::F
+@@ -65,7 +65,7 @@ void GetUserCacheDirectory(const base::F
  // Get the path to the user's documents directory.
  bool GetUserDocumentsDirectory(base::FilePath* result);
  

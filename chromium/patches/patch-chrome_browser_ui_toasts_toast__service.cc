@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/toasts/toast_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/toasts/toast_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/toasts/toast_service.cc
-@@ -142,7 +142,7 @@ void ToastService::RegisterToasts() {
+@@ -144,7 +144,7 @@ void ToastService::RegisterToasts() {
                                    IDS_CLEAR_BROWSING_DATA_TOAST_BODY)
            .Build());
  

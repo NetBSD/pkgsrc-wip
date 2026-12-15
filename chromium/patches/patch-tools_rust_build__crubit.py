@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- tools/rust/build_crubit.py.orig	2026-11-30 23:13:45.000000000 +0000
+--- tools/rust/build_crubit.py.orig	2026-12-02 00:03:02.000000000 +0000
 +++ tools/rust/build_crubit.py
-@@ -127,7 +127,7 @@ CMAKE_STAMP_FILENAME = 'build_crubit_sta
+@@ -118,7 +118,7 @@ CMAKE_STAMP_FILENAME = 'build_crubit_sta
  
  IS_WIN = sys.platform == 'win32'
  IS_MAC = sys.platform == 'darwin'

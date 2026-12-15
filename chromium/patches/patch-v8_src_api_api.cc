@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/src/api/api.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- v8/src/api/api.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ v8/src/api/api.cc
 @@ -176,7 +176,7 @@
  
@@ -15,7 +15,7 @@ $NetBSD$
  #include <signal.h>
  #include <unistd.h>
  
-@@ -6578,7 +6578,7 @@ bool v8::V8::Initialize(const int build_
+@@ -6599,7 +6599,7 @@ bool v8::V8::Initialize(const int build_
    return true;
  }
  

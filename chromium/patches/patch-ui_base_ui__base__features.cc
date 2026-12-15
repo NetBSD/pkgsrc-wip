@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/ui_base_features.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/base/ui_base_features.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/base/ui_base_features.cc
 @@ -147,7 +147,7 @@ BASE_FEATURE(kWaylandExternalBeginFrameS
               base::FEATURE_DISABLED_BY_DEFAULT);
@@ -42,7 +42,7 @@ $NetBSD$
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -509,7 +509,7 @@ BASE_FEATURE(kChromeDarkNeutrals26, base
+@@ -521,7 +521,7 @@ BASE_FEATURE(kChromeDarkNeutrals26, base
  
  BASE_FEATURE(kDarkModeSurfaceTokens, base::FEATURE_DISABLED_BY_DEFAULT);
  

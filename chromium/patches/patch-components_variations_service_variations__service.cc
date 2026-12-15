@@ -4,10 +4,10 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/variations/service/variations_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- components/variations/service/variations_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ components/variations/service/variations_service.cc
-@@ -158,7 +158,7 @@ std::string GetPlatformString() {
-   return "android";
+@@ -166,7 +166,7 @@ std::string GetPlatformString() {
+                                                   : "android";
  #elif BUILDFLAG(IS_FUCHSIA)
    return "fuchsia";
 -#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD) || BUILDFLAG(IS_SOLARIS)

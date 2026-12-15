@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/utility/speech/speech_recognition_sandbox_hook_linux.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- content/utility/speech/speech_recognition_sandbox_hook_linux.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ content/utility/speech/speech_recognition_sandbox_hook_linux.cc
 @@ -12,11 +12,14 @@
  #include "sandbox/linux/syscall_broker/broker_command.h"
@@ -21,7 +21,7 @@ $NetBSD$
  namespace {
  
  // Gets the file permissions required by the Speech On-Device API (SODA).
-@@ -53,6 +56,7 @@ std::vector<BrokerFilePermission> GetSod
+@@ -57,6 +60,7 @@ std::vector<BrokerFilePermission> GetSod
  }
  
  }  // namespace
@@ -29,7 +29,7 @@ $NetBSD$
  
  const char* GetSodaBinaryPathSwitch() {
    return kSodaBinaryPathSwitch;
-@@ -61,6 +65,7 @@ const char* GetSodaBinaryPathSwitch() {
+@@ -65,6 +69,7 @@ const char* GetSodaBinaryPathSwitch() {
  bool SpeechRecognitionPreSandboxHook(
      base::FilePath binary_path,
      sandbox::policy::SandboxLinux::Options options) {
@@ -37,7 +37,7 @@ $NetBSD$
  #if BUILDFLAG(ENABLE_SODA_INTEGRATION_TESTS)
    base::FilePath test_binary_path = GetSodaTestBinaryPath();
    DCHECK(base::PathExists(test_binary_path));
-@@ -88,6 +93,7 @@ bool SpeechRecognitionPreSandboxHook(
+@@ -92,6 +97,7 @@ bool SpeechRecognitionPreSandboxHook(
                                 }),
                                 GetSodaFilePermissions(), options);
    instance->EngageNamespaceSandboxIfPossible();

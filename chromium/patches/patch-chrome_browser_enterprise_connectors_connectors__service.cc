@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/enterprise/connectors/connectors_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/enterprise/connectors/connectors_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/enterprise/connectors/connectors_service.cc
-@@ -327,7 +327,7 @@ policy::PolicyScope ConnectorsService::G
+@@ -328,7 +328,7 @@ policy::PolicyScope ConnectorsService::G
  bool ConnectorsService::ConnectorsEnabled() const {
    Profile* profile = Profile::FromBrowserContext(context_);
  

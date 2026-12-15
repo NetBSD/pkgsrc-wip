@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/views/accessibility/view_accessibility.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/views/accessibility/view_accessibility.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/views/accessibility/view_accessibility.cc
-@@ -38,7 +38,7 @@
+@@ -40,7 +40,7 @@
  #include "ui/views/accessibility/view_ax_platform_node_delegate_win.h"
  #elif BUILDFLAG(IS_MAC)
  #include "ui/views/accessibility/view_ax_platform_node_delegate_mac.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "ui/views/accessibility/view_ax_platform_node_delegate_auralinux.h"
  #endif
  
-@@ -108,7 +108,7 @@ std::unique_ptr<ViewAccessibility> ViewA
+@@ -110,7 +110,7 @@ std::unique_ptr<ViewAccessibility> ViewA
    return ViewAXPlatformNodeDelegateWin::CreatePlatformSpecific(view);
  #elif BUILDFLAG(IS_MAC)
    return ViewAXPlatformNodeDelegateMac::CreatePlatformSpecific(view);

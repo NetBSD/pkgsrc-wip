@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/compose/compose_dialog_view.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/views/compose/compose_dialog_view.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/views/compose/compose_dialog_view.cc
-@@ -160,7 +160,7 @@ void ComposeDialogView::OnBeforeBubbleWi
+@@ -161,7 +161,7 @@ void ComposeDialogView::OnBeforeBubbleWi
      views::Widget::InitParams* params,
      views::Widget* widget) const {
    WebUIBubbleDialogView::OnBeforeBubbleWidgetInit(params, widget);

@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/x/x11_cursor_loader.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/base/x/x11_cursor_loader.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/base/x/x11_cursor_loader.cc
-@@ -39,7 +39,7 @@
+@@ -38,7 +38,7 @@
  #include "ui/gfx/x/connection.h"
  #include "ui/gfx/x/xproto.h"
  
@@ -15,7 +15,7 @@ $NetBSD$
  #include "ui/linux/linux_ui.h"
  #endif
  
-@@ -81,7 +81,11 @@ std::string CursorPathFromLibXcursor() {
+@@ -80,7 +80,11 @@ std::string CursorPathFromLibXcursor() {
      void operator()(void* ptr) const { dlclose(ptr); }
    };
  
@@ -27,7 +27,7 @@ $NetBSD$
    if (!lib)
      return "";
  
-@@ -236,7 +240,7 @@ scoped_refptr<base::RefCountedMemory> Re
+@@ -235,7 +239,7 @@ scoped_refptr<base::RefCountedMemory> Re
      const std::string& rm_xcursor_theme) {
    constexpr const char kDefaultTheme[] = "default";
    std::string themes[] = {
@@ -36,7 +36,7 @@ $NetBSD$
      // The toolkit theme has the highest priority.
      LinuxUi::instance() ? LinuxUi::instance()->GetCursorThemeName()
                          : std::string(),
-@@ -430,7 +434,7 @@ uint32_t XCursorLoader::GetPreferredCurs
+@@ -429,7 +433,7 @@ uint32_t XCursorLoader::GetPreferredCurs
      return size;
    }
  

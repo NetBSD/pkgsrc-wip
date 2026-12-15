@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/webui/intro/intro_ui.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/webui/intro/intro_ui.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/webui/intro/intro_ui.cc
-@@ -55,7 +55,7 @@ int GetBackupCardDescriptionId(bool is_f
+@@ -50,7 +50,7 @@ int GetBackupCardDescriptionId(bool is_f
               : IDS_UNO_FRE_BACKUP_CARD_DESCRIPTION_WITH_PASSWORDS;
  }
  
@@ -15,7 +15,7 @@ $NetBSD$
  bool IsDefaultBrowserDisabledByPolicy() {
    const auto* local_state = g_browser_process->local_state();
    return local_state->IsManagedPreference(
-@@ -65,7 +65,7 @@ bool IsDefaultBrowserDisabledByPolicy() 
+@@ -60,7 +60,7 @@ bool IsDefaultBrowserDisabledByPolicy() 
  #endif  // BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
  bool ShouldShowDefaultBrowserToggle() {
@@ -24,7 +24,7 @@ $NetBSD$
    return !IsDefaultBrowserDisabledByPolicy() &&
           shell_integration::CanSetAsDefaultBrowser();
  #else
-@@ -75,7 +75,7 @@ bool ShouldShowDefaultBrowserToggle() {
+@@ -70,7 +70,7 @@ bool ShouldShowDefaultBrowserToggle() {
  
  bool ShouldShowMetricsOptIn() {
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && \

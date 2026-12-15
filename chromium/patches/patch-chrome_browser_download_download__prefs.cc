@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/download/download_prefs.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/download/download_prefs.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/download/download_prefs.cc
 @@ -11,6 +11,7 @@
  #include <vector>
@@ -15,7 +15,7 @@ $NetBSD$
  #include "base/files/file_util.h"
  #include "base/functional/bind.h"
 @@ -68,6 +69,10 @@
- #include "components/safe_browsing/content/common/file_type_policies.h"
+ #include "components/safe_browsing/content/common/file_type_policies/file_type_policies.h"
  #endif
  
 +#if BUILDFLAG(IS_BSD)

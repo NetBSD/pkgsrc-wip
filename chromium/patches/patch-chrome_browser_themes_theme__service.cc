@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/themes/theme_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/themes/theme_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/themes/theme_service.cc
 @@ -92,7 +92,7 @@
  #include "extensions/common/extension_set.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "base/time/time.h"
  #include "ui/linux/linux_ui.h"
  #include "ui/linux/linux_ui_factory.h"
-@@ -309,7 +309,7 @@ std::unique_ptr<ui::ThemeProvider> Theme
+@@ -311,7 +311,7 @@ std::unique_ptr<ui::ThemeProvider> Theme
  // static
  void ThemeService::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
@@ -24,7 +24,7 @@ $NetBSD$
    registry->RegisterIntegerPref(prefs::kSystemTheme,
                                  static_cast<int>(ui::GetDefaultSystemTheme()));
  #endif
-@@ -424,7 +424,7 @@ CustomThemeSupplier* ThemeService::GetTh
+@@ -481,7 +481,7 @@ CustomThemeSupplier* ThemeService::GetTh
  }
  
  bool ThemeService::ShouldUseCustomFrame() const {

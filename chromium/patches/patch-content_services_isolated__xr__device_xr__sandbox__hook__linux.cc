@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/services/isolated_xr_device/xr_sandbox_hook_linux.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- content/services/isolated_xr_device/xr_sandbox_hook_linux.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ content/services/isolated_xr_device/xr_sandbox_hook_linux.cc
-@@ -450,6 +450,7 @@ bool XrPreSandboxHook(sandbox::policy::S
+@@ -471,6 +471,7 @@ bool XrPreSandboxHook(sandbox::policy::S
        manifest ? GetRuntimeLibraryPath(manifest_path, manifest->library_path)
                 : std::string();
  
@@ -14,7 +14,7 @@ $NetBSD$
    auto* instance = sandbox::policy::SandboxLinux::GetInstance();
    instance->StartBrokerProcess(
        MakeBrokerCommandSet({
-@@ -464,6 +465,7 @@ bool XrPreSandboxHook(sandbox::policy::S
+@@ -485,6 +486,7 @@ bool XrPreSandboxHook(sandbox::policy::S
            manifest_path, runtime_library_path,
            manifest ? manifest->runtime_id : XrRuntimeId::kOther),
        options);

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc
 @@ -118,17 +118,17 @@
  #endif
@@ -36,7 +36,7 @@ $NetBSD$
    if (page_url.SchemeIs(webapps::kIsolatedAppScheme)) {
      ReadIsolatedWebAppFaviconsFromDisk(profile, page_url, std::move(callback));
      return;
-@@ -448,7 +448,7 @@ ChromeWebUIControllerFactory::GetFavicon
+@@ -446,7 +446,7 @@ ChromeWebUIControllerFactory::GetFavicon
      return NewTabPageUI::GetFaviconResourceBytes(scale_factor);
    }
  
@@ -45,7 +45,7 @@ $NetBSD$
    if (page_url.host() == chrome::kChromeUIWhatsNewHost) {
      return WhatsNewUI::GetFaviconResourceBytes(scale_factor);
    }
-@@ -468,7 +468,7 @@ ChromeWebUIControllerFactory::GetFavicon
+@@ -466,7 +466,7 @@ ChromeWebUIControllerFactory::GetFavicon
    }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

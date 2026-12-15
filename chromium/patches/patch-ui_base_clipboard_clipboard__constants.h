@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/clipboard/clipboard_constants.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/base/clipboard/clipboard_constants.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/base/clipboard/clipboard_constants.h
 @@ -46,7 +46,7 @@ inline constexpr char kMimeTypeWindowDra
  
@@ -15,7 +15,7 @@ $NetBSD$
  inline constexpr char kMimeTypeLinuxUtf8String[] = "UTF8_STRING";
  inline constexpr char kMimeTypeLinuxString[] = "STRING";
  inline constexpr char kMimeTypeLinuxText[] = "TEXT";
-@@ -59,7 +59,7 @@ inline constexpr char kMimeTypePortalFil
+@@ -64,7 +64,7 @@ inline constexpr char kMimeTypePortalFil
          // BUILDFLAG(IS_FUCHSIA)
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA) || \

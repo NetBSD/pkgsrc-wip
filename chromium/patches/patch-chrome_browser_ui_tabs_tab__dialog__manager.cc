@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/tabs/tab_dialog_manager.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/tabs/tab_dialog_manager.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/tabs/tab_dialog_manager.cc
-@@ -89,7 +89,7 @@ bool SupportsGlobalScreenCoordinates() {
+@@ -91,7 +91,7 @@ bool SupportsGlobalScreenCoordinates() {
  }
  
  bool PlatformClipsChildrenToViewport() {

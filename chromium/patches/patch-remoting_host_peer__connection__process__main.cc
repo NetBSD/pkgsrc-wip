@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/peer_connection_process_main.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- remoting/host/peer_connection_process_main.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ remoting/host/peer_connection_process_main.cc
 @@ -26,7 +26,7 @@
  #include "base/files/file_descriptor_watcher_posix.h"
@@ -12,10 +12,10 @@ $NetBSD$
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #include <memory>
+ #include <unistd.h>
  
- #include "base/logging.h"
-@@ -83,7 +83,7 @@ int PeerConnectionProcessMain() {
+ #include <memory>
+@@ -152,7 +152,7 @@ int PeerConnectionProcessMain() {
      return kInitializationFailed;
    }
  

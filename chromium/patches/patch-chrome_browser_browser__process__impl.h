@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/browser_process_impl.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/browser_process_impl.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/browser_process_impl.h
-@@ -439,7 +439,7 @@ class BrowserProcessImpl : public Browse
+@@ -450,7 +450,7 @@ class BrowserProcessImpl : public Browse
  
    std::unique_ptr<BatteryMetrics> battery_metrics_;
  

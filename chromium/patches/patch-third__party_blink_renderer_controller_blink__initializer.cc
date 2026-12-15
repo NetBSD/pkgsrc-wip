@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ third_party/blink/renderer/controller/blink_initializer.cc
-@@ -83,12 +83,12 @@
+@@ -84,12 +84,12 @@
  #include "third_party/blink/renderer/platform/fonts/font_cache.h"
  #endif
  
@@ -21,7 +21,7 @@ $NetBSD$
  #include "third_party/blink/renderer/controller/highest_pmf_reporter.h"
  #endif
  
-@@ -260,7 +260,7 @@ void BlinkInitializer::RegisterInterface
+@@ -261,7 +261,7 @@ void BlinkInitializer::RegisterInterface
            CrossThreadBindRepeating(&CrashMemoryMetricsReporterImpl::Bind)),
        main_thread_task_runner);
  
@@ -30,7 +30,7 @@ $NetBSD$
    binders.Add<mojom::blink::MemoryUsageMonitorLinux>(
        ConvertToBaseRepeatingCallback(
            CrossThreadBindRepeating(&MemoryUsageMonitorPosix::Bind)),
-@@ -313,7 +313,7 @@ void BlinkInitializer::RegisterMemoryWat
+@@ -320,7 +320,7 @@ void BlinkInitializer::RegisterMemoryWat
    MemorySaverController::Initialize();
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \

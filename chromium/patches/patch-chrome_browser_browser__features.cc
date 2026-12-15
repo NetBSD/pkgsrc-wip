@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/browser_features.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/browser_features.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/browser_features.cc
 @@ -63,7 +63,7 @@ BASE_FEATURE(kCertVerificationNetworkTim
  BASE_FEATURE(kClearUserDataUponProfileDestruction,
@@ -24,8 +24,8 @@ $NetBSD$
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -155,7 +155,7 @@ BASE_FEATURE(kSandboxExternalProtocolBlo
- BASE_FEATURE(kSandboxExternalProtocolBlockedWarning,
+@@ -131,7 +131,7 @@ BASE_FEATURE(kInstallPlatformExperienceH
+ BASE_FEATURE(kRestartNetworkServiceUnsandboxedForFailedLaunch,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 -#if BUILDFLAG(IS_LINUX)

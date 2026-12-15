@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/policy/core/common/cloud/cloud_policy_util.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- components/policy/core/common/cloud/cloud_policy_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ components/policy/core/common/cloud/cloud_policy_util.cc
 @@ -24,7 +24,7 @@
  #include "base/win/wincred_shim.h"
@@ -32,7 +32,7 @@ $NetBSD$
  #include <algorithm>
  #include <utility>
  
-@@ -93,7 +98,7 @@ const int kMinimumVersionForExtensionIns
+@@ -109,7 +114,7 @@ const int kMinimumVersionForExtensionIns
  }  // namespace
  
  std::string GetMachineName() {
@@ -41,7 +41,7 @@ $NetBSD$
    char hostname[HOST_NAME_MAX];
    if (gethostname(hostname, HOST_NAME_MAX) == 0)  // Success.
      return hostname;
-@@ -149,7 +154,7 @@ std::string GetMachineName() {
+@@ -182,7 +187,7 @@ std::string GetMachineName() {
  
  std::string GetOSVersion() {
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_APPLE) || \
@@ -50,7 +50,7 @@ $NetBSD$
    return base::SysInfo::OperatingSystemVersion();
  #elif BUILDFLAG(IS_WIN)
    base::win::OSInfo::VersionNumber version_number =
-@@ -171,7 +176,7 @@ std::string GetOSArchitecture() {
+@@ -204,7 +209,7 @@ std::string GetOSArchitecture() {
  }
  
  std::string GetOSUsername() {

@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- device/fido/public/features.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- device/fido/public/features.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ device/fido/public/features.cc
-@@ -34,7 +34,7 @@ namespace device {
+@@ -26,7 +26,7 @@ namespace device {
  // comment.
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

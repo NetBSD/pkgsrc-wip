@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/chrome_switches.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/common/chrome_switches.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/common/chrome_switches.h
-@@ -1053,7 +1053,7 @@ inline constexpr char kDebugPrint[] = "d
+@@ -1056,7 +1056,7 @@ inline constexpr char kDebugPrint[] = "d
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -15,7 +15,7 @@ $NetBSD$
  // Causes the browser to launch directly in guest mode.
  inline constexpr char kGuest[] = "guest";
  
-@@ -1127,7 +1127,7 @@ inline constexpr char kGlicGuestUrlPrese
+@@ -1131,7 +1131,7 @@ inline constexpr char kGlicGuestUrlPrese
  
  inline constexpr char kGlicGuestUrlPresetProd[] = "glic-guest-url-preset-prod";
  

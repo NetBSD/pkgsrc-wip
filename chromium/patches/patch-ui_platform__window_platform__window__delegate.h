@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/platform_window/platform_window_delegate.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/platform_window/platform_window_delegate.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/platform_window/platform_window_delegate.h
-@@ -146,7 +146,7 @@ class COMPONENT_EXPORT(PLATFORM_WINDOW) 
+@@ -147,7 +147,7 @@ class COMPONENT_EXPORT(PLATFORM_WINDOW) 
    virtual void OnWindowStateChanged(PlatformWindowState old_state,
                                      PlatformWindowState new_state) = 0;
  

@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/glic/public/features.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/glic/public/features.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/glic/public/features.cc
-@@ -90,7 +90,7 @@ BASE_FEATURE(kGlicCreateTabAdjacent, bas
+@@ -68,7 +68,7 @@ BASE_FEATURE(kGlicCreateTabAdjacent, bas
  
  // When off, disables both live mode and the glic floating panel.
  BASE_FEATURE(kGlicLiveMode,

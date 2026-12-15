@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/device/device_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- services/device/device_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ services/device/device_service.cc
 @@ -6,6 +6,8 @@
  
@@ -15,7 +15,7 @@ $NetBSD$
  #include "base/functional/bind.h"
  #include "base/memory/weak_ptr.h"
  #include "base/task/single_thread_task_runner.h"
-@@ -308,7 +310,7 @@ void DeviceService::BindSerialPortManage
+@@ -314,7 +316,7 @@ void DeviceService::BindSerialPortManage
    serial_port_manager_.AsyncCall(&SerialPortManagerImpl::Bind, FROM_HERE)
        .WithArgs(std::move(receiver));
  #else   // defined(IS_SERIAL_ENABLED_PLATFORM)

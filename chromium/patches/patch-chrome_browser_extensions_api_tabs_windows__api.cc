@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/extensions/api/tabs/windows_api.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/extensions/api/tabs/windows_api.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/extensions/api/tabs/windows_api.cc
-@@ -932,7 +932,7 @@ ExtensionFunction::ResponseValue Windows
+@@ -937,7 +937,7 @@ ExtensionFunction::ResponseValue Windows
  // created as minimized.
  // TODO(crbug.com/40254339): Remove this workaround when linux is fixed.
  // TODO(crbug.com/40254339): Find a fix for wayland as well.

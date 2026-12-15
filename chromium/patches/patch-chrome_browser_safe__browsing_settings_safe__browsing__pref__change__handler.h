@@ -4,8 +4,8 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h.orig	2026-11-30 23:13:45.000000000 +0000
-+++ chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h
+--- chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h.orig	2026-12-02 00:03:02.000000000 +0000
++++ chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h
 @@ -21,7 +21,7 @@
  #endif
  

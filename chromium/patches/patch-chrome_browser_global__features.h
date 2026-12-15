@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/global_features.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/global_features.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/global_features.h
-@@ -26,7 +26,7 @@ class GlobalBrowserCollection;
+@@ -32,7 +32,7 @@ class CustomFormControlScriptIndex;
  namespace system_permission_settings {
  class PlatformHandle;
  }  // namespace system_permission_settings
@@ -15,7 +15,7 @@ $NetBSD$
  namespace whats_new {
  class WhatsNewRegistry;
  }  // namespace whats_new
-@@ -90,7 +90,7 @@ namespace on_device_translation {
+@@ -96,7 +96,7 @@ namespace on_device_translation {
  class OnDeviceTranslationInstaller;
  }
  
@@ -24,7 +24,7 @@ $NetBSD$
  namespace scheduled_restart {
  class ScheduledRestartBubbleController;
  class ScheduledRestartManager;
-@@ -170,7 +170,7 @@ class GlobalFeatures {
+@@ -176,7 +176,7 @@ class GlobalFeatures {
    system_permissions_platform_handle() {
      return system_permissions_platform_handle_.get();
    }
@@ -33,7 +33,7 @@ $NetBSD$
    whats_new::WhatsNewRegistry* whats_new_registry() {
      return whats_new_registry_.get();
    }
-@@ -243,7 +243,7 @@ class GlobalFeatures {
+@@ -258,7 +258,7 @@ class GlobalFeatures {
    }
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -42,7 +42,7 @@ $NetBSD$
    scheduled_restart::ScheduledRestartBubbleController*
    scheduled_restart_bubble_controller() {
      return scheduled_restart_bubble_controller_.get();
-@@ -279,12 +279,12 @@ class GlobalFeatures {
+@@ -294,12 +294,12 @@ class GlobalFeatures {
  
    virtual std::unique_ptr<system_permission_settings::PlatformHandle>
    CreateSystemPermissionsPlatformHandle();
@@ -57,7 +57,7 @@ $NetBSD$
    virtual std::unique_ptr<scheduled_restart::ScheduledRestartManager>
    CreateScheduledRestartManager();
  #endif
-@@ -307,7 +307,7 @@ class GlobalFeatures {
+@@ -327,7 +327,7 @@ class GlobalFeatures {
  
    std::unique_ptr<system_permission_settings::PlatformHandle>
        system_permissions_platform_handle_;
@@ -66,7 +66,7 @@ $NetBSD$
    std::unique_ptr<whats_new::WhatsNewRegistry> whats_new_registry_;
  
    std::unique_ptr<default_browser::DefaultBrowserManager>
-@@ -372,7 +372,7 @@ class GlobalFeatures {
+@@ -392,7 +392,7 @@ class GlobalFeatures {
    std::unique_ptr<smart_restart::SmartRestartManager> smart_restart_manager_;
  #endif  // !BUILDFLAG(IS_ANDROID)
  

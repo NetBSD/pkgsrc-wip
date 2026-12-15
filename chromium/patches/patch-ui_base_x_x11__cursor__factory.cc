@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/x/x11_cursor_factory.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- ui/base/x/x11_cursor_factory.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ ui/base/x/x11_cursor_factory.cc
 @@ -13,7 +13,7 @@
  #include "ui/gfx/geometry/point.h"
@@ -22,5 +22,5 @@ $NetBSD$
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    auto* linux_ui = LinuxUi::instance();
-   DCHECK(linux_ui);
+   CHECK(linux_ui, base::NotFatalUntil::M163);
    cursor_theme_observation_.Observe(linux_ui);

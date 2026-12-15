@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/background/extensions/background_mode_manager.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/background/extensions/background_mode_manager.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/background/extensions/background_mode_manager.cc
-@@ -890,7 +890,7 @@ gfx::ImageSkia GetStatusTrayIcon() {
+@@ -927,7 +927,7 @@ gfx::ImageSkia GetStatusTrayIcon() {
    }
  
    return family->CreateExact(size).AsImageSkia();

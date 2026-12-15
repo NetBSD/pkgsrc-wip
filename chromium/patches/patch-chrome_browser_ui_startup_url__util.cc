@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/startup/url_util.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/ui/startup/url_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/ui/startup/url_util.cc
 @@ -13,7 +13,7 @@
  #include "url/gurl.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "chrome/browser/headless/headless_mode_util.h"
  #endif
  
-@@ -62,7 +62,7 @@ bool ValidateLaunchUrlWebUnsafe(const GU
+@@ -70,7 +70,7 @@ bool ValidateLaunchUrlWebUnsafe(const GU
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
    bool url_scheme_is_chrome = false;

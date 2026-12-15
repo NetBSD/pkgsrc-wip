@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/app/content_main.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- content/app/content_main.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ content/app/content_main.cc
 @@ -212,7 +212,7 @@ NO_STACK_PROTECTOR int RunContentProcess
      base::EnableTerminationOnOutOfMemory();
@@ -15,7 +15,7 @@ $NetBSD$
      // The various desktop environments set this environment variable that
      // allows the dbus client library to connect directly to the bus. When this
      // variable is not set (test environments like xvfb-run), the dbus client
-@@ -303,7 +303,7 @@ NO_STACK_PROTECTOR int RunContentProcess
+@@ -291,7 +291,7 @@ NO_STACK_PROTECTOR int RunContentProcess
  #endif
  #endif
  

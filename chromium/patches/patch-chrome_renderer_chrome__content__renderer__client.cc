@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/renderer/chrome_content_renderer_client.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/renderer/chrome_content_renderer_client.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/renderer/chrome_content_renderer_client.cc
 @@ -192,7 +192,7 @@
  #include "v8/include/v8-isolate.h"
@@ -34,7 +34,7 @@ $NetBSD$
    // policy. In either case the kEnableIsolatedWebAppsInRenderer flag is passed
    // to the renderer process.
 @@ -590,7 +590,7 @@ void ChromeContentRendererClient::Render
-   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(dom_distiller_scheme);
+   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(web_distiller_scheme);
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
 -    BUILDFLAG(IS_WIN)

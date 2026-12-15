@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/src/execution/isolate.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- v8/src/execution/isolate.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ v8/src/execution/isolate.cc
-@@ -180,6 +180,10 @@
+@@ -181,6 +181,10 @@
  #include "src/execution/simulator-base.h"
  #endif
  
@@ -17,7 +17,7 @@ $NetBSD$
  extern "C" const uint8_t v8_Default_embedded_blob_code_[];
  extern "C" uint32_t v8_Default_embedded_blob_code_size_;
  extern "C" const uint8_t v8_Default_embedded_blob_data_[];
-@@ -5837,6 +5841,13 @@ void Isolate::InitializeDefaultEmbeddedB
+@@ -5865,6 +5869,13 @@ void Isolate::InitializeDefaultEmbeddedB
    const uint8_t* data = DefaultEmbeddedBlobData();
    uint32_t data_size = DefaultEmbeddedBlobDataSize();
  

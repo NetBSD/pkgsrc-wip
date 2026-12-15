@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/browser_features.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/browser_features.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/browser_features.h
 @@ -40,7 +40,7 @@ BASE_DECLARE_FEATURE(kCertificateTranspa
  BASE_DECLARE_FEATURE(kCertVerificationNetworkTime);
@@ -15,9 +15,9 @@ $NetBSD$
  BASE_DECLARE_FEATURE(kDbusSecretPortal);
  #endif
  
-@@ -82,7 +82,7 @@ BASE_DECLARE_FEATURE(kRestartNetworkServ
- BASE_DECLARE_FEATURE(kSandboxExternalProtocolBlocked);
- BASE_DECLARE_FEATURE(kSandboxExternalProtocolBlockedWarning);
+@@ -80,7 +80,7 @@ BASE_DECLARE_FEATURE(kInstallPlatformExp
+ 
+ BASE_DECLARE_FEATURE(kRestartNetworkServiceUnsandboxedForFailedLaunch);
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

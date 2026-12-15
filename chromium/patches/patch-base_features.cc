@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/features.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- base/features.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ base/features.cc
 @@ -18,7 +18,7 @@
  #include "build/build_config.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "base/message_loop/message_pump_epoll.h"
  #endif
  
-@@ -271,7 +271,7 @@ void Init() {
+@@ -276,7 +276,7 @@ void Init() {
    FilePath::InitializeFeatures();
    MessagePumpWakeupCounter::InitializeFeatures();
  

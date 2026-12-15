@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/extensions/sync/extension_sync_service.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/extensions/sync/extension_sync_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/extensions/sync/extension_sync_service.cc
-@@ -682,7 +682,7 @@ void ExtensionSyncService::ApplySyncData
+@@ -722,7 +722,7 @@ void ExtensionSyncService::ApplySyncData
      AccountExtensionTracker::Get(profile_)->OnExtensionSyncDataReceived(id);
    }
  

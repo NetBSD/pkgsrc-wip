@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/viz/public/mojom/BUILD.gn.orig	2026-11-30 23:13:45.000000000 +0000
+--- services/viz/public/mojom/BUILD.gn.orig	2026-12-02 00:03:02.000000000 +0000
 +++ services/viz/public/mojom/BUILD.gn
-@@ -56,7 +56,7 @@ mojom("mojom") {
+@@ -55,7 +55,7 @@ mojom("mojom") {
  
    # Used in thread.mojom
    enabled_features = []

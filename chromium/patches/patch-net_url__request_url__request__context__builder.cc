@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- net/url_request/url_request_context_builder.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- net/url_request/url_request_context_builder.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ net/url_request/url_request_context_builder.cc
-@@ -454,7 +454,7 @@ std::unique_ptr<URLRequestContext> URLRe
+@@ -456,7 +456,7 @@ std::unique_ptr<URLRequestContext> URLRe
    }
  
    if (!proxy_resolution_service_) {

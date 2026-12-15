@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/me2me_desktop_environment.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- remoting/host/me2me_desktop_environment.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ remoting/host/me2me_desktop_environment.cc
-@@ -125,7 +125,7 @@ std::string Me2MeDesktopEnvironment::Get
+@@ -126,7 +126,7 @@ std::string Me2MeDesktopEnvironment::Get
      capabilities += protocol::kMicrophoneRemotingCapability;
    }
  
@@ -15,7 +15,7 @@ $NetBSD$
    capabilities += " ";
    capabilities += protocol::kMultiStreamCapability;
    capabilities += " ";
-@@ -174,7 +174,7 @@ Me2MeDesktopEnvironment::Me2MeDesktopEnv
+@@ -175,7 +175,7 @@ Me2MeDesktopEnvironment::Me2MeDesktopEnv
    // properly under Xvfb.
    mutable_desktop_capture_options()->set_use_update_notifications(true);
  
@@ -24,7 +24,7 @@ $NetBSD$
    // Setting this option to false means that the capture differ wrapper will not
    // be used when the X11 capturer is selected. This reduces the X11 capture
    // time by a few milliseconds per frame and is safe because we can rely on
-@@ -201,7 +201,7 @@ bool Me2MeDesktopEnvironment::Initialize
+@@ -202,7 +202,7 @@ bool Me2MeDesktopEnvironment::Initialize
  
    // Otherwise, if the session is shared with the local user start monitoring
    // the local input and create the in-session UI.

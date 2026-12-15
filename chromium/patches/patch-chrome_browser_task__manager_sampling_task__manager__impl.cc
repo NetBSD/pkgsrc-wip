@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/task_manager/sampling/task_manager_impl.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- chrome/browser/task_manager/sampling/task_manager_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ chrome/browser/task_manager/sampling/task_manager_impl.cc
-@@ -233,7 +233,7 @@ void TaskManagerImpl::GetUSERHandles(Tas
+@@ -234,7 +234,7 @@ void TaskManagerImpl::GetUSERHandles(Tas
  }
  
  int TaskManagerImpl::GetOpenFdCount(TaskId task_id) const {

@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/enterprise/browser/reporting/report_util.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- components/enterprise/browser/reporting/report_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ components/enterprise/browser/reporting/report_util.cc
-@@ -214,7 +214,7 @@ std::string GetSecuritySignalsInReport(
+@@ -222,7 +222,7 @@ bool PopulateSecuritySignalsDict(
      signals_dict.Set("antivirus_info", std::move(anti_virus_list));
  
      signals_dict.Set("hotfixes", RepeatedFieldptrToList(os_report.hotfixes()));

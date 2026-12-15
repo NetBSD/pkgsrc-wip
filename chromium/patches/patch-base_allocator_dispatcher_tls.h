@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/allocator/dispatcher/tls.h.orig	2026-11-30 23:13:45.000000000 +0000
+--- base/allocator/dispatcher/tls.h.orig	2026-12-02 00:03:02.000000000 +0000
 +++ base/allocator/dispatcher/tls.h
-@@ -83,7 +83,7 @@ struct BASE_EXPORT MMapAllocator {
+@@ -88,7 +88,7 @@ struct BASE_EXPORT MMapAllocator {
    constexpr static size_t AllocationChunkSize = 16384;
  #elif BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_64_BITS)
    constexpr static size_t AllocationChunkSize = 16384;

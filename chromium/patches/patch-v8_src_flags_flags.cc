@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/src/flags/flags.cc.orig	2026-11-30 23:13:45.000000000 +0000
+--- v8/src/flags/flags.cc.orig	2026-12-02 00:03:02.000000000 +0000
 +++ v8/src/flags/flags.cc
 @@ -19,6 +19,10 @@
  #include <unordered_map>
@@ -17,7 +17,7 @@ $NetBSD$
  #include "src/base/hashing.h"
  #include "src/base/lazy-instance.h"
  #include "src/base/logging.h"
-@@ -1006,6 +1010,10 @@ void FlagList::FreezeFlags() {
+@@ -1032,6 +1036,10 @@ void FlagList::FreezeFlags() {
    // Note that for string flags we only protect the pointer itself, but not the
    // string storage. TODO(12887): Fix this.
    base::OS::SetDataReadOnly(&v8_flags, sizeof(v8_flags));
