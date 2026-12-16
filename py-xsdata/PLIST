@@ -31,6 +31,9 @@ ${PYSITELIB}/xsdata/codegen/handlers/__init__.pyo
 ${PYSITELIB}/xsdata/codegen/handlers/add_attribute_substitutions.py
 ${PYSITELIB}/xsdata/codegen/handlers/add_attribute_substitutions.pyc
 ${PYSITELIB}/xsdata/codegen/handlers/add_attribute_substitutions.pyo
+${PYSITELIB}/xsdata/codegen/handlers/add_nillable_text_overrides.py
+${PYSITELIB}/xsdata/codegen/handlers/add_nillable_text_overrides.pyc
+${PYSITELIB}/xsdata/codegen/handlers/add_nillable_text_overrides.pyo
 ${PYSITELIB}/xsdata/codegen/handlers/calculate_attribute_paths.py
 ${PYSITELIB}/xsdata/codegen/handlers/calculate_attribute_paths.pyc
 ${PYSITELIB}/xsdata/codegen/handlers/calculate_attribute_paths.pyo
