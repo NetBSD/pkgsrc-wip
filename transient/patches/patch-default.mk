@@ -8,7 +8,7 @@ work around
    (put 'when-let 'byte-obsolete-info nil))"
  
  LOAD_PATH  ?= $(addprefix -L ../../,$(DEPS))
-+LOAD_PATH  += -L @@PREFIX@@/share/emacs/site-lisp/compat
++LOAD_PATH  += -L @EMACS_LISPPREFIX@/compat
  LOAD_PATH  += -L .
  
  ifndef ORG_LOAD_PATH

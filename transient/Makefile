@@ -20,7 +20,7 @@ USE_LANGUAGES=		c c++
 USE_TOOLS+=		gmake makeinfo
 #MAKE_JOBS_SAFE=	no
 
-EMACS_VERSIONS_INCOMPATIBLE=    emacs20 emacs29 emacs29nox xemacs214 xemacs215 xemacs214nox xemacs215nox
+EMACS_VERSIONS_INCOMPATIBLE=    emacs20 xemacs214 xemacs215 xemacs214nox xemacs215nox
 
 #INFO_FILES=		yes
 #UILD_TARGET=		all
@@ -32,7 +32,7 @@ AUTO_MKDIRS=		yes
 SUBST_CLASSES+=		lisp
 SUBST_FILES.lisp=	default.mk
 SUBST_STAGE.lisp=	pre-build
-SUBST_SED.lisp=		-e s.@@PREFIX@@.${PREFIX}.
+SUBST_VARS.lisp=	EMACS_LISPPREFIX
 
 do-install:
 	( cd ${WRKSRC}/lisp ; \
