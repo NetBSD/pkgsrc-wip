@@ -1,8 +1,8 @@
 $NetBSD: distinfo,v 1.8 2023/01/12 19:32:54 adam Exp $
 
-BLAKE2s (llvm-project-23.1.7.src.tar.xz) = d5432b40daee88be8254b17cef65876ed69b1d58bd5d60792ba6f56f0d2dfa92
-SHA512 (llvm-project-23.1.7.src.tar.xz) = 5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d589bc3e207554e32ee5a5a5b11f20e1dd506428126c2fd6b0832457aea4b7d1ba61687a
-Size (llvm-project-23.1.7.src.tar.xz) = 179158188 bytes
+BLAKE2s (llvm-project-23.1.8.src.tar.xz) = 19a196bfdb182db06db66efa5f30f43d5ec9346abadfbb24df3ad5743027d540
+SHA512 (llvm-project-23.1.8.src.tar.xz) = 373ab6cede3e9a41aed94eb49fb67ab9baf7d800ef911a78a71e81bad8baffa17f1606f3f7acacf9f2bf3d0a977d04b999530e8124527757e22356953be9ecbe
+Size (llvm-project-23.1.8.src.tar.xz) = 179149036 bytes
 SHA1 (patch-libcxx_include_CMakeLists.txt) = 6f6a65619f7d283a40e3511a309199d0c28e02d8
 SHA1 (patch-libcxx_include____locale__dir_locale__base__api.h) = 05c48c6ee130b63c6fb21707ec290c44fe163a3e
 SHA1 (patch-libcxx_src_CMakeLists.txt) = ed0737b69cf6c0564625df20ab6e39df3b780fe6
