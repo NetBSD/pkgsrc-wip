@@ -1,4 +1,4 @@
-wip/agentcc-gateway: Import agentcc-gateway-1.64.0
+wip/agentcc-gateway: Import agentcc-gateway-1.68.0
 
 Agent Command Center (agentcc-gateway) is a high-performance,
 OpenAI-compatible LLM gateway written in Go. It sits between an
@@ -17,7 +17,3 @@ which starts the gateway with no providers.  It also installs an
 example two-host round-robin/failover config, plus upstream's
 config.example.yaml and config.license_auth.example.yaml taken
 from the distfile.
-
-Local patches fix biased round-robin and weighted routing when
-failover is enabled.  Without them the router was consulted twice
-per request.

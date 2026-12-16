@@ -4,7 +4,7 @@
 # package only builds the gateway (agentcc-gateway). Keep the version in one
 # place (VERSION below); DISTNAME and PKGNAME are derived from it so updating
 # is a one-line change and `make fetch` keeps working.
-VERSION=	1.67.0
+VERSION=	1.68.0
 DISTNAME=	future-agi-${VERSION}
 PKGNAME=	agentcc-gateway-${VERSION}
 CATEGORIES=	net
@@ -48,17 +48,3 @@ post-install:
 
 .include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"
-
-
-# patches/ contains fixes not yet upstream:
-#   - patch-internal_routing_failover.go: round-robin (and adaptive while it
-#     learns) advanced its counter twice per request when failover is enabled,
-#     pinning traffic to one target.
-#   - patch-internal_routing_router.go: Router.HasTarget, so the server can
-#     tell whether the provider it resolved routes the request's model.
-#   - patch-internal_server_handlers.go, patch-internal_server_provider_failover.go:
-#     start the failover traversal from the provider the request resolved.
-#   - patch-internal_server_adaptive_routing_test.go,
-#     patch-internal_server_provider_health_test.go: fail the first routed
-#     target, since that target now serves the first attempt.
-# Regenerate with: diff -u ... > patches/patch-...  then `make distinfo`.
