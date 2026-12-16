@@ -1,0 +1,13 @@
+@comment $NetBSD$
+${PYSITELIB}/_sounddevice.py
+${PYSITELIB}/_sounddevice.pyc
+${PYSITELIB}/_sounddevice.pyo
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/zip-safe
+${PYSITELIB}/sounddevice.py
+${PYSITELIB}/sounddevice.pyc
+${PYSITELIB}/sounddevice.pyo

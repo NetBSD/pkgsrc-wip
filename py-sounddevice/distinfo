@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (sounddevice-0.5.6.tar.gz) = fdf761aaf531f30af4b91197bf42b3236e2d8fc2b8bc4b65b1000d978cc176a3
+SHA512 (sounddevice-0.5.6.tar.gz) = 076a395d78ca9577af8d732777ae63b0f437a67686d780e07c6a960870f6dd2a938c81a52a11fb3b125c4c230ff1461454b5686c1ec2aca723cf15f06d7b0665
+Size (sounddevice-0.5.6.tar.gz) = 1120094 bytes
