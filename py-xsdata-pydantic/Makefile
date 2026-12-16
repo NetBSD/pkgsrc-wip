@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	xsdata-pydantic-24.5
+DISTNAME=	xsdata-pydantic-26.12
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=tefra/}

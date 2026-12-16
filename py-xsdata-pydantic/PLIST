@@ -14,6 +14,9 @@ ${PYSITELIB}/xsdata_pydantic/bindings.pyo
 ${PYSITELIB}/xsdata_pydantic/compat.py
 ${PYSITELIB}/xsdata_pydantic/compat.pyc
 ${PYSITELIB}/xsdata_pydantic/compat.pyo
+${PYSITELIB}/xsdata_pydantic/datatypes.py
+${PYSITELIB}/xsdata_pydantic/datatypes.pyc
+${PYSITELIB}/xsdata_pydantic/datatypes.pyo
 ${PYSITELIB}/xsdata_pydantic/fields.py
 ${PYSITELIB}/xsdata_pydantic/fields.pyc
 ${PYSITELIB}/xsdata_pydantic/fields.pyo
@@ -29,4 +32,7 @@ ${PYSITELIB}/xsdata_pydantic/hooks/class_type.pyo
 ${PYSITELIB}/xsdata_pydantic/hooks/cli.py
 ${PYSITELIB}/xsdata_pydantic/hooks/cli.pyc
 ${PYSITELIB}/xsdata_pydantic/hooks/cli.pyo
+${PYSITELIB}/xsdata_pydantic/models.py
+${PYSITELIB}/xsdata_pydantic/models.pyc
+${PYSITELIB}/xsdata_pydantic/models.pyo
 ${PYSITELIB}/xsdata_pydantic/py.typed

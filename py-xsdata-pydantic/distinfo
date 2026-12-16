@@ -1,5 +1,5 @@
 $NetBSD$
 
-BLAKE2s (xsdata-pydantic-24.5.tar.gz) = 7704ed4cc6aadad2f546867c643700fd23914f8576e20afb41611b01081ee575
-SHA512 (xsdata-pydantic-24.5.tar.gz) = 3fe1885f3c832081dd2c064c29090d7f5aebd5bf9ffeb869765e1b593f92bf86c5c6b97c4f9162d1325a43cb1a1be88d2ee793e6bbb2d7fec8841825a90579e4
-Size (xsdata-pydantic-24.5.tar.gz) = 18907 bytes
+BLAKE2s (xsdata-pydantic-26.12.tar.gz) = 8a89c0fba401bfa6ac54831985d693af59f6ebadd1be0ff0b4bcb1baa257b5a0
+SHA512 (xsdata-pydantic-26.12.tar.gz) = f9253fc4e823538e5251f347cfefc8c85d1005c4308d4b1114568bbb827834f68aa4d2e686ac1e248b687dd0199fd440ec5b5279c4e08c299ab99feca3c6d0d5
+Size (xsdata-pydantic-26.12.tar.gz) = 23219 bytes
