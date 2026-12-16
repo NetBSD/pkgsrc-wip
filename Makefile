@@ -5645,6 +5645,7 @@ SUBDIR+=	stress-ng
 SUBDIR+=	stringtie
 SUBDIR+=	strongswan
 SUBDIR+=	structure
+SUBDIR+=	subnetcalc
 SUBDIR+=	subread
 SUBDIR+=	subsync
 SUBDIR+=	sulley
