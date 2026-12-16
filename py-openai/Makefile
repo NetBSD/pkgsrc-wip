@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	openai-0.27.6
+DISTNAME=	openai-3.70.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=o/openai/}
@@ -11,26 +11,31 @@ COMMENT=	OpenAI Python Library
 LICENSE=	mit
 
 TOOL_DEPENDS+=	${PYPKGPREFIX}-wheel-[0-9]*:../../devel/py-wheel
-DEPENDS+=	${PYPKGPREFIX}-aiohttp-[0-9]*:../../www/py-aiohttp
-DEPENDS+=	${PYPKGPREFIX}-matplotlib-[0-9]*:../../graphics/py-matplotlib
-DEPENDS+=	${PYPKGPREFIX}-numpy-[0-9]*:../../math/py-numpy
-DEPENDS+=	${PYPKGPREFIX}-openpyxl>=3.0.7:../../textproc/py-openpyxl
-DEPENDS+=	${PYPKGPREFIX}-pandas>=1.2.3:../../math/py-pandas
-#DEPENDS+=	${PYPKGPREFIX}-plotly-[0-9]*:../../graphics/py-plotly
-DEPENDS+=	${PYPKGPREFIX}-requests>=2.20:../../devel/py-requests
-#DEPENDS+=	${PYPKGPREFIX}-scikit-learn>=1.0.2:../../math/py-scikit-learn
-DEPENDS+=	${PYPKGPREFIX}-scipy-[0-9]*:../../math/py-scipy
-DEPENDS+=	${PYPKGPREFIX}-tenacity>=8.0.1:../../devel/py-tenacity
-DEPENDS+=	${PYPKGPREFIX}-tqdm-[0-9]*:../../misc/py-tqdm
+
+DEPENDS+=	${PYPKGPREFIX}-httpx2-[0-9]*:../../www/py-httpx2
+DEPENDS+=	${PYPKGPREFIX}-pydantic-[0-9]*:../../devel/py-pydantic
 DEPENDS+=	${PYPKGPREFIX}-typing-extensions-[0-9]*:../../devel/py-typing-extensions
-#DEPENDS+=	${PYPKGPREFIX}-wandb-[0-9]*:../../math/py-wandb
+DEPENDS+=	${PYPKGPREFIX}-anyio-[0-9]*:../../devel/py-anyio
+DEPENDS+=	${PYPKGPREFIX}-sniffio-[0-9]*:../../misc/py-sniffio
+DEPENDS+=	${PYPKGPREFIX}-jiter-[0-9]*:../../wip/py-jiter
+
+DEPENDS+=	${PYPKGPREFIX}-aiohttp-[0-9]*:../../www/py-aiohttp
+DEPENDS+=	${PYPKGPREFIX}-multidict-[0-9]*:../../databases/py-multidict
+DEPENDS+=	${PYPKGPREFIX}-yarl-[0-9]*:../../www/py-yarl
+
+DEPEND+=	${PYPKGPREFIX}-websockets-[0-9]*:../../www/py-websockets
+
+DEPENDS+=	${PYPKGPREFIX}-numpy-[0-9]*:../../math/py-numpy
+DEPENDS+=	${PYPKGPREFIX}-pandas>=1.2.3:../../math/py-pandas
+
+DEPENDS+=	${PYPKGPREFIX}-sounddevice-[0-9]*:../../wip/py-sounddevice
+
+DEPENDS+=	${PYPKGPREFIX}-botocore-[0-9]*:../../net/py-botocore
+DEPENDS+=	${PYPKGPREFIX}-urllib3-[0-9]*:../../www/py-urllib3
 
 USE_LANGUAGES=	# none
 
 PYTHON_VERSIONS_INCOMPATIBLE=	27
-
-post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/openai ${DESTDIR}${PREFIX}/bin/openai-${PYVERSSUFFIX}
 
 .include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"
