@@ -1,2 +1,23 @@
-Even this software compile sucessfully, it's not yet usable as designed.
+Figure out a way to support the install command. It currently pulls
+down binaries or source from the web and trys to install or build it.
+This doesn't work on NetBSD or SunOS for obvious reasons although
+sbcl-bin does.
 
+Don't work:
+clasp-bin (wip)
+clasp (wip)
+allegro
+ccl-bin
+cmu-bin
+mkcl
+sbcl-head
+sbcl-source
+
+Could work if we somehow point to pkgsrc:
+abcl-bin
+sbcl
+ecl
+clisp
+
+An alternative to actually supporting them is to just hide everything
+but sbcl-bin on NetBSD or SunOS.
