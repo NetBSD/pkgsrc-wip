@@ -27,7 +27,7 @@ MAKE_JOBS_SAFE=	no
 SUBST_CLASSES+=         lisp
 SUBST_FILES.lisp=       default.mk
 SUBST_STAGE.lisp=       pre-build
-SUBST_SED.lisp=         -e s.@@PREFIX@@.${PREFIX}.
+SUBST_VARS.lisp=	EMACS_LISPPREFIX
 
 EMACS_VERSIONS_INCOMPATIBLE=    emacs20 emacs29nox xemacs214 xemacs215 xemacs214nox xemacs215nox # emacs-compat
 
