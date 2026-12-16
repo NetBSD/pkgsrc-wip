@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	freetds-1.6.4
+DISTNAME=	freetds-1.6.5
 PKGREVISION=
 CATEGORIES=	databases
 MASTER_SITES=	https://www.freetds.org/files/stable/
