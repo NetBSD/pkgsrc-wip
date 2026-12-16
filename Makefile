@@ -4827,6 +4827,7 @@ SUBDIR+=	py-sode
 SUBDIR+=	py-sofa
 SUBDIR+=	py-solpy
 SUBDIR+=	py-sortedcollections
+SUBDIR+=	py-sounddevice
 SUBDIR+=	py-soxr
 SUBDIR+=	py-spacy
 SUBDIR+=	py-spambayes
