@@ -27,6 +27,7 @@ libexec/roswell/dist-use.lisp
 libexec/roswell/dist-versions.lisp
 libexec/roswell/dist.ros
 libexec/roswell/dump-ccl.lisp
+libexec/roswell/dump-clasp.lisp
 libexec/roswell/dump-clisp.lisp
 libexec/roswell/dump-cmucl.lisp
 libexec/roswell/dump-ecl.lisp
@@ -60,11 +61,13 @@ libexec/roswell/install-abcl-bin.lisp
 libexec/roswell/install-allegro.lisp
 libexec/roswell/install-asdf.lisp
 libexec/roswell/install-ccl-bin.lisp
+libexec/roswell/install-clamiga.lisp
 libexec/roswell/install-clasp-bin.lisp
 libexec/roswell/install-clasp.lisp
 libexec/roswell/install-clisp-head.lisp
 libexec/roswell/install-clisp.lisp
 libexec/roswell/install-cmu-bin.lisp
+libexec/roswell/install-dotcl-bin.lisp
 libexec/roswell/install-ecl.lisp
 libexec/roswell/install-lispworks.lisp
 libexec/roswell/install-mkcl.lisp

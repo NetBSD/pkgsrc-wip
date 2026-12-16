@@ -1,6 +1,6 @@
 $NetBSD$
 
-BLAKE2s (roswell-26.02.116.tar.gz) = ea2cf2603416fd642f592019bedb19bcfc6dc13a2d5784d1a5083187023f6d9b
-SHA512 (roswell-26.02.116.tar.gz) = 2587d05db0c95597325da7e6dd388b20473db9ce4075cd368c2eacbda87b9a9ee32036d8da7b941d0d8172c0d929001fb46a7bed30c871ed3c83fcd3e9cda3d2
-Size (roswell-26.02.116.tar.gz) = 172924 bytes
+BLAKE2s (roswell-26.10.119.tar.gz) = 29a5be4d46b74a851a72cc988b2c45779ce53cfc1227fb280d7a49eeb78b7ff8
+SHA512 (roswell-26.10.119.tar.gz) = 258381c1b06af27dafcd31c884c2cbe2fdb79525382b6eca0ab681371689f390eefd5ff4f6a1ba2324fb1d04c2fee2ff99087b2e8e7d1945d841de9dc599b1b8
+Size (roswell-26.10.119.tar.gz) = 176971 bytes
 SHA1 (patch-configure) = 7d9b0699160516c1f8d71c6dbacc1f0549054d2c
