@@ -23,7 +23,7 @@
 # - https://nim-lang.github.io/Nim/packaging.html
 # - `koch.nim` in the source tree
 
-DISTNAME=	nim-2.4.2
+DISTNAME=	nim-2.4.4
 CATEGORIES=	lang
 MASTER_SITES=	http://nim-lang.org/download/
 EXTRACT_SUFX=	.tar.gz
