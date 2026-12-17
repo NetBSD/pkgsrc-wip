@@ -1,0 +1,19 @@
+devel/pango: update to 1.59.0
+
+Overview of changes in 1.59.0, 05-12-2026
+
+* The skip-ink attribute makes the pango renderer skip ascenders and descenders
+  when rendering overlines and underlines
+
+* pango_itemize_with_base_dir_and_embedding_levels allows itemizing slices
+  of a large paragraph
+  - !937 Allow shaping parts of large paragraphs
+  - !941 tests: skip some macos fontmap tests
+  - !942 build: add PANGO_UNAVAILABLE_ENUMERATOR
+  - !943 win32: fix font matching and caching failures
+  - !944 tests: Fix a -Wstring-concatenation warning in test_wrapping_reuse
+  - !945 pangowin32: Fix IDWriteFont leaks
+  - !947 coretext: fix incompatible pointer type error with clang
+  - !951 Silence a compiler warning
+  - !953 Fix up version macros
+  - !954 Add ink skip support for underlines and overline

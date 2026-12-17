@@ -1,0 +1,10 @@
+$NetBSD: distinfo,v 1.154 2026/08/12 03:28:23 ryoon Exp $
+
+BLAKE2s (pango-1.59.0.tar.xz) = 7a6e179efdb2e5425090245c2553b0601c02c461a6471c15b6e1a4f5b46e9cf3
+SHA512 (pango-1.59.0.tar.xz) = 2bb2eb17c8a23c3ba61686b3f5d19fbf00f440e8f53ac99c8b5bd257555e196e48c1c287f7d6605a19ef6bc102d0c22382b7fd56fcd089274eaccd4300a00c9f
+Size (pango-1.59.0.tar.xz) = 1934464 bytes
+SHA1 (patch-pango_pangocairo-coretextfont.c) = 32fddb025bf2896d23d22814b6edd91042fd58b5
+SHA1 (patch-pango_pangocairo-coretextfontmap.c) = 395cb1f8472a319c4b1c58ea137e36452bc44cc6
+SHA1 (patch-pango_pangocoretext-private.h) = 0d7d61cd7e7b9da34bf8a0d5d1c6e7734341cadf
+SHA1 (patch-pango_pangocoretext.c) = deb37c157f8fb517e2e367a685c4dcab1b93c7c2
+SHA1 (patch-pangocairo-coretext.h) = 2f7c8efad48b58398070f48e71c16d99d3d59f57
