@@ -2665,6 +2665,7 @@ SUBDIR+=	netkit-telnet
 SUBDIR+=	netkit-tftp
 SUBDIR+=	netlogo
 SUBDIR+=	netmask
+SUBDIR+=	netperfmeter
 SUBDIR+=	netquery-git
 SUBDIR+=	netrik
 SUBDIR+=	nettle
