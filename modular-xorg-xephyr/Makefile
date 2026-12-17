@@ -20,7 +20,6 @@ MESON_ARGS+=		-Dxvfb=false
 
 post-install:
 	${RM} ${DESTDIR}${PREFIX}/lib/xorg/protocol.txt
-	${RM} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/Xkdrive.1
 	${RM} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/Xserver.1
 	if [ -f ${DESTDIR}${PREFIX}/share/doc/xorg-server/Xserver-DTrace.xml ]; then \
 		${RM} ${DESTDIR}${PREFIX}/share/doc/xorg-server/Xserver-DTrace.xml; \
