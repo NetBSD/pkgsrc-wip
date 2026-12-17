@@ -1,8 +1,8 @@
 $NetBSD: distinfo,v 1.136 2026/07/08 07:37:42 wiz Exp $
 
-BLAKE2s (xorg-server-26.0.99.902.tar.xz) = 4e137bfc08ebf394b274d8cbd13d5517224b3d5e011256824e371101acce324f
-SHA512 (xorg-server-26.0.99.902.tar.xz) = 4f75800d1a6028ee08b446296e79b8f0b3b4054223f953114a3d6a0813b91923374edafd2e370e4f179b567b15ed442ceaefba4415582dad077ca724472d4dec
-Size (xorg-server-26.0.99.902.tar.xz) = 2976940 bytes
+BLAKE2s (xorg-server-26.1.0.tar.xz) = 2770e4cd33d46232e2a2aef971bb50802bac2cf013c987ed8ce76656204e0c63
+SHA512 (xorg-server-26.1.0.tar.xz) = e78e6c3a149c0bddc000f7b00a7c06289fb7e6cf490ca422e4fff4362d823be05f8216eb12ad8e3f125daca02508e4ede307ee1245b239d96db7f9179ef43337
+Size (xorg-server-26.1.0.tar.xz) = 2890148 bytes
 SHA1 (patch-dix_meson.build) = 5822ac7e45319b3d9b440a28b9f0d6deeeccfb6b
 SHA1 (patch-hw_kdrive_ephyr_hostx.c) = b681ee28bc7af06774f10bc882d355d42ac965d3
 SHA1 (patch-hw_xfree86_common_xf86AutoConfig.c) = 3d95b2db4f1a6f76289a8dff1be019deb43919db
