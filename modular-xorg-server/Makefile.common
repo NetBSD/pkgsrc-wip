@@ -33,10 +33,6 @@ XKB_OUTPUT_DIR?=	${VARBASE}/db/xkb # XXX sync with xkeyboard-config
 MESON_ARGS+=		-Dlocalstatedir=${VARBASE:Q}
 MESON_ARGS+=		-Dxkb_output_dir=${XKB_OUTPUT_DIR:Q}
 
-.if ${USE_TOOLS:Mauto*}
-TOOL_DEPENDS+=	xorg-util-macros>=1.1.5:../../devel/xorg-util-macros
-.endif
-
 DEPENDS+=	xkbcomp-[0-9]*:../../x11/xkbcomp
 DEPENDS+=	xkeyboard-config-[0-9]*:../../x11/xkeyboard-config
 
@@ -44,7 +40,6 @@ DEPENDS+=	xkeyboard-config-[0-9]*:../../x11/xkeyboard-config
 
 .if ${OPSYS} == "NetBSD"
 CPPFLAGS+=		-D_OPENBSD_SOURCE	# for reallocarray(3)
-# TLS is not supported by NetBSD<6
 .endif
 
 MESON_ARGS+=		-Dfontrootdir=${PREFIX}/share/fonts/X11
