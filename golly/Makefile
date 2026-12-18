@@ -1,10 +1,11 @@
 # $NetBSD$
 
-VERSION=	4.2
+VERSION=	5.0
 PKGNAME=	golly-${VERSION}
 DISTNAME=	${PKGNAME_NOREV}-src
 CATEGORIES=	x11
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=golly/${PKGNAME_NOREV}/}
+# MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=golly/${PKGNAME_NOREV}/}
+MASTER_SITES=	-https://sourceforge.net/projects/golly/files/golly/golly-${VERSION}/golly-${VERSION}-src.tar.gz/download
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://golly.sourceforge.net/

@@ -1,8 +1,7 @@
 $NetBSD$
 
-BLAKE2s (golly-4.2-src.tar.gz) = ce39513ef95a0c9f9e390214a378555a8c29c031414ce8c8ff332aa09b94fa9d
-SHA512 (golly-4.2-src.tar.gz) = b9f5cfdfe9b96590411695805dd8b875329c81027fef98dff3f16b832018be2ad3a06583bb64e12fb305268feba2347ef63c4586ff0e645721a8085f04ab382a
-Size (golly-4.2-src.tar.gz) = 15348982 bytes
+BLAKE2s (golly-5.0-src.tar.gz) = 8fbad7b7331cc4fa5e08c432b84d79ef0be0e1c348c88f735185b92f4398ded2
+SHA512 (golly-5.0-src.tar.gz) = 94f77266d7d1bfc78f05f2a9a828ba136013fc1698212ccfdd233c47a77218b653c910d1f8d2c505d578fc15aa4057b13edd5fc724cade3b9f5d5aef090ab069
+Size (golly-5.0-src.tar.gz) = 17940916 bytes
 SHA1 (patch-cmdline_bgolly.cpp) = 32266c2befcb059a3fde5944d55c4809aafbe8a4
 SHA1 (patch-gui-wx_makefile-gtk) = fb37c843b99276b5457a464faac15e39dc6ba5bd
-SHA1 (patch-sound_cute__sound.h) = 60a365f7c85fbca58e034dba007eb6941fac5093
