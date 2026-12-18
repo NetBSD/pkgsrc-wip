@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=		miranda-2.069
+DISTNAME=		miranda-2.071
 CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_CODEBERG:=DATurner/}
 CODEBERG_RELEASE=	${DISTNAME}
@@ -10,8 +10,6 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://miranda.org.uk/
 COMMENT=	pure, non-strict, polymorphic, functional programming language
 #LICENSE=	# TODO: (see mk/license.mk)
-
-USE_TOOLS+=	gmake
 
 INSTALLATION_DIRS=      bin lib ${PKGMANDIR}/man1
 

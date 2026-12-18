@@ -1,13 +1,14 @@
 $NetBSD$
 
 - use @PREFIX@ in directory locations
-- don't overwrite ${CFLAGS}
+- don't overwrite ${CFLAGS}, append -std=c11 and -O0 
+  (optimization breaks the garbage collector)
 - use ${LDFLAGS} from pkgsrc
 - install to ${DESTDIR}
 
---- Makefile.orig	2026-10-07 01:06:44.000000000 +0000
+--- Makefile.orig	2026-11-13 05:03:21.000000000 +0000
 +++ Makefile
-@@ -1,11 +1,11 @@
+@@ -1,11 +1,12 @@
  #install paths
  #for linux, MacOS X, Cygwin:
 -BIN=/usr/local/bin
@@ -18,21 +19,46 @@ $NetBSD$
 +MAN=@PREFIX@/@PKGMANDIR@/man1
  #for Solaris:
  #MAN=/usr/local/man/man1
--CFLAGS = #-O #-DCYGWIN #-DUWIN #-DIBMRISC #-Dsparc7 #-Dsparc8
-+CFLAGS += #-O #-DCYGWIN #-DUWIN #-DIBMRISC #-Dsparc7 #-Dsparc8
+-CFLAGS = -DLINENOISE #-O #-DCYGWIN #-DUWIN #-DIBMRISC #-Dsparc7 #-Dsparc8
++CFLAGS += -DLINENOISE #-O #-DCYGWIN #-DUWIN #-DIBMRISC #-Dsparc7 #-Dsparc8
++CFLAGS += -O0 -std=c11
  #be wary of using anything higher than -O as the garbage collector may fall over
  #if using gcc rather than clang try without -O first
  EX = #.exe        #needed for CYGWIN, UWIN
-@@ -23,7 +23,7 @@ all: FORCE
+@@ -18,7 +19,7 @@ all: FORCE
  # -Dsparc8 needed for Solaris 2.8 or later
  mira$(EX): big.o cmbnms.o data.o lex.o reduce.o signals.o steer.o trans.o types.o \
-       utf8.o y.tab.o version.o $(LINENOISEOBJ) Makefile
+       utf8.o y.tab.o version.o linenoise.o Makefile
 -	$(CC) $(CFLAGS) -o mira$(EX) version.o cmbnms.o y.tab.o data.o lex.o \
 +	$(CC) $(CFLAGS) $(LDFLAGS) -o mira$(EX) version.o cmbnms.o y.tab.o data.o lex.o \
- 	    big.o reduce.o signals.o steer.o trans.o types.o utf8.o \
-             $(LINENOISE) -lm
+ 	    linenoise.o \
+ 	    big.o reduce.o signals.o steer.o trans.o types.o utf8.o -lm
  
-@@ -80,11 +80,11 @@ cleanup:
+@@ -39,7 +40,7 @@ FORCE: fdate
+ 	 fi
+ 
+ version.o: version.c .host .vdate miralib/.version
+-	$(CC) $(CFLAGS) -DVERS=`cat miralib/.version` \
++	$(CC) $(CFLAGS) $(LDFLAGS) -DVERS=`cat miralib/.version` \
+ 		        -DHOST="`./quotehostinfo`" \
+ 			-DVDATE="\"`cat .vdate`\"" \
+ 			-c version.c
+@@ -60,12 +61,12 @@ combs.h: cmbnms.c gencdecs
+ cmbnms.c: gencdecs
+ 	./gencdecs
+ miralib/menudriver$(EX): menudriver.c signals.c Makefile
+-	$(CC) $(CFLAGS) menudriver.c signals.c -o miralib/menudriver$(EX)
++	$(CC) $(CFLAGS) $(LDFLAGS) menudriver.c signals.c -o miralib/menudriver$(EX)
+ 	chmod 755 miralib/menudriver$(EX)
+ #alternative: use shell script
+ #	ln -s miralib/menudriver.sh miralib/menudriver
+ tellcc:
+-	@echo $(CC) $(CFLAGS)
++	@echo $(CC) $(CFLAGS) $(LDFLAGS)
+ clean: cleanup
+ cleanup:
+ #to be done on moving to a new host
+@@ -75,11 +76,11 @@ cleanup:
  install:
  	make -s all
  	strip mira$(EX)

@@ -1,7 +1,7 @@
 $NetBSD$
 
-BLAKE2s (miranda-2.069.tar.gz) = 8ad40a17bbe1053892dc8d80342f25179243729c685f1d4f9a068c18126c1f2e
-SHA512 (miranda-2.069.tar.gz) = 99ea51b70e346421e0c2dad6ec7eea060c570bbdddc783dd4646f94d986010dcf4c78ee0ae03ade38a055171033c76e9d8cfbf213afcb5651447d73dcdbd7dab
-Size (miranda-2.069.tar.gz) = 717502 bytes
-SHA1 (patch-Makefile) = 47db3bc615cba2decd6eb0b24b53fa01585a1571
-SHA1 (patch-steer.c) = bd923db1f614a0ce1c1477bb551b7aa6605cd3cd
+BLAKE2s (miranda-2.071.tar.gz) = d0c4966e1c18b1a8e37ec18e427cee1a355c98830e070ffa36c65e627873026d
+SHA512 (miranda-2.071.tar.gz) = f98e2e52e3cd5ccd3324b567f74c8a80b2a3059617d47e1453af562d3006dbc9dd263355064d523ba80b86e554386b271179b93acece385ae48d8671d1f4c33a
+Size (miranda-2.071.tar.gz) = 715541 bytes
+SHA1 (patch-Makefile) = 2cbb17c201687ec9ea1efef3a4213a8b78bc160f
+SHA1 (patch-steer.c) = d887444d68d301af1e0fa14282ae9e3ac3c0ddc9
