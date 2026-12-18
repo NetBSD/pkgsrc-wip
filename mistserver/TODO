@@ -2,3 +2,6 @@ Not tested
 Needs mbedtls3 with MBEDTLS_SSL_DTLS_SRTP
 Add user
 Add rc.d script
+
+This package has known vulnerabilities, please investigate and fix if possible:
+  CVE-2026-143980, CVE-2026-143981
