@@ -5756,6 +5756,7 @@ SUBDIR+=	tcptrack
 SUBDIR+=	tcptunnel
 SUBDIR+=	tcpxtract
 SUBDIR+=	tctool
+SUBDIR+=	td-system-tools
 SUBDIR+=	tde
 SUBDIR+=	tde2e
 SUBDIR+=	tdlib
