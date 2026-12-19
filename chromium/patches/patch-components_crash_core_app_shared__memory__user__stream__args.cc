@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/crash/core/app/shared_memory_user_stream_args.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/crash/core/app/shared_memory_user_stream_args.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/crash/core/app/shared_memory_user_stream_args.cc
 @@ -7,7 +7,7 @@
  #include "build/build_config.h"

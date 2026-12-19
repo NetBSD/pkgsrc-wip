@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/browser_child_process_host_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/browser/browser_child_process_host_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/browser/browser_child_process_host_impl.cc
 @@ -308,6 +308,7 @@ void BrowserChildProcessHostImpl::Launch
        switches::kLogBestEffortTasks,

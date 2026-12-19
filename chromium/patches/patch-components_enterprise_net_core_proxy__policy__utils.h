@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/enterprise/net/core/proxy_policy_utils.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/enterprise/net/core/proxy_policy_utils.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/enterprise/net/core/proxy_policy_utils.h
 @@ -17,7 +17,7 @@ class PolicyMap;
  namespace enterprise_net {

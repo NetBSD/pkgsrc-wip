@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/proxy_config/pref_proxy_config_tracker_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/proxy_config/pref_proxy_config_tracker_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/proxy_config/pref_proxy_config_tracker_impl.cc
 @@ -611,7 +611,7 @@ void PrefProxyConfigTrackerImpl::Registe
                                     ProxyConfigDictionary::CreateSystem());

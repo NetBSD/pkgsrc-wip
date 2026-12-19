@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/net/system_network_context_manager.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/net/system_network_context_manager.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/net/system_network_context_manager.h
 @@ -221,7 +221,7 @@ class SystemNetworkContextManager {
    class URLLoaderFactoryForSystem;

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/accessibility/ax_node.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/accessibility/ax_node.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/accessibility/ax_node.cc
 @@ -1585,7 +1585,7 @@ AXNode::GetExtraMacNodes() const {
    return &table_info->extra_mac_nodes;

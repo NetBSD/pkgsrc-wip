@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/daemon_process.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- remoting/host/daemon_process.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ remoting/host/daemon_process.cc
 @@ -301,7 +301,7 @@ void DaemonProcess::GetDesktopSession(
    // Windows, user sessions and applications are persisted natively by the OS,

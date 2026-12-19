@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- skia/ext/SkMemory_new_handler.cpp.orig	2026-12-02 00:03:02.000000000 +0000
+--- skia/ext/SkMemory_new_handler.cpp.orig	2026-12-16 21:20:33.000000000 +0000
 +++ skia/ext/SkMemory_new_handler.cpp
 @@ -30,7 +30,7 @@
  #include <windows.h>

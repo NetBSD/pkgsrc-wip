@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/audio/sndio/sndio_output.cc.orig	2026-12-15 15:39:49.844088414 +0000
+--- media/audio/sndio/sndio_output.cc.orig	2026-12-18 18:14:42.743486534 +0000
 +++ media/audio/sndio/sndio_output.cc
 @@ -0,0 +1,194 @@
 +// Copyright (c) 2012 The Chromium Authors. All rights reserved.

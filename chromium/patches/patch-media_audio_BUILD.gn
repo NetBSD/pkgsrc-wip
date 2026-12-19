@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/audio/BUILD.gn.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/audio/BUILD.gn.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/audio/BUILD.gn
 @@ -292,10 +292,35 @@ source_set("audio") {
      deps += [ "//media/base/android:media_jni_headers" ]

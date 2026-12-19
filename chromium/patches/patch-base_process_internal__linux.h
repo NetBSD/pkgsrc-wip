@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/process/internal_linux.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- base/process/internal_linux.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ base/process/internal_linux.h
 @@ -151,6 +151,9 @@ TimeDelta ClockTicksToTimeDelta(int64_t 
  // arguments to the lambda.

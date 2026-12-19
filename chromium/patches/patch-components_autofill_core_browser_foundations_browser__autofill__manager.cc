@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/autofill/core/browser/foundations/browser_autofill_manager.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/autofill/core/browser/foundations/browser_autofill_manager.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/autofill/core/browser/foundations/browser_autofill_manager.cc
 @@ -901,7 +901,7 @@ BrowserAutofillManager::GetAmountExtract
  

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- gpu/command_buffer/service/shared_image/compound_image_backing.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- gpu/command_buffer/service/shared_image/compound_image_backing.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ gpu/command_buffer/service/shared_image/compound_image_backing.cc
 @@ -63,7 +63,7 @@ gfx::GpuMemoryBufferType GetNativeBuffer
    return gfx::GpuMemoryBufferType::IO_SURFACE_BUFFER;

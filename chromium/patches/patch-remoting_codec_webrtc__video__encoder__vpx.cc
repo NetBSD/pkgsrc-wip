@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/codec/webrtc_video_encoder_vpx.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- remoting/codec/webrtc_video_encoder_vpx.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ remoting/codec/webrtc_video_encoder_vpx.cc
 @@ -76,7 +76,7 @@ void SetVp8CodecParameters(vpx_codec_enc
                             const webrtc::DesktopSize& size) {

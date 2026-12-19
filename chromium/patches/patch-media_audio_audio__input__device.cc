@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/audio/audio_input_device.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/audio/audio_input_device.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/audio/audio_input_device.cc
 @@ -274,7 +274,7 @@ void AudioInputDevice::OnStreamCreated(
  // here. See comments in AliveChecker and PowerObserverHelper for details and

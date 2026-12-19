@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/tools/metagen/metagen.py.orig	2026-12-02 00:03:02.000000000 +0000
+--- v8/tools/metagen/metagen.py.orig	2026-12-16 21:20:33.000000000 +0000
 +++ v8/tools/metagen/metagen.py
 @@ -300,12 +300,6 @@ def main() -> int:
    # LLVM revision and so always matches the parsing library.

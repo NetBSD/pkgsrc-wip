@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/gpu/test/raw_video.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/gpu/test/raw_video.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/gpu/test/raw_video.cc
 @@ -65,7 +65,7 @@ std::unique_ptr<base::MemoryMappedFile> 
                               base::File::FLAG_READ | base::File::FLAG_WRITE

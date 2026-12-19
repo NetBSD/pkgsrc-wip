@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- v8/src/sandbox/sandbox.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- v8/src/sandbox/sandbox.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ v8/src/sandbox/sandbox.cc
 @@ -279,7 +279,7 @@ static Address DetermineAddressSpaceLimi
    }

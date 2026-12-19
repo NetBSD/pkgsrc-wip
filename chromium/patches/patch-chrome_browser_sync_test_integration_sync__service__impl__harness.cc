@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/sync/test/integration/sync_service_impl_harness.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/sync/test/integration/sync_service_impl_harness.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/sync/test/integration/sync_service_impl_harness.cc
 @@ -482,7 +482,7 @@ bool SyncServiceImplHarness::EnableHisto
    // Tabs and history are bundled together in the same toggle.

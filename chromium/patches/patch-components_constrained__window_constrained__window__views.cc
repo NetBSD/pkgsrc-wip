@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/constrained_window/constrained_window_views.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/constrained_window/constrained_window_views.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/constrained_window/constrained_window_views.cc
 @@ -419,7 +419,7 @@ bool SupportsGlobalScreenCoordinates() {
  }

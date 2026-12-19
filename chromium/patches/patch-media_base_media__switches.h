@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/base/media_switches.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/base/media_switches.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/base/media_switches.h
 @@ -93,7 +93,7 @@ MEDIA_EXPORT extern const char kMinVideo
  #endif  // BUILDFLAG(IS_FUCHSIA)

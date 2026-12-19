@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/renderer_host/render_process_host_impl.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/browser/renderer_host/render_process_host_impl.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/browser/renderer_host/render_process_host_impl.h
 @@ -111,7 +111,7 @@
  #include "media/fuchsia_media_codec_provider_impl.h"

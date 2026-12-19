@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/safe_browsing/content/resources/download_file_types/gen_file_type_proto.py.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/safe_browsing/content/resources/download_file_types/gen_file_type_proto.py.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/safe_browsing/content/resources/download_file_types/gen_file_type_proto.py
 @@ -38,6 +38,8 @@ def PlatformTypes():
          "android": download_file_types_pb2.DownloadFileType.PLATFORM_TYPE_ANDROID,  # noqa: F821

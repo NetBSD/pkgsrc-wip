@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/blink/renderer/platform/wtf/stack_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/blink/renderer/platform/wtf/stack_util.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/blink/renderer/platform/wtf/stack_util.cc
 @@ -29,6 +29,15 @@ extern "C" void* __libc_stack_end;  // N
  #include <sanitizer/asan_interface.h>

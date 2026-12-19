@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/supervised_user/supervised_user_browser_utils.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/supervised_user/supervised_user_browser_utils.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/supervised_user/supervised_user_browser_utils.h
 @@ -47,14 +47,14 @@ ProfileSelections BuildProfileSelections
  std::string GetAccountGivenName(Profile& profile);

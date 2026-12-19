@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/leveldatabase/env_chromium.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/leveldatabase/env_chromium.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/leveldatabase/env_chromium.cc
-@@ -334,7 +334,8 @@ ChromiumWritableFile::ChromiumWritableFi
+@@ -338,7 +338,8 @@ ChromiumWritableFile::ChromiumWritableFi
  
  Status ChromiumWritableFile::SyncParent() {
    TRACE_EVENT0("leveldb", "SyncParent");

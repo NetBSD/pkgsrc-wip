@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- net/socket/extra_socket_defines.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- net/socket/extra_socket_defines.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ net/socket/extra_socket_defines.h
 @@ -7,7 +7,7 @@
  

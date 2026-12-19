@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/frame/browser_widget.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/views/frame/browser_widget.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/views/frame/browser_widget.h
 @@ -66,7 +66,7 @@ class BrowserWidget : public views::Widg
  

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/hats/survey_config.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/hats/survey_config.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/hats/survey_config.cc
 @@ -355,7 +355,7 @@ std::vector<hats::SurveyConfig> GetAllSu
        &features::kHappinessTrackingSurveysForWallpaperSearch,

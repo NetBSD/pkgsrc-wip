@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/libaom/source/config/linux/x64/config/av1_rtcd.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/libaom/source/config/linux/x64/config/av1_rtcd.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/libaom/source/config/linux/x64/config/av1_rtcd.h
 @@ -133,8 +133,6 @@ void av1_build_compound_diffwtd_mask_d16
  RTCD_EXTERN void (*av1_build_compound_diffwtd_mask_d16)(uint8_t *mask, DIFFWTD_MASK_TYPE mask_type, const CONV_BUF_TYPE *src0, int src0_stride, const CONV_BUF_TYPE *src1, int src1_stride, int h, int w, ConvolveParams *conv_params, int bd);

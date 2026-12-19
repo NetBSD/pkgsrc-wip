@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/capture/video/linux/video_capture_device_factory_v4l2.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/capture/video/linux/video_capture_device_factory_v4l2.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/capture/video/linux/video_capture_device_factory_v4l2.h
 @@ -54,7 +54,7 @@ class CAPTURE_EXPORT VideoCaptureDeviceF
  

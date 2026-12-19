@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/renderer/renderer_main_platform_delegate_linux.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/renderer/renderer_main_platform_delegate_linux.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/renderer/renderer_main_platform_delegate_linux.cc
 @@ -51,6 +51,7 @@ bool RendererMainPlatformDelegate::Enabl
    // any renderer has been started.

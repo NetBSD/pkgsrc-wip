@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/power_metrics/energy_metrics_provider_linux.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/power_metrics/energy_metrics_provider_linux.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/power_metrics/energy_metrics_provider_linux.cc
 @@ -5,8 +5,10 @@
  

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/renderer_preferences_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/renderer_preferences_util.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/renderer_preferences_util.cc
 @@ -41,12 +41,12 @@
  #include "ui/events/keycodes/keyboard_codes.h"

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/capture/video/video_capture_device_client.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/capture/video/video_capture_device_client.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/capture/video/video_capture_device_client.cc
 @@ -177,7 +177,7 @@ FourccAndFlip GetFourccAndFlipFromPixelF
        CHECK(!is_width_odd && !is_height_odd);

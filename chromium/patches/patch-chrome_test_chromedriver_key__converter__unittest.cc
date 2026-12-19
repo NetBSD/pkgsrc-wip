@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/test/chromedriver/key_converter_unittest.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/test/chromedriver/key_converter_unittest.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/test/chromedriver/key_converter_unittest.cc
 @@ -270,7 +270,7 @@ TEST(KeyConverter, ToggleModifiers) {
    CheckEventsReleaseModifiers(keys, key_events);

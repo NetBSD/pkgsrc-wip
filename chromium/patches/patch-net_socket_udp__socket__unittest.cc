@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- net/socket/udp_socket_unittest.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- net/socket/udp_socket_unittest.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ net/socket/udp_socket_unittest.cc
 @@ -520,7 +520,7 @@ TEST_F(UDPSocketTest, PartialRecv) {
  // Verifies that two `UDPServerSocket` instances listening on `0.0.0.0` with

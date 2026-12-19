@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/dbus/xdg/systemd.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/dbus/xdg/systemd.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/dbus/xdg/systemd.cc
 @@ -33,6 +33,7 @@
  #include "base/task/thread_pool.h"

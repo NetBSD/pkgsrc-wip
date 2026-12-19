@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/host/desktop_process.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- remoting/host/desktop_process.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ remoting/host/desktop_process.cc
 @@ -32,7 +32,7 @@
  #include "base/win/windows_version.h"

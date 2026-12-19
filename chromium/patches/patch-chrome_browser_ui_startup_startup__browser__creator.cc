@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/startup/startup_browser_creator.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/startup/startup_browser_creator.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/startup/startup_browser_creator.cc
 @@ -140,7 +140,7 @@
  #include "chrome/credential_provider/common/gcp_strings.h"

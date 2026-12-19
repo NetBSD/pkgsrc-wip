@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/renderer_host/render_view_host_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/browser/renderer_host/render_view_host_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/browser/renderer_host/render_view_host_impl.cc
 @@ -267,7 +267,7 @@ void RenderViewHostImpl::GetPlatformSpec
    GetFontInfo(gfx::win::SystemFont::kStatus, &prefs->status_font_family_name,

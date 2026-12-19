@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/utility/services.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/utility/services.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/utility/services.cc
 @@ -63,7 +63,7 @@
  #include "services/proxy_resolver_mac/mac_system_proxy_resolver_impl.h"

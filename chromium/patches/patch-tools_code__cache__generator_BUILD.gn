@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- tools/code_cache_generator/BUILD.gn.orig	2026-12-02 00:03:02.000000000 +0000
+--- tools/code_cache_generator/BUILD.gn.orig	2026-12-16 21:20:33.000000000 +0000
 +++ tools/code_cache_generator/BUILD.gn
 @@ -22,8 +22,34 @@ if (is_android) {
  # tests, which run it next to the snapshot in the root build directory.

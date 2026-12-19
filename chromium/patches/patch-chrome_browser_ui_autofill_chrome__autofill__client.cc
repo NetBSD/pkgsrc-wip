@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/autofill/chrome_autofill_client.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/autofill/chrome_autofill_client.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/autofill/chrome_autofill_client.cc
 @@ -361,7 +361,7 @@ void ChromeAutofillClient::AtMemoryCopyP
                                             ->GetPrimaryMainFrame()

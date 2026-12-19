@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/crashpad/crashpad/client/crashpad_client_posix.cc.orig	2026-12-15 15:39:49.925238980 +0000
+--- third_party/crashpad/crashpad/client/crashpad_client_posix.cc.orig	2026-12-18 18:14:42.800829684 +0000
 +++ third_party/crashpad/crashpad/client/crashpad_client_posix.cc
 @@ -0,0 +1,41 @@
 +// Copyright 2017 The Crashpad Authors. All rights reserved.

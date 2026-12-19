@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/wayland/src/src/scanner.c.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/wayland/src/src/scanner.c.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/wayland/src/src/scanner.c
 @@ -293,7 +293,7 @@ uppercase_dup(const char *src)
  

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc
 @@ -1414,7 +1414,7 @@ std::string ChromePasswordProtectionServ
      ReusedPasswordAccountType password_type) const {

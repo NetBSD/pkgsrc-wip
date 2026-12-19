@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/platform_window/platform_window_init_properties.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/platform_window/platform_window_init_properties.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/platform_window/platform_window_init_properties.h
 @@ -55,7 +55,7 @@ class WorkspaceExtensionDelegate;
  class ScenicWindowDelegate;

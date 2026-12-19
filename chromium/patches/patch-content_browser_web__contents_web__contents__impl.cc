@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/browser/web_contents/web_contents_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/browser/web_contents/web_contents_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/browser/web_contents/web_contents_impl.cc
-@@ -1467,7 +1467,7 @@ WebContentsImpl::WebContentsImpl(Browser
+@@ -1493,7 +1493,7 @@ WebContentsImpl::WebContentsImpl(Browser
    renderer_preferences_.caret_blink_interval =
        native_theme->caret_blink_interval();
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -15,7 +15,7 @@ $NetBSD$
    renderer_preferences_.use_overlay_scrollbar =
        native_theme->use_overlay_scrollbar();
  #endif
-@@ -13002,7 +13002,7 @@ void WebContentsImpl::OnNativeThemeUpdat
+@@ -13089,7 +13089,7 @@ void WebContentsImpl::OnNativeThemeUpdat
  
    const auto caret_blink_interval = observed_theme->caret_blink_interval();
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -24,7 +24,7 @@ $NetBSD$
    const auto use_overlay_scrollbar = observed_theme->use_overlay_scrollbar();
  #endif
    bool renderer_preference_changed = false;
-@@ -13011,7 +13011,7 @@ void WebContentsImpl::OnNativeThemeUpdat
+@@ -13098,7 +13098,7 @@ void WebContentsImpl::OnNativeThemeUpdat
      renderer_preference_changed = true;
    }
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/x/selection_owner.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/base/x/selection_owner.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/base/x/selection_owner.cc
 @@ -19,7 +19,7 @@
  #include "ui/gfx/x/window_event_manager.h"

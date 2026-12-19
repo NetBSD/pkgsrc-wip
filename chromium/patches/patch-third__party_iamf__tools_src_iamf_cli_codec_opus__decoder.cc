@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc
 @@ -30,8 +30,8 @@
  #include "iamf/obu/decoder_config/opus_decoder_config.h"

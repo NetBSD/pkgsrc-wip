@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/process/process_metrics_unittest.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- base/process/process_metrics_unittest.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ base/process/process_metrics_unittest.cc
 @@ -58,7 +58,8 @@
  #endif

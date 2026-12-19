@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/utility/on_device_model/on_device_model_sandbox_init.cc
 @@ -18,22 +18,30 @@
  #include "services/on_device_model/ml/gpu_blocklist.h"  // nogncheck
@@ -90,7 +90,7 @@ $NetBSD$
  void AddSandboxLinuxOptions(sandbox::policy::SandboxLinux::Options& options) {
    // Make sure any necessary vendor-specific options are set.
    gpu::GPUInfo info;
-@@ -227,15 +235,18 @@ void AddSandboxLinuxOptions(sandbox::pol
+@@ -227,16 +235,19 @@ void AddSandboxLinuxOptions(sandbox::pol
    // is only needed for the chroot layer.
    options.check_for_open_directories = false;
  
@@ -104,16 +104,17 @@ $NetBSD$
 +#endif
  }
  
- bool PreSandboxHook(sandbox::policy::SandboxLinux::Options options) {
+ bool PreSandboxHook(bool run_pre_sandbox_init,
+                     sandbox::policy::SandboxLinux::Options options) {
 +#if !BUILDFLAG(IS_BSD)
    std::vector<sandbox::syscall_broker::BrokerFilePermission> file_permissions =
        content::FilePermissionsForGpu(options);
    file_permissions.push_back(
-@@ -253,6 +264,7 @@ bool PreSandboxHook(sandbox::policy::San
+@@ -254,6 +265,7 @@ bool PreSandboxHook(bool run_pre_sandbox
    command_set.set(sandbox::syscall_broker::COMMAND_READLINK);
    sandbox::policy::SandboxLinux::GetInstance()->StartBrokerProcess(
        command_set, file_permissions, options);
 +#endif
  
-   // Now that the broker process has been forked from a single-threaded process,
-   // warm drivers and load internal libraries. Any threads spawned here will be
+   if (run_pre_sandbox_init) {
+     // Now that the broker process has been forked from a single-threaded

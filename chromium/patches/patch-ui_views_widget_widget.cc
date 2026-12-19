@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/views/widget/widget.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/views/widget/widget.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/views/widget/widget.cc
 @@ -73,7 +73,7 @@
  #include "ui/views/window/dialog_delegate.h"
@@ -15,7 +15,7 @@ $NetBSD$
  #include "ui/linux/linux_ui.h"
  #endif
  
-@@ -2825,7 +2825,7 @@ const ui::NativeTheme* Widget::GetNative
+@@ -2829,7 +2829,7 @@ const ui::NativeTheme* Widget::GetNative
      return parent_->GetNativeTheme();
    }
  

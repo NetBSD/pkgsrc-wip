@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/webui_url_constants.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/common/webui_url_constants.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/common/webui_url_constants.h
 @@ -445,12 +445,12 @@ inline constexpr char kChromeUIWebUIJsEr
  #endif  // BUILDFLAG(IS_ANDROID)

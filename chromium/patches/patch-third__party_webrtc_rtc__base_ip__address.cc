@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/webrtc/rtc_base/ip_address.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/webrtc/rtc_base/ip_address.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/webrtc/rtc_base/ip_address.cc
 @@ -22,7 +22,8 @@
  #include "rtc_base/string_utils.h"

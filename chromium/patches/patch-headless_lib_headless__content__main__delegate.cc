@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- headless/lib/headless_content_main_delegate.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- headless/lib/headless_content_main_delegate.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ headless/lib/headless_content_main_delegate.cc
 @@ -405,7 +405,7 @@ void HeadlessContentMainDelegate::InitCr
    if (process_type != ::switches::kZygoteProcess) {

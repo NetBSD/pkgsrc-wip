@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/common/features.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/common/features.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/common/features.cc
 @@ -245,7 +245,7 @@ BASE_FEATURE(kKillOnUnexpectedOriginHead
  BASE_FEATURE(kEmbeddingRequiresOptIn, base::FEATURE_DISABLED_BY_DEFAULT);
@@ -44,7 +44,7 @@ $NetBSD$
    return base::FeatureList::IsEnabled(features::kFontDataServiceLinux);
  #elif BUILDFLAG(IS_CHROMEOS)
    return base::FeatureList::IsEnabled(features::kFontDataServiceChromeOS);
-@@ -909,7 +909,7 @@ BASE_FEATURE_PARAM(bool,
+@@ -922,7 +922,7 @@ BASE_FEATURE_PARAM(bool,
  // is handled at a different level and not through the interpretation of scroll
  // events.
  BASE_FEATURE(kTouchpadOverscrollHistoryNavigation,

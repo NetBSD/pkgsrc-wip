@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/password_manager/core/browser/features/password_features.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/password_manager/core/browser/features/password_features.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/password_manager/core/browser/features/password_features.cc
 @@ -66,7 +66,7 @@ BASE_FEATURE(kClearUndecryptablePassword
  BASE_FEATURE(kClearUndecryptablePasswordsOnSync,

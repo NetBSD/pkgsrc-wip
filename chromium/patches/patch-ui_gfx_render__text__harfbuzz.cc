@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/gfx/render_text_harfbuzz.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/gfx/render_text_harfbuzz.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/gfx/render_text_harfbuzz.cc
 @@ -208,7 +208,7 @@ const char* GetPlatformColorEmojiFontNam
    return "Segoe UI Emoji";

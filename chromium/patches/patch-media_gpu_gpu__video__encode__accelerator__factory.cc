@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/gpu/gpu_video_encode_accelerator_factory.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/gpu/gpu_video_encode_accelerator_factory.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/gpu/gpu_video_encode_accelerator_factory.cc
 @@ -78,7 +78,7 @@ std::unique_ptr<VideoEncodeAccelerator> 
      const gpu::GpuPreferences&,

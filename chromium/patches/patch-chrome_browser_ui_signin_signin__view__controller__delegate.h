@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/signin/signin_view_controller_delegate.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/signin/signin_view_controller_delegate.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/signin/signin_view_controller_delegate.h
 @@ -42,7 +42,7 @@ class SigninViewControllerDelegate {
    SigninViewControllerDelegate& operator=(const SigninViewControllerDelegate&) =

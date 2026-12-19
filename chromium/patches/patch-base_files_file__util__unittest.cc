@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/files/file_util_unittest.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- base/files/file_util_unittest.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ base/files/file_util_unittest.cc
 @@ -4417,7 +4417,7 @@ TEST_F(FileUtilTest, ReadFileToStringWit
  }

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/debug/stack_trace_posix.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- base/debug/stack_trace_posix.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ base/debug/stack_trace_posix.cc
 @@ -47,8 +47,8 @@
  // Surprisingly, uClibc defines __GLIBC__ in some build configs, but

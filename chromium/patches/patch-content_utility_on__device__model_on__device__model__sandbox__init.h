@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/utility/on_device_model/on_device_model_sandbox_init.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/utility/on_device_model/on_device_model_sandbox_init.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/utility/on_device_model/on_device_model_sandbox_init.h
 @@ -11,6 +11,10 @@
  #include "sandbox/policy/linux/sandbox_linux.h"
@@ -25,4 +25,4 @@ $NetBSD$
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  void AddSandboxLinuxOptions(sandbox::policy::SandboxLinux::Options& options);
  
- [[nodiscard]] bool PreSandboxHook(
+ // Starts the syscall broker and preloads GPU libraries. When

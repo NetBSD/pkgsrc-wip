@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/sqlite/src/amalgamation/sqlite3.c.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/sqlite/src/amalgamation/sqlite3.c.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/sqlite/src/amalgamation/sqlite3.c
 @@ -15335,7 +15335,7 @@ struct fts5_api {
  ** But _XOPEN_SOURCE define causes problems for Mac OS X, so omit

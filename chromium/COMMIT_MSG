@@ -1,8 +1,28 @@
-chromium: update to 159.0.8154.58
+chromium: update to 159.0.8154.112
 
-* 159.0.8154.58
-This update includes 273 security fixes. Please see the Chrome Security Page for more information.
+* 159.0.8154.107
+This update includes 236 security fixes. Please see the Chrome Security Page for more information.
 
-See: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html
+See: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html
+
+* 159.0.8154.112
+This update includes 16 security fixes. Please see the Chrome Security Page for more information.
+
+[N/A][589815779] Critical CVE-2026-155242: Use after free in FileAPI. Reported by Xinyang Ge (Anthropic) on 2026-11-23
+[N/A][573566109] High CVE-2026-155243: Use after free in XML. Reported by Xinyang Ge (Anthropic), assisted by Claude on 2026-10-14
+[N/A][576203568] High CVE-2026-155244: Incorrect authorization in Downloads. Reported by Xinyang Ge on 2026-10-21
+[N/A][581362637] High CVE-2026-155245: Use after free in Paint. Reported by Google on 2026-11-03
+[TBD][583365959] High CVE-2026-155246: Missing authorization in WebUI. Reported by B0y1n4o4 on 2026-11-08
+[N/A][588924711] High CVE-2026-155247: Use after free in Prerender. Reported by Xinyang Ge (Anthropic) on 2026-11-22
+[TBD][589455408] High CVE-2026-155248: Use after free in FileSystem. Reported by zenneth (randomguy6407) on 2026-11-23
+[N/A][589800522] High CVE-2026-155249: Buffer overflow in Media. Reported by Xinyang Ge (Anthropic) on 2026-11-24
+[N/A][590196187] High CVE-2026-155250: Improper state validation in Storage. Reported by Xinyang Ge (Anthropic) on 2026-11-24
+[N/A][590196556] High CVE-2026-155251: Concurrent execution using shared resource with improper synchronization in Interstitials. Reported by Xinyang Ge (Anthropic) on 2026-11-24
+[N/A][590435429] High CVE-2026-155252: Integer overflow in Scroll. Reported by xinyang on 2026-11-25
+[TBD][591440936] High CVE-2026-155253 : Use after free in Browser. Reported by octo on 2026-11-29
+[N/A][591885428] High CVE-2026-155254: Use after free in Layout. Reported by Xinyang Ge (Anthropic) on 2026-11-30
+[N/A][595879738] High CVE-2026-155255: Non-equivalent data transformation in TrustedWebActivities. Reported by Google on 2026-12-11
+[N/A][593904839] Medium CVE-2026-155256: UI misrepresentation in Animation. Reported by Google on 2026-12-06
+[TBD][553349383] Low CVE-2026-155257: Incorrect authorization in Scroll. Reported by Zabith Mohammed on 2026-08-27
 
 

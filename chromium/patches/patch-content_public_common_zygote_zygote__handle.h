@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/public/common/zygote/zygote_handle.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/public/common/zygote/zygote_handle.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/public/common/zygote/zygote_handle.h
 @@ -11,7 +11,7 @@
  #include "content/common/content_export.h"

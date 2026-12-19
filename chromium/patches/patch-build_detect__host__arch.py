@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- build/detect_host_arch.py.orig	2026-12-02 00:03:02.000000000 +0000
+--- build/detect_host_arch.py.orig	2026-12-16 21:20:33.000000000 +0000
 +++ build/detect_host_arch.py
 @@ -22,6 +22,8 @@ def HostArch():
          host_arch = 'arm'

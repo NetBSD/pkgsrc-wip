@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/views/location_bar/webui_location_bar.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/views/location_bar/webui_location_bar.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/views/location_bar/webui_location_bar.cc
 @@ -639,7 +639,7 @@ gfx::Size WebUILocationBar::PreferredSiz
    constexpr int kPreferredWidth = 258;

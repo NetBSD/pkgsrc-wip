@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/utility/utility_main.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/utility/utility_main.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/utility/utility_main.cc
 @@ -45,22 +45,31 @@
  #include "services/tracing/public/cpp/trace_startup.h"
@@ -86,7 +86,7 @@ $NetBSD$
  
    // Initializes the sandbox before any threads are created.
    // TODO(jorgelo): move this after GTK initialization when we enable a strict
-@@ -360,13 +372,13 @@ int UtilityMain(MainFunctionParams param
+@@ -363,13 +375,13 @@ int UtilityMain(MainFunctionParams param
                           parameters.command_line->GetSwitchValuePath(
                               speech::GetSodaBinaryPathSwitch()));
        break;
@@ -102,7 +102,7 @@ $NetBSD$
      case sandbox::mojom::Sandbox::kOnDeviceTranslation:
        pre_sandbox_hook = base::BindOnce(
            &on_device_translation::OnDeviceTranslationSandboxHook);
-@@ -383,7 +395,7 @@ int UtilityMain(MainFunctionParams param
+@@ -386,7 +398,7 @@ int UtilityMain(MainFunctionParams param
  #else
        NOTREACHED();
  #endif
@@ -111,7 +111,7 @@ $NetBSD$
      case sandbox::mojom::Sandbox::kShapeDetection:
        pre_sandbox_hook =
            base::BindOnce(&shape_detection::ShapeDetectionPreSandboxHook);
-@@ -412,11 +424,17 @@ int UtilityMain(MainFunctionParams param
+@@ -415,11 +427,17 @@ int UtilityMain(MainFunctionParams param
      default:
        break;
    }

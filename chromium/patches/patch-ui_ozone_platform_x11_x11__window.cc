@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/ozone/platform/x11/x11_window.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/ozone/platform/x11/x11_window.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/ozone/platform/x11/x11_window.cc
 @@ -1584,7 +1584,7 @@ void X11Window::OnXWindowStateChanged() 
    WindowTiledEdges tiled_state = GetTiledState();

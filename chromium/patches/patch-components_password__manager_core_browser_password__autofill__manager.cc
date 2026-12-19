@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/password_manager/core/browser/password_autofill_manager.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/password_manager/core/browser/password_autofill_manager.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/password_manager/core/browser/password_autofill_manager.cc
 @@ -459,7 +459,7 @@ void PasswordAutofillManager::DidAcceptS
                           weak_ptr_factory_.GetWeakPtr(), payload);

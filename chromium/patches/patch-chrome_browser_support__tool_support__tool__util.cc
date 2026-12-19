@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/support_tool/support_tool_util.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/support_tool/support_tool_util.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/support_tool/support_tool_util.cc
 @@ -52,7 +52,7 @@
  #endif  // BUILDFLAG(IS_CHROMEOS_WITH_HW_DETAILS)

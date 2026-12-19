@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- sandbox/policy/switches.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- sandbox/policy/switches.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ sandbox/policy/switches.h
 @@ -25,7 +25,8 @@ SANDBOX_POLICY_EXPORT extern const char 
  SANDBOX_POLICY_EXPORT extern const char kGpuSandboxAllowSysVShm[];

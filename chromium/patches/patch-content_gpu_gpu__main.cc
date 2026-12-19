@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- content/gpu/gpu_main.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- content/gpu/gpu_main.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ content/gpu/gpu_main.cc
 @@ -120,14 +120,18 @@
  #include "sandbox/win/src/sandbox.h"

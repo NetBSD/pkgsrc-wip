@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- third_party/abseil-cpp/absl/base/config.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- third_party/abseil-cpp/absl/base/config.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ third_party/abseil-cpp/absl/base/config.h
 @@ -376,7 +376,8 @@ static_assert(ABSL_INTERNAL_INLINE_NAMES
  #ifdef ABSL_HAVE_SCHED_YIELD

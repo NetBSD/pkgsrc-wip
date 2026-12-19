@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/browser_window/public/create_browser_window.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/browser_window/public/create_browser_window.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/browser_window/public/create_browser_window.h
 @@ -185,7 +185,7 @@ struct BrowserWindowCreateParams {
    std::optional<int64_t> display_id;

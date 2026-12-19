@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/common/extensions/extension_constants.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/common/extensions/extension_constants.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/common/extensions/extension_constants.h
 @@ -175,7 +175,7 @@ inline constexpr base::FilePath::CharTyp
  inline constexpr base::FilePath::CharType kNewTabPageExtensionDirName[] =

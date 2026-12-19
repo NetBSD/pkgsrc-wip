@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/signin/internal/identity_manager/account_capabilities_list.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/signin/internal/identity_manager/account_capabilities_list.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/signin/internal/identity_manager/account_capabilities_list.h
 @@ -78,7 +78,7 @@ ACCOUNT_CAPABILITY(kCanSignInToChromeCap
  #endif

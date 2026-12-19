@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/printing/printer_query.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/printing/printer_query.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/printing/printer_query.cc
 @@ -346,7 +346,7 @@ void PrinterQuery::UpdatePrintSettings(b
      crash_key = std::make_unique<crash_keys::ScopedPrinterInfo>(

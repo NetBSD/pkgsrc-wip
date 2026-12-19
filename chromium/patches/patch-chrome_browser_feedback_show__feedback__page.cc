@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/feedback/show_feedback_page.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/feedback/show_feedback_page.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/feedback/show_feedback_page.cc
 @@ -30,7 +30,7 @@
  #include "third_party/re2/src/re2/re2.h"

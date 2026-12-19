@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- services/device/wake_lock/power_save_blocker/power_save_blocker.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- services/device/wake_lock/power_save_blocker/power_save_blocker.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ services/device/wake_lock/power_save_blocker/power_save_blocker.h
 @@ -20,7 +20,7 @@
  #include "ui/android/view_android.h"

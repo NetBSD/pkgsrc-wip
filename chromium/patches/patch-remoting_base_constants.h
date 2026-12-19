@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- remoting/base/constants.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- remoting/base/constants.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ remoting/base/constants.h
 @@ -30,7 +30,7 @@ const int kDefaultDpi = 96;
  // The video frame rate.

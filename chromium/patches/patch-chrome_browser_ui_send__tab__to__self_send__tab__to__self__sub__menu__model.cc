@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc
 @@ -142,7 +142,7 @@ bool ShouldShowSubmenu(ShareEntryPoint e
      case EntryPointDisplayReason::kOfferReauth:

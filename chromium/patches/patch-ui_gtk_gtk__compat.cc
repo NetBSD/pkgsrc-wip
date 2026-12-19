@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/gtk/gtk_compat.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/gtk/gtk_compat.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/gtk/gtk_compat.cc
 @@ -74,27 +74,47 @@ auto DlSym(void* library, const char* na
  }

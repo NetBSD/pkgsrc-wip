@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- ui/base/test/skia_gold_pixel_diff.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- ui/base/test/skia_gold_pixel_diff.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ ui/base/test/skia_gold_pixel_diff.cc
 @@ -132,7 +132,7 @@ const char* GetPlatformName() {
    return "windows";

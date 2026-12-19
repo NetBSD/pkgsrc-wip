@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- media/capture/video/linux/fake_v4l2_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- media/capture/video/linux/fake_v4l2_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ media/capture/video/linux/fake_v4l2_impl.cc
 @@ -619,7 +619,7 @@ int FakeV4L2Impl::close(int fd) {
    return kSuccessReturnValue;

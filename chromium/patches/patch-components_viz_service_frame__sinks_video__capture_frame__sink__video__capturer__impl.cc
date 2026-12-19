@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.cc
 @@ -1173,7 +1173,7 @@ void FrameSinkVideoCapturerImpl::MaybeCa
    const bool prefer_mappable_shared_image =

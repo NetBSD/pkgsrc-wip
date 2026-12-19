@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- base/memory_coordinator/memory_coordinator_features.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- base/memory_coordinator/memory_coordinator_features.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ base/memory_coordinator/memory_coordinator_features.cc
 @@ -14,7 +14,7 @@
  namespace base {

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/ui/autofill/chrome_autofill_client.h.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/ui/autofill/chrome_autofill_client.h.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/ui/autofill/chrome_autofill_client.h
 @@ -141,7 +141,7 @@ class ChromeAutofillClient : public Cont
    ~ChromeAutofillClient() override;

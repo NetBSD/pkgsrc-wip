@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, and
   pkgsrc's qt5-qtwebengine patches
 
---- chrome/browser/webauthn/enclave_manager.cc.orig	2026-12-02 00:03:02.000000000 +0000
+--- chrome/browser/webauthn/enclave_manager.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ chrome/browser/webauthn/enclave_manager.cc
 @@ -777,7 +777,7 @@ base::flat_set<GaiaId> GetGaiaIDs(
  
