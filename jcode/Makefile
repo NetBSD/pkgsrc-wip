@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	jcode-1.10.0
+DISTNAME=	jcode-1.11.5
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=1jehuang/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
