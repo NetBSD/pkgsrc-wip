@@ -1,6 +1,6 @@
 # $NetBSD: $
 
-DISTNAME=		vscode-1.150.0
+DISTNAME=		vscode-1.151.0
 CATEGORIES=		editors
 MASTER_SITES=		${MASTER_SITE_GITHUB:=microsoft/}
 GITHUB_TAG=		${PKGVERSION_NOREV}

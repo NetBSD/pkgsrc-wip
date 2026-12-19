@@ -1,11 +1,11 @@
 $NetBSD: distinfo,v 1.82 2024/12/21 15:30:31 schwarz Exp $
 
-BLAKE2s (vscode-1.150.0.tar.gz) = 14aa962c394343e413c0e799c3de22bb3db2830b044435915b9c7444b9d55a38
-SHA512 (vscode-1.150.0.tar.gz) = bde698fea0fb71d3de3a9ac4ba526d6e927c76e90d577caecd82e395880168f34a96146f91d7f73dbfed208d3417098912e20dbe5e66c9df15c444ccdac10171
-Size (vscode-1.150.0.tar.gz) = 93437851 bytes
-BLAKE2s (vscode-node_modules-1.150.0.tar.gz) = 96eb2976d8a4871d855705140e2cdefdf179b2d1f4a57b29f604553b175f336f
-SHA512 (vscode-node_modules-1.150.0.tar.gz) = 5f456dd34c05db0d7eaabbdd524638000f767ffe15593d7bbec1e60eabbcdf4eef52ddaabf78d8b616c55b4b6c493fe88e621f68b4e95e62ae41c6ae09557329
-Size (vscode-node_modules-1.150.0.tar.gz) = 460221987 bytes
+BLAKE2s (vscode-1.151.0.tar.gz) = de36ac421a6be7228be8c9c6dc1a0f7e4bb95cd0c643df772d2bc37c0186f94c
+SHA512 (vscode-1.151.0.tar.gz) = 7dbcd162b7c4c923f7d75c360815ff47c1c83e1a29af8ba0178e41fccce0cd78eb4cc8c2c40744b14d88d0b2c086f9bf8a97ab478be7822569f103c2a53af037
+Size (vscode-1.151.0.tar.gz) = 94569401 bytes
+BLAKE2s (vscode-node_modules-1.151.0.tar.gz) = 7c452137a9e500dc946fc3547a8e8c9f8c7ea7e1f37da35d525faccb199b5abd
+SHA512 (vscode-node_modules-1.151.0.tar.gz) = 27f8a0c1e185f5197633d6a4e040aa5c03cff3de930abc4098921756cc19deeaaa0ee1e7101aff16ce2bc8b4f26bc0a9e20c5942d97bba82663b595d2e3685cc
+Size (vscode-node_modules-1.151.0.tar.gz) = 458319856 bytes
 SHA1 (patch-build_lib_copilot.ts) = a0f43c878aa39fc639a4471b730069ddabe552d1
 SHA1 (patch-build_lib_electron.ts) = a1b1d8bbd481adb5ecb38cd0157d31bb5261b4aa
 SHA1 (patch-build_lib_extensions.ts) = fe16d9d4fa252bbca077de8187975c4af6405088
