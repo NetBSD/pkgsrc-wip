@@ -52,16 +52,12 @@ CONFIGURE_ARGS+=	--without-mingw
 
 PLIST_VARS+=		desktop lp32 lp64 oss
 
-.if ${MACHINE_ARCH} == "x86_64"
-PLIST.lp64=		yes
-PLIST_SUBST+=		WIN_ARCH="x86_64"
-CONFIGURE_ARGS+=	--enable-win64
-NOT_PAX_MPROTECT_SAFE+=	bin/wine
-.else
-PLIST.lp32=		yes
-PLIST_SUBST+=		WIN_ARCH="i386"
-NOT_PAX_MPROTECT_SAFE+=	bin/wine
-.endif
+TOOL_DEPENDS+=	clang-[0-9]*:../../lang/clang
+TOOL_DEPENDS+=	lld-[0-9]*:../../devel/lld
+TOOL_DEPENDS+=	llvm-[0-9]*:../../lang/llvm
+CONFIGURE_ARGS+=        --enable-archs=i386,x86_64
+CONFIGURE_ENV+=	i386_CC=${PREFIX}/bin/clang
+CONFIGURE_ENV+=	x86_64_CC=${PREFIX}/bin/clang
 
 .if ${OPSYS} == "NetBSD"
 .  if ${OPSYS_VERSION} < 090000
