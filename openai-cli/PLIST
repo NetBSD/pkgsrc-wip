@@ -1,0 +1,15 @@
+@comment $NetBSD$
+bin/batches
+bin/demos
+bin/files-workflow
+bin/global-flags
+bin/image-models
+bin/list-navigation
+bin/list-tables
+bin/openai
+bin/output
+bin/readable-audio
+bin/render-linux-picker
+bin/shell-files
+bin/snapshot
+bin/streaming-text

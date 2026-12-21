@@ -2809,6 +2809,7 @@ SUBDIR+=	open-simh
 SUBDIR+=	open-src-cvc
 SUBDIR+=	open21xx
 SUBDIR+=	openafs-git
+SUBDIR+=	openai-cli
 SUBDIR+=	openapi-mock
 SUBDIR+=	openaxiom-svn
 SUBDIR+=	openbao
