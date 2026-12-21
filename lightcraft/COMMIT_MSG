@@ -1,3 +1,4 @@
-wip/lightcraft: Update to lightcraft-0.18.0
+wip/lightcraft: Update to lightcraft-0.23.0
 
-Git deps now coming in through GITHUB_SUBMODULES and the rust requirement went up to 1.95.
+Git deps (now several revisions of the same repos) are replaced via
+per-revision Cargo directory sources; patches dropped (memory.rs merged upstream).
