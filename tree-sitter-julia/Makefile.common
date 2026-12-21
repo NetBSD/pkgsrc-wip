@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-julia/Makefile
+
+DISTNAME=	tree-sitter-julia-0.25.0
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tree-sitter/}
+GITHUB_PROJECT=	tree-sitter-julia
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/tree-sitter/tree-sitter-julia/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-julia/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-julia/patches

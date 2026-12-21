@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-verilog/Makefile
+
+DISTNAME=	tree-sitter-verilog-1.0.3
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tree-sitter/}
+GITHUB_PROJECT=	tree-sitter-verilog
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/tree-sitter/tree-sitter-verilog/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-verilog/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-verilog/patches

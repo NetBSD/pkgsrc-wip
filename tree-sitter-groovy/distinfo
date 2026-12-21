@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-groovy-0.1.2.tar.gz) = be6df9f2b7931e8442708c17fe73fc7d1ae8f478ffbed59069745f73599cab89
+SHA512 (tree-sitter-groovy-0.1.2.tar.gz) = f011420ca41a9df91ecc4cc0706774015549890d16887ef1f30da0c1678eb69eea9b849dd4cef362537f59dc2297317f00cd0376581c0caa512a69622e52e8c1
+Size (tree-sitter-groovy-0.1.2.tar.gz) = 427846 bytes

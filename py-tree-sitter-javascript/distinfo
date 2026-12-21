@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-javascript-0.25.0.tar.gz) = 4a28bafcbb9ce4fec13f7e32096d815bdab436e71b278fd72757289dd610cdea
+SHA512 (tree-sitter-javascript-0.25.0.tar.gz) = 79ecde111ddd397c4717500dca58e30f14848433d7c546443ae40164b057fd1cfc43d89f98d12a63ecd464d2a5e6cdb49b0e6cb161eb37fadbf622822fb19a29
+Size (tree-sitter-javascript-0.25.0.tar.gz) = 309805 bytes

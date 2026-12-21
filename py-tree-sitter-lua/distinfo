@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-lua-0.5.0.tar.gz) = c3c0c7d7df414a5d749ee6f3e4ee7f015dd25a11735a7cf58279f613b38b4745
+SHA512 (tree-sitter-lua-0.5.0.tar.gz) = 9b27adee591e2f69c1479195b09a86c9dec2d423cc8ae84ec45a1d0516c1211e05cc764b34e475e77672e495a6bcc76f0907bb3d677afeebc871c513156afe23
+Size (tree-sitter-lua-0.5.0.tar.gz) = 69027 bytes

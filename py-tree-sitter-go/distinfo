@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-go-0.25.0.tar.gz) = b724441c8e90306eab35cdb8044302f8b4df0529ad649f3e40c861cd39c39cc9
+SHA512 (tree-sitter-go-0.25.0.tar.gz) = 27690315ffa8a5834a96bb0f8654afe148eb495c20fb1ff8db790422203a0573f866254b38793588cbcc570c9c2fb7d628396ffed88529c7f70fd45f159e6b48
+Size (tree-sitter-go-0.25.0.tar.gz) = 211242 bytes

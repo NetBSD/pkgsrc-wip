@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-scala-0.26.15.tar.gz) = f9dab165d857ebd90604a42cc1f0dc085ed71c4dba98f33c65ef0a6e1233973b
+SHA512 (tree-sitter-scala-0.26.15.tar.gz) = f0d6e54c9e1378d5c4f6cb07eeedd9ad5dda041c8466f11e32268351b497f2183399253e011f1ca1d97abf0033c02c067979e643937a86766c4fdfeb92d27392
+Size (tree-sitter-scala-0.26.15.tar.gz) = 1671187 bytes

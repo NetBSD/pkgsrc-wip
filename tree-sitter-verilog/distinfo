@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-verilog-1.0.3.tar.gz) = 9800f966f2a6ad32c3f72ab7576228af9a7ca782ed74ea2ec0d0f32e8a6474b2
+SHA512 (tree-sitter-verilog-1.0.3.tar.gz) = 6f514c71bf823e669befba49cdf25768a03dafe1d07b6c561847d0fbf28a3aea37d63efa56dcebb528b81d8693ae3f3c74820c8e24d8c0b46c608ff567293345
+Size (tree-sitter-verilog-1.0.3.tar.gz) = 2626216 bytes

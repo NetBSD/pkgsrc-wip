@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-powershell/Makefile
+
+DISTNAME=	tree-sitter-powershell-0.26.6
+MASTER_SITES=	${MASTER_SITE_GITHUB:=airbus-cert/}
+GITHUB_PROJECT=	tree-sitter-powershell
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/airbus-cert/tree-sitter-powershell/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-powershell/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-powershell/patches

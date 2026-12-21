@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-fortran/Makefile
+
+DISTNAME=	tree-sitter-fortran-0.6.0
+MASTER_SITES=	${MASTER_SITE_GITHUB:=stadelmanma/}
+GITHUB_PROJECT=	tree-sitter-fortran
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/stadelmanma/tree-sitter-fortran/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-fortran/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-fortran/patches

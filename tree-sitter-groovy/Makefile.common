@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-groovy/Makefile
+
+DISTNAME=	tree-sitter-groovy-0.1.2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=amaanq/}
+GITHUB_PROJECT=	tree-sitter-groovy
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/amaanq/tree-sitter-groovy/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-groovy/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-groovy/patches

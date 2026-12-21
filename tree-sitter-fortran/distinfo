@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-fortran-0.6.0.tar.gz) = e0c869398c5136e3092adb3db29c753454952f059ca2d023163b50b6e205f552
+SHA512 (tree-sitter-fortran-0.6.0.tar.gz) = 3d7d0763925e2c07cb3acbd9eb001474b04fe036e90d76f654ec95208096e685528963cc577d8dce1b47fa2633e9cf8c233707a62fb4279983e73d376ab34cdb
+Size (tree-sitter-fortran-0.6.0.tar.gz) = 1712200 bytes

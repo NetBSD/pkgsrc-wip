@@ -1,0 +1,17 @@
+@comment $NetBSD$
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/tree_sitter_php/__init__.py
+${PYSITELIB}/tree_sitter_php/__init__.pyc
+${PYSITELIB}/tree_sitter_php/__init__.pyi
+${PYSITELIB}/tree_sitter_php/__init__.pyo
+${PYSITELIB}/tree_sitter_php/_binding.abi3.so
+${PYSITELIB}/tree_sitter_php/binding.c
+${PYSITELIB}/tree_sitter_php/py.typed
+${PYSITELIB}/tree_sitter_php/queries/highlights.scm
+${PYSITELIB}/tree_sitter_php/queries/injections-text.scm
+${PYSITELIB}/tree_sitter_php/queries/injections.scm
+${PYSITELIB}/tree_sitter_php/queries/tags.scm

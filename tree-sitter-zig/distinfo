@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-zig-1.1.2.tar.gz) = 4620b86f2d9cdf6dbe11f3fa0e0513073e1fa5ba2a56ce582ef89aa0e7604386
+SHA512 (tree-sitter-zig-1.1.2.tar.gz) = 0a6f310d196d983a2a3fac19a8f18e2792ccd54af081a5b1286a1048e351f5a2a3e6f3a9d7b2852bbb91df22dc080efa69a026abcfe5bc0e68e4e93d3a9caa95
+Size (tree-sitter-zig-1.1.2.tar.gz) = 264645 bytes

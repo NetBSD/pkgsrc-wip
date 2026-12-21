@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-objc-3.0.2.tar.gz) = 218d2f997c8f2a5299636b4772ee49084ad83222fdc4d3500ecb254b8f100b7a
+SHA512 (tree-sitter-objc-3.0.2.tar.gz) = 86903a110d68951b973d878dd33b77bb02694b132d9894fa87decff6f348b355d385f094ad51eff873484c8ed9ad33d920b45b01e45a5af98bfc8785785f4315
+Size (tree-sitter-objc-3.0.2.tar.gz) = 1735972 bytes

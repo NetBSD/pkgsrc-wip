@@ -1,0 +1,16 @@
+@comment $NetBSD$
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/tree_sitter_ruby/__init__.py
+${PYSITELIB}/tree_sitter_ruby/__init__.pyc
+${PYSITELIB}/tree_sitter_ruby/__init__.pyi
+${PYSITELIB}/tree_sitter_ruby/__init__.pyo
+${PYSITELIB}/tree_sitter_ruby/_binding.abi3.so
+${PYSITELIB}/tree_sitter_ruby/binding.c
+${PYSITELIB}/tree_sitter_ruby/py.typed
+${PYSITELIB}/tree_sitter_ruby/queries/highlights.scm
+${PYSITELIB}/tree_sitter_ruby/queries/locals.scm
+${PYSITELIB}/tree_sitter_ruby/queries/tags.scm

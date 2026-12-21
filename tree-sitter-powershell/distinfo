@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-powershell-0.26.6.tar.gz) = 5f3fc64fdd989b97e15d74e9121f2eb6b399d33595f0c119bb7b989d9de9fc2e
+SHA512 (tree-sitter-powershell-0.26.6.tar.gz) = f9c436031da2229a944221f9ad71c4ff3f364b262abf6ebd9218966cd8741830326f56a1da502ac92fa420975aaf02b3b4d8fac04b06072db8f419e3a0bd0074
+Size (tree-sitter-powershell-0.26.6.tar.gz) = 320702 bytes

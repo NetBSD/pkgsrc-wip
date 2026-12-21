@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-json-0.24.8.tar.gz) = e38e2abc95c7cc129d19f903a747539bdbf0be6048d6de16cec65b80af4eaec8
+SHA512 (tree-sitter-json-0.24.8.tar.gz) = 0027c5d85498575bb10cfe739023b27b19e730be1921c52ef141948ad0d003e5318c8fa3a3440af86c53affa236834fa200cbf09790f0b85e5cdc264ad3e2f3e
+Size (tree-sitter-json-0.24.8.tar.gz) = 39832 bytes

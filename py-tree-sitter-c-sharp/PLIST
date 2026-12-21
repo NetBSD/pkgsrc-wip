@@ -1,0 +1,17 @@
+@comment $NetBSD$
+${PYSITELIB}/tree_sitter_c-sharp/queries/highlights.scm
+${PYSITELIB}/tree_sitter_c-sharp/queries/injections.scm
+${PYSITELIB}/tree_sitter_c-sharp/queries/locals.scm
+${PYSITELIB}/tree_sitter_c-sharp/queries/tags.scm
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/tree_sitter_c_sharp/__init__.py
+${PYSITELIB}/tree_sitter_c_sharp/__init__.pyc
+${PYSITELIB}/tree_sitter_c_sharp/__init__.pyi
+${PYSITELIB}/tree_sitter_c_sharp/__init__.pyo
+${PYSITELIB}/tree_sitter_c_sharp/_binding.abi3.so
+${PYSITELIB}/tree_sitter_c_sharp/binding.c
+${PYSITELIB}/tree_sitter_c_sharp/py.typed

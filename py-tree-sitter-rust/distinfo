@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-rust-0.24.2.tar.gz) = 0a39e9f7203eb198958e7968649d215aff777857e589c2e3fe5580960f1f12b0
+SHA512 (tree-sitter-rust-0.24.2.tar.gz) = fb54442e16c4a16ad2526d477f3f3bd7da833d5d25857b2411568f9a41266afd9865831c68779768ec8a7a20d42ee66d0e1d49f96c70a2654c931dd0e0faa74b
+Size (tree-sitter-rust-0.24.2.tar.gz) = 468410 bytes

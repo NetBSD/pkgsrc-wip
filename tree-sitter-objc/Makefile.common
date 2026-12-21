@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-objc/Makefile
+
+DISTNAME=	tree-sitter-objc-3.0.2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tree-sitter-grammars/}
+GITHUB_PROJECT=	tree-sitter-objc
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/tree-sitter-grammars/tree-sitter-objc/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-objc/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-objc/patches

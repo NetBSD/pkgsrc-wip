@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-kotlin-1.1.0.tar.gz) = f0bdced9b53d9a70d5b855c9de06312a9d7a0835ec91b46e33d600ddf97d7bd2
+SHA512 (tree-sitter-kotlin-1.1.0.tar.gz) = 45c06d8d7ba6bd68a41c98c19fe509a2dcf562cfa3c70fab2fba11a2e3379e692b7f9fe090316efd6247c9c2df6ebe181c98c1fadea5653c8392a93a07a98cbe
+Size (tree-sitter-kotlin-1.1.0.tar.gz) = 1244897 bytes

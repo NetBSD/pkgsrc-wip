@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-scala/Makefile
+
+DISTNAME=	tree-sitter-scala-0.26.15
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tree-sitter/}
+GITHUB_PROJECT=	tree-sitter-scala
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/amaanq/tree-sitter-scala/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-scala/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-scala/patches

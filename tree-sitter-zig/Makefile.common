@@ -1,0 +1,15 @@
+# $NetBSD$
+#
+# used by wip/py-tree-sitter-zig/Makefile
+
+DISTNAME=	tree-sitter-zig-1.1.2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tree-sitter-grammars/}
+GITHUB_PROJECT=	tree-sitter-zig
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+LICENSE=	mit
+HOMEPAGE=	https://github.com/tree-sitter-grammars/tree-sitter-zig/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+
+DISTINFO_FILE=	${.CURDIR}/../../wip/tree-sitter-zig/distinfo
+PATCHDIR=	${.CURDIR}/../../wip/tree-sitter-zig/patches

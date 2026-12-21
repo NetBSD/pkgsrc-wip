@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (graphify-0.9.131.tar.gz) = 210684dd6f58d61450702beaee6a4fec269f5466ef6ad44e724021732e2eab6c
+SHA512 (graphify-0.9.131.tar.gz) = 9079e9aeb083d106d84b5da329bc5ed8a5fd30bc494271e3903fbf01064b3c0dc753e71b5364440de2b8009d4fadf132c87aff5a2258ab91b58198dea713516a
+Size (graphify-0.9.131.tar.gz) = 14898153 bytes

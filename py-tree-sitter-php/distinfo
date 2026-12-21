@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (tree-sitter-php-0.25.2.tar.gz) = ec5327d9eecc154bbe0d244212e1837366502aa89b37bfa1cfe3df541cc14c9e
+SHA512 (tree-sitter-php-0.25.2.tar.gz) = 0db68fa388222227880567ca215fa2575b37b789dcee36ba3593ef2b9191b9aa5f6275fb5bfaef2e561ec4c36a85e5562cc84b0eb765679474cfe391ed780892
+Size (tree-sitter-php-0.25.2.tar.gz) = 782750 bytes

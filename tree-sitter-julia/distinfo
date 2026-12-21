@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-julia-0.25.0.tar.gz) = 0061938d7c77068a9faf745c1fcc3f4d128254691684384dbb16455d850cdd29
+SHA512 (tree-sitter-julia-0.25.0.tar.gz) = b90ee05dec2a0d30f1fb72ca2f86f3a863d513f972a448f9bd04515d18dedfc8fe5748624f5223a97e9ca089b23c03acce61f5d30dff46fbf2788f5c49a792a6
+Size (tree-sitter-julia-0.25.0.tar.gz) = 1180877 bytes
