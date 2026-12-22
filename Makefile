@@ -451,6 +451,7 @@ SUBDIR+=	carburetta
 SUBDIR+=	cardamum
 SUBDIR+=	cardpeek
 SUBDIR+=	cargo-deb
+SUBDIR+=	carillon
 SUBDIR+=	carla
 SUBDIR+=	cartago
 SUBDIR+=	casady-fonts

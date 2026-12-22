@@ -1,0 +1,5 @@
+@comment $NetBSD$
+bin/carillon
+share/bash-completion/completions/carillon
+share/fish/vendor_completions.d/carillon.fish
+share/zsh/site-functions/_carillon
