@@ -29,6 +29,7 @@ MANTLE_VERSION=			2a8e2123a3931038179ee06105c9e6ec336b12ea
 SPARKLE_VERSION=		79bc9e872948e47877e76f194cb0c8e0412b0b90
 LLVM_VERSION=			${MAKE} -C ../../lang/llvm -V LLVM_VERSION
 LLVM_MV=			${LLVM_VERSION:sh:C/\..*//}
+ROLLDOWN_VERSION=		1.2.8
 
 GITHUB_SUBMODULES=		kikadf chromium-nb v${AUDIOIO_VERSION} pkgsrc/chromium-nb
 GITHUB_SUBMODULES+=		nodejs node v${NODE_VERSION} pkgsrc/electron_node
@@ -148,8 +149,9 @@ SUBST_FILES.path+=	third_party/wayland/BUILD.gn
 SUBST_FILES.path+=	tools/protoc_wrapper/protoc_wrapper.py
 SUBST_FILES.path+=	v8/tools/run.py
 SUBST_FILES.path+=	v8/tools/run-paxctl.py
+SUBST_FILES.path+=	v8/BUILD.gn
 SUBST_VARS.path+=	PREFIX PKG_SYSCONFBASE VARBASE QTDIR X11BASE PYTHONBIN
-SUBST_VARS.path+=	WRKSRC SH
+SUBST_VARS.path+=	WRKSRC SH LLVM_MV
 
 # go (third_party/dawn)
 SUBST_CLASSES+=		go
@@ -157,6 +159,17 @@ SUBST_STAGE.go=		pre-configure
 SUBST_MESSAGE.go=	Set path of go executable
 SUBST_FILES.go+=	third_party/dawn/tools/generate-sources-gn.py
 SUBST_SED.go+=		-e 's,@GOBIN@,${GO},g'
+
+.if ${OPSYS} == "NetBSD"
+TOOL_DEPENDS+=		node-rolldown>=${ROLLDOWN_VERSION}:../../wip/node-rolldown
+
+SUBST_CLASSES+=		rolldown
+SUBST_STAGE.rolldown=	pre-configure
+SUBST_MESSAGE.rolldown=	Adding NetBSD to the rolldown binding loader
+SUBST_FILES.rolldown=	electron/node_modules/rolldown/dist/shared/binding-*.mjs
+SUBST_SED.rolldown=	-e 's,freebsd,netbsd,g'
+SUBST_SED.rolldown+=	-e 's,FreeBSD,NetBSD,g'
+.endif
 
 .include "options.mk"
 
@@ -222,6 +235,8 @@ GN_ARGS+=	use_typescript_go=false
 GN_ARGS+=	use_udev=true
 GN_ARGS+=	use_vaapi=false
 GN_ARGS+=	v8_enable_cet_ibt=true
+GN_ARGS+=	v8_metagen_libclang_so="${PREFIX}/lib/libclang.so"
+GN_ARGS+=	v8_metagen_libclang_bindings_dir="${PREFIX}/${PYSITELIB}"
 GN_ARGS+=	v8_builtins_profiling_log_file=""
 
 # flags
@@ -242,6 +257,14 @@ EXTRA_CXXFLAGS=	-Wno-unknown-warning-option \
 		-I${BUILDLINK_DIR}/include/libepoll-shim \
 		-I${BUILDLINK_DIR}/include/glib \
 		-I${BUILDLINK_DIR}/include/nss
+
+# V8 fingerprint
+V8_FINGERPRINT_CMD=	${CAT} ${WRKSRC}/electron/patches/v8/.patches \
+			${WRKSRC}/electron/patches/v8/*.patch 2>/dev/null | \
+			sha256 | ${CUT} -c 1-16
+V8_EMBEDDER_STRING=	-electron.${V8_FINGERPRINT_CMD:sh}
+CONFIGURE_ENV+=		ELECTRON_V8_EMBEDDER_STRING=${V8_EMBEDDER_STRING}
+MAKE_ENV+=		ELECTRON_V8_EMBEDDER_STRING=${V8_EMBEDDER_STRING}
 
 # LC_C_LOCALE
 .if ${OPSYS} == "NetBSD"
@@ -362,8 +385,11 @@ pre-configure:
 	${LN} -sf ${PREFIX}/bin/esbuild \
 		${WRKSRC}/third_party/devtools-frontend/src/third_party/esbuild/esbuild
 
-	# Prepare rollup
-	${MKDIR} ${WRKSRC}/third_party/devtools-frontend/src/node_modules/@rollup/rollup-${LOWER_OPSYS}
+	# Prepare rolldown
+.if ${OPSYS} == "NetBSD"
+	${CP} ${PREFIX}/lib/rolldown/rolldown-binding.netbsd-${MACHINE_ARCH:S/aarch64/arm64/:S/x86_64/x64/}.node \
+		${WRKSRC}/electron/node_modules/rolldown/dist/shared
+.endif
 
 do-configure:
 	${RUN} cd ${WRKSRC}/esbuild && \
@@ -380,6 +406,7 @@ do-configure:
 	cd ${WRKSRC}/tools/gn && \
 		${SETENV} ${MAKE_ENV} ${PYTHONBIN} bootstrap/bootstrap.py ${GN_BOOTSTRAP_FLAGS}
 
+	${LN} -sf ${WRKSRC}/out/${BUILDTYPE}/gn ${WRKSRC}/buildtools/linux64/gn
 	cd ${WRKSRC} && \
 		${SETENV} ${CONFIGURE_ENV} ./out/${BUILDTYPE}/gn \
 		gen --args='import("//electron/build/args/${GN_FILE}") ${GN_ARGS}' \

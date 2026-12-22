@@ -4,16 +4,20 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-19 17:11:03.387545304 +0000
+--- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-22 18:37:26.883402160 +0000
 +++ content/utility/on_device_model/on_device_model_sandbox_init.cc
-@@ -19,10 +19,16 @@
+@@ -19,10 +19,20 @@
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
 +#include <dlfcn.h>
  #include <errno.h>
 +#include <sys/stat.h>
++#if BUILDFLAG(IS_BSD)
++#include <sys/types.h>
++#else
 +#include <sys/sysmacros.h>
++#endif
  
 +#include "base/files/file_enumerator.h"
 +#include "base/strings/stringprintf.h"
@@ -23,7 +27,7 @@ $NetBSD$
  #if BUILDFLAG(IS_BSD)
  #include "sandbox/policy/sandbox.h"
  #else
-@@ -184,11 +190,27 @@ bool PreSandboxInit() {
+@@ -184,11 +194,27 @@ bool PreSandboxInit() {
          }
        }
      }
@@ -51,8 +55,18 @@ $NetBSD$
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  void AddSandboxLinuxOptions(sandbox::policy::SandboxLinux::Options& options) {
    // Make sure any necessary vendor-specific options are set.
-@@ -212,16 +234,33 @@ void AddSandboxLinuxOptions(sandbox::pol
+@@ -204,24 +230,43 @@ void AddSandboxLinuxOptions(sandbox::pol
+   // is only needed for the chroot layer.
+   options.check_for_open_directories = false;
+ 
++#if !BUILDFLAG(IS_BSD)
+   if (base::FeatureList::IsEnabled(
+           sandbox::policy::features::
+               kOnDeviceModelExecutionMultiThreadedSandbox)) {
+     // Allow threads during sandbox init. Seccomp-BPF will be applied via TSYNC.
+     options.allow_threads_during_sandbox_init = true;
    }
++#endif
  }
  
 -bool PreSandboxHook(sandbox::policy::SandboxLinux::Options options) {

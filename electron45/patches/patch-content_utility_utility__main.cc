@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- content/utility/utility_main.cc.orig	2026-12-19 17:11:03.387702360 +0000
+--- content/utility/utility_main.cc.orig	2026-12-22 18:37:26.883672314 +0000
 +++ content/utility/utility_main.cc
 @@ -306,9 +306,15 @@ int UtilityMain(MainFunctionParams param
      }

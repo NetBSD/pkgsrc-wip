@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/src/node_platform.cc.orig	2026-12-19 17:11:06.058575207 +0000
+--- third_party/electron_node/src/node_platform.cc.orig	2026-12-22 18:37:27.492547492 +0000
 +++ third_party/electron_node/src/node_platform.cc
 @@ -548,6 +548,12 @@ void NodePlatform::AddIsolateFinishedCal
  void NodePlatform::Shutdown() {

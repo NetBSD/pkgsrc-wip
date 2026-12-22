@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/src/node.cc.orig	2026-12-19 17:11:06.082282358 +0000
+--- third_party/electron_node/src/node.cc.orig	2026-12-22 18:37:27.517691974 +0000
 +++ third_party/electron_node/src/node.cc
 @@ -87,7 +87,7 @@
  

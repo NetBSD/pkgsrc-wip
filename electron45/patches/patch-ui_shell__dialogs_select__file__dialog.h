@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- ui/shell_dialogs/select_file_dialog.h.orig	2026-12-19 17:11:02.436664152 +0000
+--- ui/shell_dialogs/select_file_dialog.h.orig	2026-12-22 18:37:24.784278262 +0000
 +++ ui/shell_dialogs/select_file_dialog.h
 @@ -224,7 +224,7 @@ class SHELL_DIALOGS_EXPORT SelectFileDia
                    const GURL* caller = nullptr);

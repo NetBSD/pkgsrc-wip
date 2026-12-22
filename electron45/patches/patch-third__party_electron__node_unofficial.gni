@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/unofficial.gni.orig	2026-12-19 17:11:06.078299165 +0000
+--- third_party/electron_node/unofficial.gni.orig	2026-12-22 18:37:27.513346951 +0000
 +++ third_party/electron_node/unofficial.gni
 @@ -385,6 +385,30 @@ template("node_gn_build") {
      # so the browser js2c code-cache tool (v8_snapshot_toolchain) is keyed to

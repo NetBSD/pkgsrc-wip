@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- content/utility/on_device_model/on_device_model_sandbox_init.h.orig	2026-12-19 17:11:03.387638405 +0000
+--- content/utility/on_device_model/on_device_model_sandbox_init.h.orig	2026-12-22 18:37:26.883561429 +0000
 +++ content/utility/on_device_model/on_device_model_sandbox_init.h
 @@ -42,7 +42,11 @@ bool WasPreSandboxInitCalled();
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)

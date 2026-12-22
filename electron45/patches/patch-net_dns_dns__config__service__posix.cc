@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- net/dns/dns_config_service_posix.cc.orig	2026-12-19 17:11:02.206162063 +0000
+--- net/dns/dns_config_service_posix.cc.orig	2026-12-22 18:37:24.553793751 +0000
 +++ net/dns/dns_config_service_posix.cc
 @@ -147,6 +147,7 @@ class DnsConfigServicePosix::Watcher : p
  #endif

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- third_party/electron_node/tools/v8_gypfiles/v8.gyp.orig	2026-12-19 17:11:06.049679556 +0000
+--- third_party/electron_node/tools/v8_gypfiles/v8.gyp.orig	2026-12-22 18:37:27.483439825 +0000
 +++ third_party/electron_node/tools/v8_gypfiles/v8.gyp
 @@ -762,7 +762,7 @@
                }],
