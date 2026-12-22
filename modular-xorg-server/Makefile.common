@@ -42,6 +42,9 @@ DEPENDS+=	xkeyboard-config-[0-9]*:../../x11/xkeyboard-config
 CPPFLAGS+=		-D_OPENBSD_SOURCE	# for reallocarray(3)
 .endif
 
+CPPFLAGS.SunOS+=	-D_XOPEN_SOURCE=600 -D__EXTENSIONS__
+LDFLAGS.SunOS+=		-lsocket -lnsl
+
 MESON_ARGS+=		-Dfontrootdir=${PREFIX}/share/fonts/X11
 
 LEGACY_FONT_PATHS=
