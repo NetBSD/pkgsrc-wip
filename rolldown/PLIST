@@ -1,0 +1,2 @@
+@comment $NetBSD$
+lib/rolldown/rolldown-binding.${LOWER_OPSYS}-${NODE_ARCH}.node

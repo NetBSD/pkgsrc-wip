@@ -1,0 +1,5 @@
+Rolldown is a JavaScript/TypeScript bundler written in Rust, with a
+Rollup-compatible API.
+This package provides only the native Node-API binding of Rolldown, for
+use by packages which bundle the matching version of the rolldown npm
+module.  Upstream does not provide a prebuilt binding for NetBSD.

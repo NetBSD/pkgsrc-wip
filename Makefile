@@ -5312,6 +5312,7 @@ SUBDIR+=	rnp
 SUBDIR+=	roadfighter
 SUBDIR+=	rocksdb
 SUBDIR+=	rocq
+SUBDIR+=	rolldown
 SUBDIR+=	rolo
 SUBDIR+=	rom64
 SUBDIR+=	romblast
