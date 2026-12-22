@@ -1,9 +1,9 @@
 # $NetBSD$
 
-DISTNAME=	hax-0.7.0
+DISTNAME=	hax-0.8.0
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=OleksandrChekhovskyi/}
-GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	bartosz.kuzma@gmail.com
 HOMEPAGE=	https://github.com/OleksandrChekhovskyi/hax/
