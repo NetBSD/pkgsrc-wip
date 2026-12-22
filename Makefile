@@ -2884,6 +2884,7 @@ SUBDIR+=	orcania
 SUBDIR+=	org-caldav-git
 SUBDIR+=	orion
 SUBDIR+=	orocos-kdl
+SUBDIR+=	ortie
 SUBDIR+=	os108-desktop
 SUBDIR+=	oslc
 SUBDIR+=	osmo

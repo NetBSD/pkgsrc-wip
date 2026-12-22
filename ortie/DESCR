@@ -1,0 +1,19 @@
+CLI to manage OAuth tokens
+
+Features
+
+ - Every common grant: authorization code with PKCE, device code, client
+ credentials by secret or signed JWT
+ - Token lifecycle: refreshed when read or on demand, inspected without
+ printing it, revoked at the server
+ - Your own storage: tokens read and written through your commands, such as
+ pass or secret-tool
+ - Ready-made providers: Google, Microsoft and Fastmail accounts to paste from
+ https://github.com/pimalaya/ortie/blob/master/README.md
+ - Account check proving the token storage reads, the token is usable and every
+ endpoint answers
+ - REPL unlocking the secret store once per session, and MCP server never
+ handing a token to the agent
+ - JSON output of every command, described by ortie json-schema
+ - TLS via Rustls (rustls-ring default, rustls-aws) or Native TLS (native-tls),
+ client certificates included
