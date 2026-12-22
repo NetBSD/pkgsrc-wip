@@ -29,8 +29,6 @@ MAKE_ENV+=	OPENSSL_DIR=${BUILDLINK_PREFIX.openssl}
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/target/release/ortie ${DESTDIR}${PREFIX}/bin
 
-.include "cargo-depends.mk"
-
 .include "../../lang/rust/cargo.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
