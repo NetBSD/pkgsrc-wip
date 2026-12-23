@@ -298,6 +298,9 @@ ${PYSITELIB}/openai/lib/computer.pyo
 ${PYSITELIB}/openai/lib/decisions_tool_runner.py
 ${PYSITELIB}/openai/lib/decisions_tool_runner.pyc
 ${PYSITELIB}/openai/lib/decisions_tool_runner.pyo
+${PYSITELIB}/openai/lib/embedding_billing.py
+${PYSITELIB}/openai/lib/embedding_billing.pyc
+${PYSITELIB}/openai/lib/embedding_billing.pyo
 ${PYSITELIB}/openai/lib/live/README.md
 ${PYSITELIB}/openai/lib/live/__init__.py
 ${PYSITELIB}/openai/lib/live/__init__.pyc
@@ -1362,6 +1365,9 @@ ${PYSITELIB}/openai/types/admin/organization/projects/project_optional_service_t
 ${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit.py
 ${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit.pyc
 ${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit.pyo
+${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit_source.py
+${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit_source.pyc
+${PYSITELIB}/openai/types/admin/organization/projects/project_rate_limit_source.pyo
 ${PYSITELIB}/openai/types/admin/organization/projects/project_service_account.py
 ${PYSITELIB}/openai/types/admin/organization/projects/project_service_account.pyc
 ${PYSITELIB}/openai/types/admin/organization/projects/project_service_account.pyo

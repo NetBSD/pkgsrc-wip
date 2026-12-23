@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	openai-3.74.1
+DISTNAME=	openai-3.76.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=o/openai/}
