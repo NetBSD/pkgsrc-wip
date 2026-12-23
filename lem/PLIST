@@ -1,5 +1,6 @@
 @comment $NetBSD$
 bin/lem
+lib/lem/terminal.so
 share/lem/.github/FUNDING.yml
 share/lem/.github/workflows/build-terminal-shared-object.yml
 share/lem/.github/workflows/generate-document.yml
@@ -4021,7 +4022,6 @@ share/lem/extensions/terminal/lem-terminal.asd
 share/lem/extensions/terminal/terminal-mode.lisp
 share/lem/extensions/terminal/terminal.c
 share/lem/extensions/terminal/terminal.lisp
-share/lem/extensions/terminal/terminal.so
 share/lem/extensions/terraform-mode/example.tf
 share/lem/extensions/terraform-mode/indent.lisp
 share/lem/extensions/terraform-mode/lem-terraform-mode.asd

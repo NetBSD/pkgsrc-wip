@@ -246,5 +246,6 @@ Size (lem/xsubseq-20170830-git.tgz) = 4006 bytes
 BLAKE2s (lem/yason-20261129-git.tgz) = 054ef8f9a091210f5e795e216d598b036cc22985f0149ad92b41aade3c1a6e6e
 SHA512 (lem/yason-20261129-git.tgz) = fd924324c1da0b8edbeeb1b33efd132553ec70249d526f22e0a152fa7e1fc10a16e50a2ee08c99c8a108fd344c31618b6bd92fadf37b90d3f7a9f90a3faecdee
 Size (lem/yason-20261129-git.tgz) = 31666 bytes
+SHA1 (patch-extensions_terminal_ffi.lisp) = feeb695604595f685fae98520320b6c69ea81fc2
 SHA1 (patch-extensions_terminal_terminal.c) = 83e563118b1a71802693f5fd5eac18d7dd9477c2
 SHA1 (patch-scripts_build-ncurses.lisp) = 4e12c67d4a346d8a4731b75930944339f56b8d67

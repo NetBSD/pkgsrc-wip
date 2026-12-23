@@ -356,7 +356,7 @@ WRKSRC=	${WRKDIR}/${DISTNAME}
 LEM_DIR=	${PREFIX}/share/lem
 BUNDLE=		${WRKSRC}/.bundle-libs
 
-INSTALLATION_DIRS+=	bin share/lem
+INSTALLATION_DIRS+=	bin share/lem lib/lem
 
 DEPENDS+=	sbcl-[0-9]*:../../lang/sbcl
 DEPENDS+=	git-base-[0-9]*:../../devel/git-base
@@ -382,6 +382,13 @@ SUBST_STAGE.async=	pre-configure
 SUBST_MESSAGE.async=	Hard-code libasyncprocess path for pkgsrc
 SUBST_FILES.async=	.bundle-libs/software/async-process-${ASYNC_HASH}/src/async-process.lisp
 SUBST_SED.async=	-e 's,(:unix "libasyncprocess.so"),(:unix "${PREFIX}/lib/libasyncprocess.so"),'
+
+SUBST_CLASSES+=		terminal
+SUBST_STAGE.terminal=	pre-configure
+SUBST_MESSAGE.terminal=	Hard-code libterminal path for pkgsrc
+SUBST_FILES.terminal=	extensions/terminal/ffi.lisp
+SUBST_SED.terminal=	-e 's,(:unix "terminal.so"),(:unix "${PREFIX}/lib/lem/terminal.so"),'
+
 
 SUBST_CLASSES+=		setlocale
 SUBST_STAGE.setlocale=	pre-configure
@@ -445,9 +452,12 @@ do-build:
 		${LEM_DIR} ${LEM_DIR} ${LEM_DIR} > ${WRKDIR}/lem.sh
 
 do-install:
-	${RM} ${WRKSRC}/extensions/terminal/terminal.c.orig
+#	${RM} ${WRKSRC}/extensions/terminal/terminal.c.orig
+	${RM} ${WRKSRC}/extensions/terminal/ffi.lisp.orig
 	${RM} ${WRKSRC}/scripts/build-ncurses.lisp.orig
+	${INSTALL_LIB} ${WRKSRC}/extensions/terminal/terminal.so ${DESTDIR}${PREFIX}/lib/lem/terminal.so
 	cd ${WRKSRC} && pax -rw -pp . ${DESTDIR}${LEM_DIR}
+	${RM} ${DESTDIR}${LEM_DIR}/extensions/terminal/terminal.so
 	${CHMOD} -R go-w ${DESTDIR}${LEM_DIR}
 	${INSTALL_SCRIPT} ${WRKDIR}/lem.sh ${DESTDIR}${PREFIX}/bin/lem
 # 	install -m 644 scripts/install/lem.svg /usr/share/icons/hicolor/scalable/apps/
