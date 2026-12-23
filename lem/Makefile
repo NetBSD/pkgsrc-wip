@@ -1,39 +1,39 @@
 # $NetBSD$
 
-MICROS_HASH=	25177e04a946365397a0848a6545399860d310d0
-LEMMAILBOX_HASH=	12d629541da440fadf771b0225a051ae65fa342a
-ASYNC_HASH=	3b16b91d417530dac03559980fb5703206e20c55
-SBLINT_HASH=	1037296f604c3210ce073a53539d4ae95b0c2f8c
-ROVE_HASH=	cacea7331c10fe9d8398d104b2dfd579bf7ea353
-SDL2_HASH=	24dd7f238f99065b0ae35266b71cce7783e89fa7
-TTF_HASH=	f43344efe89cf9ce509e6ce4f7303ebb2ff14434
-IMAGE_HASH=	8734b0e24de9ca390c9f763d9d7cd501546d17d4
-JSON_HASH=	2af1e0fad429ee8c706b86c4a853248cdd1be933
+MICROS_HASH=			25177e04a946365397a0848a6545399860d310d0
+LEMMAILBOX_HASH=		12d629541da440fadf771b0225a051ae65fa342a
+ASYNC_HASH=			3b16b91d417530dac03559980fb5703206e20c55
+SBLINT_HASH=			1037296f604c3210ce073a53539d4ae95b0c2f8c
+ROVE_HASH=			cacea7331c10fe9d8398d104b2dfd579bf7ea353
+SDL2_HASH=			24dd7f238f99065b0ae35266b71cce7783e89fa7
+TTF_HASH=			f43344efe89cf9ce509e6ce4f7303ebb2ff14434
+IMAGE_HASH=			8734b0e24de9ca390c9f763d9d7cd501546d17d4
+JSON_HASH=			2af1e0fad429ee8c706b86c4a853248cdd1be933
 CFFI_DATE=			2026-11-29
 TRIVIAL_FEATURES_DATE=		2026-11-29
 ALEXANDRIA_DATE=		2026-11-29
 BABEL_DATE=			2026-01-01
 CL_CHARMS_DATE=			2026-01-01
-CL_SETLOCALE_DATE=			2020-12-20
-ITERATE_DATE=		2026-01-01
-ITERATE_HASH=		d27d7ff4
+CL_SETLOCALE_DATE=		2020-12-20
+ITERATE_DATE=			n2026-01-01
+ITERATE_HASH=			d27d7ff4
 CLOSER_MOP_DATE=		2026-11-29
-TRIVIA_DATE=		2026-01-01
-NAMESPACE_DATE=		2022-11-06
+TRIVIA_DATE=			2026-01-01
+NAMESPACE_DATE=			2022-11-06
 TRIVIAL_CLTL2_DATE=		2021-12-30
-TYPE_I_DATE=		2023-02-14
+TYPE_I_DATE=			2023-02-14
 INTROSPECT_ENV_DATE=		2024-10-12
 TRIVIAL_GRAY_STREAMS_DATE=	2026-11-29
 TRIVIAL_TYPES_DATE=		2012-04-07
 CL_PPCRE_DATE=			2025-06-22
-INQUISITOR_DATE=			2019-05-21
+INQUISITOR_DATE=		2019-05-21
 ANAPHORA_DATE=			2022-02-20
 BORDEAUX_THREADS_DATE=		2024-10-12
 BORDEAUX_THREADS_VERSION=	v0.9.4
 GLOBAL_VARS_DATE=		2026-11-29
 TRIVIAL_GARBAGE_DATE=		2026-11-29
 YASON_DATE=			2026-11-29
-LOG4CL_DATE=		2023-06-18
+LOG4CL_DATE=			2023-06-18
 SPLIT_SEQUENCE_DATE=		2021-05-31
 SPLIT_SEQUENCE_VERSION=		v2.0.1
 CL_STR_DATE=			2026-11-29
@@ -68,22 +68,22 @@ TWCS_DATE=			2026-01-01
 PARSE_NUMBER_DATE=		2024-10-12
 PARSE_NUMBER_VERSION=		v1.8
 CL_PKG_LOCKS_DATE=		2011-12-03
-DISSECT_DATE=		2026-11-29
-CHANL_DATE=		2025-06-22
-VOM_DATE=		2024-10-12
-TRIVIAL_TIMEOUT_DATE=	2023-10-21
-TRIVIAL_UTF_8_DATE=	2026-11-29
-MGL_PAX_DATE=		2026-11-29
+DISSECT_DATE=			2026-11-29
+CHANL_DATE=			2025-06-22
+VOM_DATE=			2024-10-12
+TRIVIAL_TIMEOUT_DATE=		2023-10-21
+TRIVIAL_UTF_8_DATE=		2026-11-29
+MGL_PAX_DATE=			2026-11-29
 SLIME_DATE=			2026-01-01
-SLIME_VERSION=		v2.32
+SLIME_VERSION=			v2.32
 BMD_DATE=			2026-11-29
-COLORIZE_DATE=		2025-06-22
+COLORIZE_DATE=			2025-06-22
 HTML_ENCODE_DATE=		2010-10-06
 HTML_ENCODE_VERSION=		1.2
 LISP_PREPROCESSOR_DATE=		2020-07-15
-TRIVIAL_WS_DATE=			2018-01-31
+TRIVIAL_WS_DATE=		2018-01-31
 HUNCHENSOCKET_DATE=		2025-06-22
-HUNCHENTOOT_DATE=		  2024-10-12
+HUNCHENTOOT_DATE=		2024-10-12
 HUNCHENTOOT_VERSION=		v1.3.1
 CL_FAD_DATE=			2026-11-29
 MD5_DATE=			2021-06-30
@@ -344,12 +344,12 @@ SITES.trivial-open-browser-${TRIVIAL_OPEN_BROWSER_DATE:S/-//g}-git.tgz= \
 SITES.uiop-${UIOP_VERSION}.tgz= \
 	http://beta.quicklisp.org/archive/uiop/${UIOP_DATE}/
 
-MAINTAINER=	INSERT_YOUR_MAIL_ADDRESS_HERE # or use pkgsrc-users@NetBSD.org
+MAINTAINER=	ktnb@NetBSD.org
 HOMEPAGE=	https://github.com/lem-project/lem/
-COMMENT=	TODO: Short description of the package
+COMMENT=	Editor/IDE well-tuned for Common Lisp
 LICENSE=	mit
 
-USE_TOOLS=	gmake
+USE_TOOLS=	pax
 
 WRKSRC=	${WRKDIR}/${DISTNAME}
 
@@ -366,6 +366,8 @@ CHECK_RELRO_SKIP+=	bin/lem
 # CL_SOURCE_REGISTRY sets lem to look in share/lem for sources
 CHECK_WRKREF_SKIP+=	share/lem/lem
 
+USE_CURSES=	wide
+
 MAKE_ENV+=	CL_SOURCE_REGISTRY=${WRKSRC}/:${BUNDLE}/software//
 MAKE_ENV+=	ASDF_OUTPUT_TRANSLATIONS=/:
 
@@ -373,13 +375,18 @@ SUBST_CLASSES+=		ncurses
 SUBST_STAGE.ncurses=	pre-configure
 SUBST_MESSAGE.ncurses=	Hard-code libncurses path for pkgsrc
 SUBST_FILES.ncurses=	.bundle-libs/software/cl-charms-${CL_CHARMS_DATE:S/-//g}-git/src/low-level/curses-bindings.lisp
-SUBST_SED.ncurses=		-e 's,(:unix (:or "libncursesw.so",(:unix (:or "${PREFIX}/lib/libncurses.so",g'
+SUBST_SED.ncurses=	-e 's,(:unix (:or "libncursesw.so",(:unix (:or "${PREFIX}/lib/libncurses.so",g'
 
 SUBST_CLASSES+=		async
 SUBST_STAGE.async=	pre-configure
 SUBST_MESSAGE.async=	Hard-code libasyncprocess path for pkgsrc
 SUBST_FILES.async=	.bundle-libs/software/async-process-${ASYNC_HASH}/src/async-process.lisp
-SUBST_SED.async=		-e 's,(:unix "libasyncprocess.so"),(:unix "${PREFIX}/lib/libasyncprocess.so"),'
+SUBST_SED.async=	-e 's,(:unix "libasyncprocess.so"),(:unix "${PREFIX}/lib/libasyncprocess.so"),'
+
+SUBST_CLASSES+=		setlocale
+SUBST_STAGE.setlocale=	pre-configure
+SUBST_FILES.setlocale=	.bundle-libs/software/cl-setlocale-${CL_SETLOCALE_DATE:S/-//g}-git/src/setlocale.lisp
+SUBST_SED.setlocale=	-e 's,"setlocale","__setlocale50",'
 
 REPLACE_INTERPRETER+=	clisp
 REPLACE.clisp.old=	.*/bin/env clisp
@@ -413,13 +420,12 @@ post-extract:
 	${RM} -rf ${BUNDLE}/software/async-process-${ASYNC_HASH}/static_old0001-819cbf6/
 	${RM} -rf ${WRKSRC}/extensions/terminal/lib
 
-
 pre-build:
 	mkdir -p ${WRKSRC}/.qlot/dists
 	for dir in ${BUNDLE}/software/* ; \
 	do \
 		[ "$$dir" = "${BUNDLE}/software" ] && continue ; \
-		base=$${dir##*/} ; \
+		base=$${dir##*/} && \
 		mv "$$dir" "${WRKSRC}/.qlot/dists/$${base%-*}" ; \
 	done
 
@@ -439,6 +445,8 @@ do-build:
 		${LEM_DIR} ${LEM_DIR} ${LEM_DIR} > ${WRKDIR}/lem.sh
 
 do-install:
+	${RM} ${WRKSRC}/extensions/terminal/terminal.c.orig
+	${RM} ${WRKSRC}/scripts/build-ncurses.lisp.orig
 	cd ${WRKSRC} && pax -rw -pp . ${DESTDIR}${LEM_DIR}
 	${CHMOD} -R go-w ${DESTDIR}${LEM_DIR}
 	${INSTALL_SCRIPT} ${WRKDIR}/lem.sh ${DESTDIR}${PREFIX}/bin/lem

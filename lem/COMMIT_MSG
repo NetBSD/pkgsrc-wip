@@ -1,0 +1,11 @@
+Lem is the editor/IDE well-tuned for Common Lisp.
+Lem supports other programming languages thanks to its built-in LSP
+client. You can choose between an Emacs and a Vim mode.
+
+Other Lem features include:
+- a project explorer tree view
+- project-aware commands
+- interactive grep and git interfaces
+- multiple cursors
+- tetris
+- and more...

@@ -1,5 +1,7 @@
 $NetBSD$
 
+NetBSD doesn't have pty.h
+
 --- extensions/terminal/terminal.c.orig	2026-12-20 02:42:24.945796676 +0000
 +++ extensions/terminal/terminal.c
 @@ -9,7 +9,7 @@

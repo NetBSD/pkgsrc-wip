@@ -4020,7 +4020,6 @@ share/lem/extensions/terminal/ffi.lisp
 share/lem/extensions/terminal/lem-terminal.asd
 share/lem/extensions/terminal/terminal-mode.lisp
 share/lem/extensions/terminal/terminal.c
-share/lem/extensions/terminal/terminal.c.orig
 share/lem/extensions/terminal/terminal.lisp
 share/lem/extensions/terminal/terminal.so
 share/lem/extensions/terraform-mode/example.tf
@@ -4160,7 +4159,6 @@ share/lem/screenshots/pdcurses.png
 share/lem/screenshots/sdl2.png
 share/lem/screenshots/terminal.png
 share/lem/scripts/build-ncurses.lisp
-share/lem/scripts/build-ncurses.lisp.orig
 share/lem/scripts/build-sdl2-ncurses.lisp
 share/lem/scripts/build-sdl2.lisp
 share/lem/scripts/build-server.lisp
