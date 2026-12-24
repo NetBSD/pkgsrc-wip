@@ -1,14 +1,14 @@
 $NetBSD$
 
-BLAKE2s (rust-1.100.1-x86_64-unknown-netbsd.tar.xz) = 92eaf17f33d48a290f630a3b3f93ff7a4bf35418d40049483b1a2d582f3083b7
-SHA512 (rust-1.100.1-x86_64-unknown-netbsd.tar.xz) = 1ea5eb9e40fbb5b6be42c553188353562f4df0a4f48ea4abe15629c86c213b4554d0d7fb8559cb5faad346b8ee8e20ba0826277f5fa07bf4111287bcbc3fbc01
-Size (rust-1.100.1-x86_64-unknown-netbsd.tar.xz) = 246344088 bytes
-BLAKE2s (rust-std-1.100.1-x86_64-unknown-netbsd.tar.xz) = 729a8cd63485bb845fec6044148c0a090fb39ca57a193397f7e79b59409b666e
-SHA512 (rust-std-1.100.1-x86_64-unknown-netbsd.tar.xz) = ca655a25778158d24bba27579eae281024977bd487d318a1a6b4697999515263481899d81c7a7dc8c5d8b303cf185ad991a2482be9607f9a9ec08db10b8f2216
-Size (rust-std-1.100.1-x86_64-unknown-netbsd.tar.xz) = 29360988 bytes
-BLAKE2s (rustc-beta-src.tar.xz) = a71b642bc60880fac076ebb38dfc1867ba1f93f10b9d9a250727e899fa48d41f
-SHA512 (rustc-beta-src.tar.xz) = c0d2e0186ce02eda17d3a524c9d320c73c33ed2677af41953cd4f0889f73f40604a4333b44c842ff7cb51f3e7569ed1f55e4276fa85e51d3b72874d62c6ee1a8
-Size (rustc-beta-src.tar.xz) = 275329428 bytes
+BLAKE2s (rust-1.101.0-x86_64-unknown-netbsd.tar.xz) = f0f7d967690b896eead72b15aa68bd88db17631108704c23a796ad617a3078a2
+SHA512 (rust-1.101.0-x86_64-unknown-netbsd.tar.xz) = b017bee0375ce95bf304a461c6dd7049f79ba97165b029e3990c6bc416c3ccd572104fa3b9715de86a0abd20f2f5b5f8102b4010738701cd94d41457300e6835
+Size (rust-1.101.0-x86_64-unknown-netbsd.tar.xz) = 245677488 bytes
+BLAKE2s (rust-std-1.101.0-x86_64-unknown-netbsd.tar.xz) = 3b2454e11ce087c23545433d9e8f57bb67327d1e2003e2ce0390d1920c9d0d32
+SHA512 (rust-std-1.101.0-x86_64-unknown-netbsd.tar.xz) = b9c30a806409ae37f47d33f484dd80131669a0e96792d8c212aa79e490fab58883923e94c44da4e5a6453b9f5708ae1bdce01dfee3dd0a93b0d917c4791958cd
+Size (rust-std-1.101.0-x86_64-unknown-netbsd.tar.xz) = 29885420 bytes
+BLAKE2s (rustc-beta-src.tar.xz) = d096e3b730ad681e8da25b7c9bc81eb907ca18453d9651d6f76d4eaf9cca5727
+SHA512 (rustc-beta-src.tar.xz) = 6104fe415864f082a549145b7af897b2cbbd065a4ed38947a46f605bb0c6cc9ad71af1637c402284baa3964f6fdb04337f25999eafcac9213f3eee5602b40e2f
+Size (rustc-beta-src.tar.xz) = 272992300 bytes
 SHA1 (patch-library_backtrace_src_symbolize_gimli.rs) = 9d5ef634c5a454e474ea5fee76da9bb768f5b3d9
 SHA1 (patch-library_backtrace_src_symbolize_gimli_elf.rs) = 8b18e1dbde59f3e8f20e93c7669618b2c7a13294
 SHA1 (patch-src_bootstrap_Cargo.toml) = 308602e469542dfd800c1ea10c1cdb393539a5a9
