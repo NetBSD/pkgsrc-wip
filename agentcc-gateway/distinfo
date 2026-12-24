@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (future-agi-1.68.0.tar.gz) = 4933d1a9a477f277190590e0d17c4d1fdf498152ebf0e159f1ec7165f3007750
-SHA512 (future-agi-1.68.0.tar.gz) = 8e86230e7a3127950179b1a6388cfa74c34cdee59775af84f7f7b99dca52447f133d911b4ef68d8fb579cb55880b65c870686a9731dcff0dc11283c62b6b6951
-Size (future-agi-1.68.0.tar.gz) = 166466573 bytes
+BLAKE2s (future-agi-1.68.1.tar.gz) = 917e06b088b45be36bc8772c753eb983fbfee6ee245f1c7470032623ffbd9760
+SHA512 (future-agi-1.68.1.tar.gz) = 2ae11912bc71c86abeba6dd9cca72f49b22dc8ff3b6d03914eadc0b4758bf8687ae9e8ca0408bed1cdfa03be27a6e9967de41c165a38d6e829b5faf3000a000b
+Size (future-agi-1.68.1.tar.gz) = 166466410 bytes
 BLAKE2s (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 03371e0ad30714eb81f3613e1d710ab1771554035bcf8b4cd97e7bc4f2d5eadb
 SHA512 (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = c1b9f572957bc4ed1ad0c61d22b7b5d6a4c863df2aaeb4cf914e304af21d949c9cfc53dc8eb67aacdf3dd56f339ee6f4a1f5fa464121d9db79b7b3febfb3251b
 Size (github.com_cespare_xxhash_v2_@v_v2.3.0.mod) = 45 bytes
