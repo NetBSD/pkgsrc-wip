@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (freetds-1.6.5.tar.bz2) = 474c86f1e346b5d6363868888a9d44858cf0e005497d6757931c240480bfa24f
-SHA512 (freetds-1.6.5.tar.bz2) = 8eb14cb65081d9aca550fa38a486def73fe5d824766f08460bf19ca68f89356b1f6a3a9bba0867ba91420e7d6aa63b3336b1afdc99421a5901ce0383efabdfef
-Size (freetds-1.6.5.tar.bz2) = 4135202 bytes
+BLAKE2s (freetds-1.6.6.tar.bz2) = df42b319a41c47244fa3ee50f8a5beb6e278f4ad84a3a2d50992656d114019c1
+SHA512 (freetds-1.6.6.tar.bz2) = 7ca76e3435ddf25f63a2920b72bf133f4b2dc5b61caa480c35a9114d5448b977783a2a5ec89815f49c97840fc0c4eb51c81d9b92b9bba8958c209c576c573085
+Size (freetds-1.6.6.tar.bz2) = 4180429 bytes
 SHA1 (patch-doc__Makefile_in) = 5bd412133f6d81a09a004adc463c3491f41a6cea
 SHA1 (patch-include_freetds_thread.h) = 3723f3a8aed8f2932ec382d8937a2a7a6b19d222
 SHA1 (patch-src_apps_Makefile.in) = 0826569571ff16473964f8651bbdeae27f496842
