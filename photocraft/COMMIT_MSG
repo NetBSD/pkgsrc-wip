@@ -1,6 +1,6 @@
-wip/photocraft: Update to 0.17.0
+wip/photocraft: Update to 0.24.6
 
-Fetch the git dependencies (craft-libs and storytold's egui, winit and
-winprint.rs forks) with GITHUB_SUBMODULES and turn them into path
-dependencies; keep their crates.io namesakes out of cargo-depends.mk.
-Move the NetBSD physical-memory patch to its new location in budget.rs.
+Git deps are replaced via per-revision Cargo directory sources (as in
+wip/lightcraft) instead of patching Cargo.toml; regenerate
+cargo-depends.mk.  Move the NetBSD physical-memory patch to its new
+location in crates/engine-core/src/memory.rs.

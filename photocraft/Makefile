@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	photocraft-0.17.0
+DISTNAME=	photocraft-0.24.6
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=storytold/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
@@ -12,14 +12,24 @@ LICENSE=	mit OR apache-2.0
 
 WRKSRC=		${WRKDIR}/${DISTNAME}
 
-# git+https dependencies from Cargo.lock.  Each repository is extracted
-# under ${WRKDIR}/git and patches/patch-Cargo.toml turns the git deps
-# into path deps; their crates.io namesakes stay out of cargo-depends.mk.
-GITHUB_SUBMODULES+=	storytold craft-libs 92d392cff132eaf53e13afff77f38b5c11b73aa0 ../git/craft-libs
-GITHUB_SUBMODULES+=	storytold egui 6d518fc799681571963842f95b55a6b68431b15a ../git/egui
-GITHUB_SUBMODULES+=	storytold winit a517b3846ee8457d84ee4975110bfda6797c44dc ../git/winit
-GITHUB_SUBMODULES+=	storytold winprint.rs 417ac3c4d14d3da5485a99c7d5ce8f05664ec312 ../git/winprint-417ac3c
-GITHUB_SUBMODULES+=	storytold winprint.rs 5f80b9baf6b58937c401656634e42d33f00ddf49 ../git/winprint-5f80b9b
+# git+https dependencies from Cargo.lock.  Some crates come from more
+# than one revision of the same repository (e.g. winprint.rs from two
+# commits), which neither [patch] nor "cargo vendor" can
+# express.  Each revision is extracted under ${WRKDIR}/git/<repo>-<rev>
+# and git-crate-sources replaces its Cargo source with a directory
+# source made of symlinks inside that checkout, so workspace inheritance
+# keeps working.  Cargo.toml and Cargo.lock stay untouched.
+# Update: list the git sources with
+#   grep -o 'git+https://github.com/storytold/[^#"]*' Cargo.lock | sort -u
+GIT_CRATES=	craft-libs		5645472602bd6021c93542c3706c83d58ee1795d
+GIT_CRATES+=	craft-ai-integrations	d94a3593adcff504eaaad9e5aee4c84fd2f07a72
+GIT_CRATES+=	egui.git		c4550042e06a4bb43b2c453464b21e247e295dff
+GIT_CRATES+=	winit.git		3fd7ae64762f82a73b78bd24f453f82c4291067d
+GIT_CRATES+=	winprint.rs		64e7afd4d1483512385012c340ecaaaf0f3beb7f
+GIT_CRATES+=	winprint.rs		96e4a323c54622a05e907c27cb90feb36fb380c7
+.for repo rev in ${GIT_CRATES}
+GITHUB_SUBMODULES+=	storytold ${repo:S/.git$//} ${rev} ../git/${repo:S/.git$//}-${rev}
+.endfor
 RUST_REQ=	1.95.0
 
 # Only the desktop app and the CLI; the default members also pull in xtask.
@@ -48,6 +58,28 @@ INSTALLATION_DIRS+=	bin \
 			share/metainfo \
 			share/mime/packages \
 			share/doc/photocraft
+
+post-extract: git-crate-sources
+.PHONY: git-crate-sources
+git-crate-sources: cargo-vendor-crates
+.for repo rev in ${GIT_CRATES}
+	${RUN} r=${WRKDIR}/git/${repo:S/.git$//}-${rev};			\
+	${MKDIR} $$r/.pkgsrc-crates;					\
+	${FIND} $$r -name Cargo.toml ! -path '*/.pkgsrc-crates/*' -print |	\
+	while read m; do						\
+		n=`${AWK} '/^\[package\]/ { p = 1; next } /^\[/ { p = 0 }	\
+		    p && /^name *=/ { gsub(/[" ]/, ""); sub("name=", "");	\
+		    print; exit }' $$m`;					\
+		[ -n "$$n" ] || continue;				\
+		[ ! -e $$r/.pkgsrc-crates/$$n ] || continue;		\
+		d=`${DIRNAME} $$m`;					\
+		${LN} -s $$d $$r/.pkgsrc-crates/$$n;			\
+		${ECHO} '{"files":{},"package":null}' > $$d/.cargo-checksum.json; \
+	done;								\
+	${PRINTF} '[source."git+https://github.com/storytold/%s?rev=%s"]\ngit = "https://github.com/storytold/%s"\nrev = "%s"\nreplace-with = "git-%s"\n[source.git-%s]\ndirectory = "%s"\n' \
+	    ${repo} ${rev} ${repo} ${rev} ${rev} ${rev} $$r/.pkgsrc-crates \
+	    >> ${WRKDIR}/.cargo/config.toml
+.endfor
 
 # Enable the wgpu Vulkan and GLES backends on NetBSD: wgpu and wgpu-core
 # gate them behind platform allowlists that omit it, which leaves no
