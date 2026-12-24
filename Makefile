@@ -251,6 +251,7 @@ SUBDIR+=	arphic-ukai-ttf
 SUBDIR+=	arphic-uming-ttf
 SUBDIR+=	artemis
 SUBDIR+=	arx-libertatis-git
+SUBDIR+=	asbru-cm
 SUBDIR+=	ascii2binary
 SUBDIR+=	asm-lsp
 SUBDIR+=	aspell-dictionaries
