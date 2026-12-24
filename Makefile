@@ -3049,6 +3049,7 @@ SUBDIR+=	p5-MongoDB
 SUBDIR+=	p5-MooseX-Iterator
 SUBDIR+=	p5-MooseX-Role-BuildInstanceOf
 SUBDIR+=	p5-NNTPClient
+SUBDIR+=	p5-Net-ARP
 SUBDIR+=	p5-Net-DBus-GLib
 SUBDIR+=	p5-Net-Delicious
 SUBDIR+=	p5-Net-IP-Match-Regexp
