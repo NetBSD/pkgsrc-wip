@@ -6,14 +6,15 @@ MASTER_SITES=	${MASTER_SITE_GITHUB:=asbru-cm/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	cp@NetBSD.org
-HOMEPAGE=	https://asbru-cm.net
+HOMEPAGE=	https://asbru-cm.net/
 COMMENT=	User interface for organizing remote terminal sessions
 LICENSE=	gnu-gpl-v3
 
 NO_BUILD=	yes
 USE_TOOLS+=	perl:run pax
 
-REPLACE_PERL+=	asbru-cm lib/asbru_conn utils/*.pl
+REPLACE_PERL+=		asbru-cm lib/asbru_conn utils/*.pl
+REPLACE_PYTHON+=	utils/asbru_from_superputty.py
 
 # Rewrite hardcoded Linux /usr/bin and /usr/share paths to ${PREFIX}
 SUBST_CLASSES+=		paths
@@ -26,6 +27,7 @@ SUBST_SED.paths=	-e 's,/usr/bin/asbru-cm,${PREFIX}/bin/asbru-cm,g'
 SUBST_SED.paths+=	-e 's,/usr/bin/xdg-open,${PREFIX}/bin/xdg-open,g'
 SUBST_SED.paths+=	-e 's,/usr/bin/xdg-desktop-menu,${PREFIX}/bin/xdg-desktop-menu,g'
 SUBST_SED.paths+=	-e 's,/usr/share/gnome-shell,${PREFIX}/share/gnome-shell,g'
+SUBST_SED.paths+=	-e 's,/bin/uname,uname,g'
 
 # Core GUI & VTE dependencies
 DEPENDS+=	p5-gtk3-[0-9]*:../../x11/p5-gtk3
@@ -70,5 +72,5 @@ do-install:
 
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"
-
