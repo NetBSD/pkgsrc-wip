@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	ntfy-2.28.0
+DISTNAME=	ntfy-2.39.0
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=binwiederhier/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
