@@ -5003,7 +5003,6 @@ SUBDIR+=	py-tokenizers
 SUBDIR+=	py-toleranceinterval
 SUBDIR+=	py-topkapi
 SUBDIR+=	py-toposort
-SUBDIR+=	py-torch
 SUBDIR+=	py-toro
 SUBDIR+=	py-toronado
 SUBDIR+=	py-toscawidgets
