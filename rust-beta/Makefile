@@ -61,6 +61,11 @@ REPLACE_BASH+=		${CB}/ci/run.sh
 REPLACE_PYTHON+=	${CB}/ci/ci-util.py
 REPLACE_PYTHON+=	${CB}/etc/update-api-list.py
 
+HB=			library/hashbrown/ci
+REPLACE_BASH+=		${HB}/miri.sh
+REPLACE_BASH+=		${HB}/tools.sh
+REPLACE_SH+=		${HB}/run.sh
+
 # This should allow us to perform "offline" builds (so cargo doesn't fetch
 # dependencies during the build stage) but this isn't hooked up yet.
 CONFIGURE_ARGS+=	--enable-vendor
