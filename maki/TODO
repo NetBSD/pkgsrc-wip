@@ -1,0 +1,11 @@
+error: unsupported platform
+   --> /tmp/wip/maki/work/vendor/wasmtime-48.0.12/src/runtime/vm/sys/unix/signals.rs:340:13
+    |
+340 |             compile_error!("unsupported platform");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: unsupported platform
+   --> /tmp/wip/maki/work/vendor/wasmtime-48.0.12/src/runtime/vm/sys/unix/signals.rs:428:13
+    |
+428 |             compile_error!("unsupported platform");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
