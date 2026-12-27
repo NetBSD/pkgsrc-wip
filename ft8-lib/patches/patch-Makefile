@@ -1,12 +1,26 @@
 $NetBSD$
 
-honor $DESTDIR
+Fix DESTDIR problem
 
---- Makefile.orig	2021-02-20 23:36:13.000000000 +0900
-+++ Makefile	2021-03-05 08:27:25.212358892 +0900
-@@ -23,4 +23,4 @@ clean:
- 	rm -f *.o ft8/*.o common/*.o fft/*.o $(TARGETS)
+--- Makefile.orig	2023-10-31 15:19:40.000000000 +0900
++++ Makefile	2026-12-28 00:03:43.633462440 +0900
+@@ -13,7 +13,7 @@ CPPFLAGS = -std=c11 -I.
+ 
+ CFLAGS   = -fsanitize=address -O3 -ggdb3
+ CPPFLAGS = -std=c11 -I.
+-LDFLAGS  = -fsanitize=address -lm
++LDFLAGS  = -fsanitize=address -lm -Wl,-z,relro
+ 
+ # Optionally, use Portaudio for live audio input
+ ifdef PORTAUDIO_PREFIX
+@@ -32,8 +32,8 @@ install:
+ 	@./test_ft8
+ 
  install:
- 	$(AR) rc libft8.a ft8/constants.o ft8/encode.o ft8/pack.o ft8/text.o common/wave.o 
+-	$(AR) rc libft8.a $(FT8_OBJ) $(COMMON_OBJ)
 -	install libft8.a /usr/lib/libft8.a
-+	${BSD_INSTALL} libft8.a ${DESTDIR}${PREFIX}/lib/libft8.a
++	$(AR) rc .build/libft8.a $(FT8_OBJ) $(COMMON_OBJ)
++	${BSD_INSTALL} .build/libft8.a ${DESTDIR}${PREFIX}/lib/libft8.a
+ 
+ gen_ft8: $(BUILD_DIR)/demo/gen_ft8.o $(FT8_OBJ) $(COMMON_OBJ) $(FFT_OBJ)
+ 	$(CC) $(LDFLAGS) -o $@ $^

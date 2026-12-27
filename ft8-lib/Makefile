@@ -1,9 +1,10 @@
 # $NetBSD$
 
-DISTNAME=	ft8_lib-0.1
+DISTNAME=	ft8_lib-2.0
 PKGNAME=	${DISTNAME:S/_/-/}
 CATEGORIES=	ham
 MASTER_SITES=	${MASTER_SITE_GITHUB:=kgoba/}
+GITHUB_PROJECT=	ft8_lib
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/kgoba/ft8_lib/

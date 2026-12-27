@@ -1,6 +1,6 @@
 $NetBSD$
 
-RMD160 (ft8_lib-0.1.tar.gz) = 8dde1dfaff470d8ee7bb1319e1e291d861927585
-SHA512 (ft8_lib-0.1.tar.gz) = 7e162b0bc76d67f5989b9468054a23ceabac7364c021d9cba3e0172f7ced8bb6615ec52e84f91e903aa53900d01efd632af84271a51cc3320e37298664089881
-Size (ft8_lib-0.1.tar.gz) = 20549128 bytes
-SHA1 (patch-Makefile) = 9ec0cd552fa43d702e24f0532de61ee65215a216
+BLAKE2s (ft8_lib-2.0.tar.gz) = 5fd5b4dcfab1a503b3fe16f34cfcfaf805cb74b8160daa9ed6fc2506a6d45ee2
+SHA512 (ft8_lib-2.0.tar.gz) = 53c81cca7755ddcf10743a59a4d225e6182d55e9064ce15fe7bdc124fd37f420259d2434e5d09ef0cf22a29281ba59bfb44af8fcfbf1b7feb3224ccc9e7b1302
+Size (ft8_lib-2.0.tar.gz) = 22505270 bytes
+SHA1 (patch-Makefile) = 0b1992e34506902cd95379b0c64265c90851000e
