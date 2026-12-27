@@ -10,8 +10,6 @@ HOMEPAGE=	https://registry.terraform.io/providers/jianyuan/porkbun
 COMMENT=	Terraform provider for Porkbun
 LICENSE=	mit
 
-#GO_BUILD_PATTERN=	.
-
 TERRAFORM_PROVIDER_BIN=		terraform-provider-porkbun
 TERRAFORM_PROVIDER_NAMESPACE=	jianyuan
 TERRAFORM_PROVIDER_TYPE=	porkbun
