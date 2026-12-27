@@ -66,7 +66,14 @@ $NetBSD$
  std::vector<std::string> GetNetworkContextsParentDirectories() {
    base::MemoryMappedFile::Region region;
    base::ScopedFD read_pipe_fd = base::FileDescriptorStore::GetInstance().TakeFD(
-@@ -307,7 +316,7 @@ int UtilityMain(MainFunctionParams param
+@@ -301,13 +310,13 @@ int UtilityMain(MainFunctionParams param
+   // so the broker process can be safely forked before driver warming spawns
+   // threads. Any threads spawned by `PreSandboxInit()` are then covered by
+   // Seccomp-BPF via TSYNC.
+-#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
++#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_BSD)
+   if (utility_sub_type == on_device_model::mojom::OnDeviceModelService::Name_) {
+     CHECK(on_device_model::PreSandboxInit());
    }
  #endif
  

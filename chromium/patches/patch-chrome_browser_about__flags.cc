@@ -263,6 +263,15 @@ $NetBSD$
      {"enable-user-navigation-capturing-pwa",
       flag_descriptions::kPwaNavigationCapturingName,
       flag_descriptions::kPwaNavigationCapturingDescription,
+@@ -10445,7 +10476,7 @@ const FeatureEntry kFeatureEntries[] = {
+      FEATURE_VALUE_TYPE(
+          net::features::kDeviceBoundSessionsIncludeAudienceClaim)},
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+     {"uno-phase-2-follow-up", flag_descriptions::kUnoPhase2FollowUpName,
+      flag_descriptions::kUnoPhase2FollowUpDescription, kOsDesktop,
+      FEATURE_VALUE_TYPE(syncer::kUnoPhase2FollowUp)},
 @@ -10773,7 +10804,7 @@ const FeatureEntry kFeatureEntries[] = {
           segmentation_platform::features::kSegmentationSurveyPage)},
  
@@ -479,3 +488,12 @@ $NetBSD$
      {"read-anything-send-feedback",
       flag_descriptions::kReadAnythingSendFeedbackName,
       flag_descriptions::kReadAnythingSendFeedbackDescription, kOsDesktop,
+@@ -14420,7 +14451,7 @@ const FeatureEntry kFeatureEntries[] = {
+      flag_descriptions::kChroMenuSearchDescription, kOsDesktop,
+      FEATURE_VALUE_TYPE(features::kChroMenuSearch)},
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+     {"middle-click-autoscroll", flag_descriptions::kMiddleClickAutoscrollName,
+      flag_descriptions::kMiddleClickAutoscrollDescription, kOsLinux,
+      FEATURE_VALUE_TYPE(blink::features::kMiddleClickAutoscroll)},

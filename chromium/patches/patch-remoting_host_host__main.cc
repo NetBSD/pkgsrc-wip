@@ -6,18 +6,16 @@ $NetBSD$
 
 --- remoting/host/host_main.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ remoting/host/host_main.cc
-@@ -43,8 +43,10 @@
+@@ -43,7 +43,7 @@
  #include <signal.h>
  #endif  // BUILDFLAG(IS_POSIX)
  
+-#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #if BUILDFLAG(IS_LINUX)
  #include <sys/prctl.h>
-+#endif
  #include <unistd.h>
  
- #include "base/files/file_util.h"
-@@ -88,13 +90,13 @@ int FileChooserMain();
+@@ -88,13 +88,13 @@ int FileChooserMain();
  int RdpDesktopSessionMain();
  int UrlForwarderConfiguratorMain();
  #endif  // BUILDFLAG(IS_WIN)
@@ -33,7 +31,7 @@ $NetBSD$
  // Creates `dir`, replacing any non-directory at that path, and sets its mode
  // to `mode`, deleting `dir` if that fails. Only does this in the daemon
  // process, which is always run as root, so a new `dir` is owned by root.
-@@ -225,7 +227,7 @@ MainRoutineFn SelectMainRoutine(const st
+@@ -225,7 +225,7 @@ MainRoutineFn SelectMainRoutine(const st
    } else if (process_type == kProcessTypeUrlForwarderConfigurator) {
      main_routine = &UrlForwarderConfiguratorMain;
  #endif  // BUILDFLAG(IS_WIN)
@@ -42,7 +40,16 @@ $NetBSD$
    } else if (process_type == kProcessTypeXSessionChooser) {
      main_routine = &XSessionChooserMain;
  #endif  // BUILDFLAG(IS_LINUX)
-@@ -362,7 +364,7 @@ int HostMain(int argc, char** argv) {
+@@ -324,7 +324,7 @@ int HostMain(int argc, char** argv) {
+     process_type = command_line->GetSwitchValueASCII(kProcessTypeSwitchName);
+   }
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   if (process_type == kProcessTypePeerConnection) {
+     // The peer connection process handles untrusted network traffic, and all
+     // peer connection processes run as the same user. Make this process
+@@ -362,7 +362,7 @@ int HostMain(int argc, char** argv) {
    }
  #endif  // !BUILDFLAG(IS_CHROMEOS)
  
@@ -51,7 +58,7 @@ $NetBSD$
    // Allow other users to list and read files and directories, but not write to
    // it.
    EnsureRootOwnedDirectory(GetVarLibDir(), 0755);
-@@ -377,7 +379,7 @@ int HostMain(int argc, char** argv) {
+@@ -377,7 +377,7 @@ int HostMain(int argc, char** argv) {
    // Note that we enable crash reporting only if the user has opted in to having
    // the crash reports uploaded.
    if (IsUsageStatsAllowed()) {

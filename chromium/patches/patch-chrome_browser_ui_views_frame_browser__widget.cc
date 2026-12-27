@@ -33,6 +33,15 @@ $NetBSD$
    params.startup_id =
        BrowserInitState::From(browser)->create_params().startup_id;
  #endif
+@@ -217,7 +217,7 @@ void BrowserWidget::InitBrowserWidget() 
+     }
+   }
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // Pre-select the Linux native theme before `Init()` so initial view
+   // attachment uses the final `NativeTheme`.
+   if (base::FeatureList::IsEnabled(
 @@ -228,7 +228,7 @@ void BrowserWidget::InitBrowserWidget() 
  
    Init(std::move(params));

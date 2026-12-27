@@ -87,6 +87,15 @@ $NetBSD$
  // Defines administrator-set availability of Chrome for Testing.
  inline constexpr char kChromeForTestingAllowed[] = "chrome_for_testing.allowed";
  #endif
+@@ -2298,7 +2298,7 @@ inline constexpr char kNotifyWhenAppsKee
+ // Set to true if background mode is enabled on this browser.
+ inline constexpr char kBackgroundModeEnabled[] = "background_mode.enabled";
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ // Set to true while the XDG Background portal has autostart enabled for the
+ // browser, so that a stale autostart entry can be removed on the next startup
+ // if there are no longer any background apps.
 @@ -2686,7 +2686,7 @@ inline constexpr char kScreenCaptureWith
  inline constexpr char kSandboxExternalProtocolBlocked[] =
      "profile.sandbox_external_protocol_blocked";

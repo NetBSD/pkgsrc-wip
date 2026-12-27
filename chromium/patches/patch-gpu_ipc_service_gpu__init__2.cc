@@ -6,6 +6,15 @@ $NetBSD$
 
 --- gpu/ipc/service/gpu_init_2.cc.orig	2026-12-16 21:20:33.000000000 +0000
 +++ gpu/ipc/service/gpu_init_2.cc
+@@ -39,7 +39,7 @@
+ #include "ui/gl/gpu_preference.h"
+ #include "ui/gl/init/gl_factory.h"
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ #include <unistd.h>
+ #endif
+ 
 @@ -744,7 +744,7 @@ void GpuInit2::ConfigureGpuSelection() {
  }
  

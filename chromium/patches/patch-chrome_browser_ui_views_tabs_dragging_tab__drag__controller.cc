@@ -78,3 +78,12 @@ $NetBSD$
      // Keeping maximized state breaks snap to Grid on Windows when dragging
      // tabs from maximized windows. TODO:(crbug.com/41321838) Explore doing this
      // for other desktop OS's. kMaximizedStateRetainedOnTabDrag in
+@@ -2845,7 +2845,7 @@ gfx::Size TabDragController::CalculateDr
+   }
+ 
+   if (source->GetWidget()->IsMaximized()) {
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+     // On Linux, window managers such as GNOME/Mutter auto-maximize newly mapped
+     // windows whose area exceeds 80% (MAX_UNMAXIMIZED_WINDOW_AREA) of the
+     // display's work area, and X11 may report the maximized work area as the

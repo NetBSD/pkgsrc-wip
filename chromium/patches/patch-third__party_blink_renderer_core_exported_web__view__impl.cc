@@ -33,6 +33,15 @@ $NetBSD$
  void UpdateUseOverlayScrollbar(bool use_overlay_scrollbar) {
    ui::NativeTheme::GetInstanceForWeb()->set_use_overlay_scrollbar(
        use_overlay_scrollbar);
+@@ -1997,7 +1997,7 @@ void WebView::ApplyWebPreferences(const 
+ 
+ #if BUILDFLAG(IS_WIN)
+   RuntimeEnabledFeatures::SetMiddleClickAutoscrollEnabled(true);
+-#elif BUILDFLAG(IS_LINUX)
++#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   if (base::FeatureList::IsEnabled(features::kMiddleClickAutoscroll)) {
+     RuntimeEnabledFeatures::SetMiddleClickAutoscrollEnabled(true);
+   }
 @@ -3781,7 +3781,7 @@ void WebViewImpl::UpdateFontRenderingFro
        gfx::FontRenderParams::SUBPIXEL_RENDERING_NONE);
    WebFontRenderStyle::SetSubpixelPositioning(

@@ -15,6 +15,24 @@ $NetBSD$
  #include <unistd.h>
  
  #include <memory>
+@@ -46,7 +46,7 @@
+ 
+ namespace remoting {
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ namespace {
+ 
+ // Restricts filesystem access of the peer connection process with Landlock.
+@@ -95,7 +95,7 @@ bool ApplyLandlockPolicy(int proc_fd) {
+ #endif  // BUILDFLAG(IS_LINUX)
+ 
+ int PeerConnectionProcessMain() {
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // SandboxBPF::StartSandbox() opens /proc (and crashes if that fails) unless
+   // it is given a file descriptor of /proc. The Landlock policy denies opening
+   // /proc, so open it first. The Seccomp-BPF sandbox closes it before
 @@ -152,7 +152,7 @@ int PeerConnectionProcessMain() {
      return kInitializationFailed;
    }
