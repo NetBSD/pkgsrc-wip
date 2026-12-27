@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	pimsync-v0.7.2
+DISTNAME=	pimsync-v0.7.4
 PKGNAME=	${DISTNAME:S,-v,-,}
 CATEGORIES=	time net
 # doesn't allow direct downloads
