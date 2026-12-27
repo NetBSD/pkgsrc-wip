@@ -1,4 +1,15 @@
-croc: Update to version 11.7.2
+croc: Update to version 11.7.5
 
 What's Changed
-fix: banner croc-update by @schollz in #1497
+fix: keepalive by @schollz in #1528
+fix: count folders correctly when --exclude is used by @PohpeDJH in #1529
+fix: count folders after filtering by @schollz in #1531
+fix: update reconnect test commands and correct CLI comments by @siraben in #1541
+chore: update deps by @schollz in #1532
+fix: preserve clientAuth when closing control conn before Tailcat attach by @751836594 in #1533
+fix: prevent tar size overflow and trailing-slash duplicate entries by @751836594 in #1537
+fix: prune expired admission entries during rejected join attempts by @751836594 in #1534
+fix: validate relay --port, --transfers, and --ports before starting listeners by @751836594 in #1539
+fix: filter invalid relay candidates from receive link config by @751836594 in #1538
+fix: socket by @schollz in #1542
+refactor: remove unused UseShortOptionHandling support by @751836594 in #1536
