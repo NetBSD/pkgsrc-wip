@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	utfcpp-4.1.1
+DISTNAME=	utfcpp-5.0.2
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=nemtrif/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}

@@ -1,7 +1,7 @@
 $NetBSD$
 
-BLAKE2s (utfcpp-4.1.1.tar.gz) = da996c44b4e0e00a6a00662131a1657b253909b151d2ec773aca333aedc37ffb
-SHA512 (utfcpp-4.1.1.tar.gz) = 72061902812b3f5b27afb32c513fc337db4149b8a6e51cbfe497109f88145751484093990bb1b20b4eec2b9f621406690030401b2a51c9368eb481f00225cd24
-Size (utfcpp-4.1.1.tar.gz) = 36846 bytes
+BLAKE2s (utfcpp-5.0.2.tar.gz) = 183f2aadc4603bac49822a305390174fcdf08830085e90366f8d6d7221a542ee
+SHA512 (utfcpp-5.0.2.tar.gz) = cf11c7da8061cb3fa80fd23523bfcf73c42f0e9d1c1dff208d3e24cf532939f0d84b6cbf985249ebb878c644322b8b2b8e3df4bce16d83873e5eafbee7e96b16
+Size (utfcpp-5.0.2.tar.gz) = 44703 bytes
 SHA1 (patch-CMakeLists.txt) = d09272e9f041fe822b2ce7291f3be091486f7ed2
 SHA1 (patch-utf8cppConfig.cmake.in) = 95907ef74ce111c87c19d44d44dc0b5c8e0896c3
