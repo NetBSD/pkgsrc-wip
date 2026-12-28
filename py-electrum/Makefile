@@ -3,6 +3,7 @@
 VERSION=	4.9.0
 DISTNAME=	electrum-${VERSION}
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+PKGREVISION=	1
 CATEGORIES=	finance python
 MASTER_SITES=	https://download.electrum.org/${VERSION}/
 
