@@ -1,7 +1,7 @@
 # $NetBSD$
 
-DISTNAME=	evi10.0-preview-0
-CATEGORIES=	local
+DISTNAME=	evi10.0-release
+CATEGORIES=	editors
 MASTER_SITES=	${MASTER_SITE_CODEBERG:=evi-editor/evi/archive/}
 
 MAINTAINER=	francois@varas-genestier.net
@@ -11,7 +11,7 @@ LICENSE=	gnu-gpl-v3
 
 FORTIFY_SUPPORTED=	no
 
-CONFIGURE_ARGS+=	--with-features=huge --enable-gui=no --with-x=no
+CONFIGURE_ARGS+=	--with-features=huge --enable-gui=no --with-x=no --disable-canberra --disable-libsodium
 CONFIGURE_ARGS+=	--enable-multibyte --enable-cscope
 CONFIGURE_ARGS+=	--with-compiledby=${MAINTAINER:Q}
 CONFIGURE_ARGS+=	--with-tlib=${BUILDLINK_LIBNAME.termcap}
