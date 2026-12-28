@@ -9,7 +9,7 @@ HOMEPAGE=	https://codeberg.org/librecast/librecast
 COMMENT=	C multicast library which aims to make working with multicast easier
 LICENSE=	gnu-gpl-v2 AND gnu-gpl-v3
 
-USE_LANGUAGES=		c
+USE_LANGUAGES=		c c++
 USE_TOOLS+=		gmake autoreconf autoconf automake aclocal
 GNU_CONFIGURE=		yes
 

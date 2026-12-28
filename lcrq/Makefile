@@ -9,7 +9,7 @@ HOMEPAGE=	https://codeberg.org/librecast/lcrq
 COMMENT=	RaptorQ, RLNC and BATS network coding library for Librecast
 LICENSE=	gnu-gpl-v2 AND gnu-gpl-v3
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c
 USE_TOOLS+=		gmake autoreconf autoconf automake aclocal
 GNU_CONFIGURE=		yes
 
