@@ -28,6 +28,9 @@ ${PYSITELIB}/graphify/analyze.pyo
 ${PYSITELIB}/graphify/benchmark.py
 ${PYSITELIB}/graphify/benchmark.pyc
 ${PYSITELIB}/graphify/benchmark.pyo
+${PYSITELIB}/graphify/bitemporal.py
+${PYSITELIB}/graphify/bitemporal.pyc
+${PYSITELIB}/graphify/bitemporal.pyo
 ${PYSITELIB}/graphify/build.py
 ${PYSITELIB}/graphify/build.pyc
 ${PYSITELIB}/graphify/build.pyo
@@ -107,6 +110,9 @@ ${PYSITELIB}/graphify/extractors/bash.pyo
 ${PYSITELIB}/graphify/extractors/blade.py
 ${PYSITELIB}/graphify/extractors/blade.pyc
 ${PYSITELIB}/graphify/extractors/blade.pyo
+${PYSITELIB}/graphify/extractors/blood.py
+${PYSITELIB}/graphify/extractors/blood.pyc
+${PYSITELIB}/graphify/extractors/blood.pyo
 ${PYSITELIB}/graphify/extractors/cobol.py
 ${PYSITELIB}/graphify/extractors/cobol.pyc
 ${PYSITELIB}/graphify/extractors/cobol.pyo
