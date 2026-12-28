@@ -1,0 +1,12 @@
+# $NetBSD$
+
+BUILDLINK_TREE+=	lcrq
+
+.if !defined(LCRQ_BUILDLINK3_MK)
+LCRQ_BUILDLINK3_MK:=
+
+BUILDLINK_API_DEPENDS.lcrq+=	lcrq>=0.5.0
+BUILDLINK_PKGSRCDIR.lcrq?=	../../wip/lcrq
+.endif	# LCRQ_BUILDLINK3_MK
+
+BUILDLINK_TREE+=	-lcrq

@@ -1,0 +1,5 @@
+Librecast is a C multicast library which aims to make
+working with multicast easier.
+Librecast extends IPv6 multicast to provide a multicast
+communication layer with support for encodings, encryption,
+file syncing, router topologies and overlay multicast.

@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (lcrq-0.5.0.tar.gz) = 4acc87178834bb1732d938085a1e823290a9d10f1b60dbc8211c4bf224608526
+SHA512 (lcrq-0.5.0.tar.gz) = 9423c1d60cf0ad9b169ee1cf02e5c8bf09dc3da2fec285b85b3360af0dadeb201b9f91ad5635e9bb704ff5f50071ec1bd8df75958374a2ce33de73bcc37640ca
+Size (lcrq-0.5.0.tar.gz) = 583204 bytes

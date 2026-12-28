@@ -1,0 +1,15 @@
+$NetBSD$
+
+Fix test to make it more compatiable
+
+--- configure.ac.orig	2026-12-28 12:17:27.370782293 +0000
++++ configure.ac
+@@ -44,7 +44,7 @@ AC_SUBST([HASH_TYPE], ["#define HASH_TYP
+ AC_SUBST([HASHSIZE], ["#define HASHSIZE BLAKE3_OUT_LEN"])
+ AC_SUBST([HASH_STATE], ["typedef blake3_hasher hash_state;"])
+ 
+-AS_IF([test "x$with_blake3" == xyes],
++AS_IF([test "x$with_blake3" = xyes],
+             AC_SEARCH_LIBS([blake3_hasher_init],[blake3],,AC_MSG_FAILURE(["--with-blake3 given but libblake3 not found"]))
+             AC_SUBST([INCBLAKE3], ["#include <blake3.h>"])
+ )
