@@ -18,8 +18,15 @@ CARGO_GITHUB_CRATES+=	tontinton syntect 01df275f6f25da670e5ba5b7128cb89d03795119
 
 INSTALLATION_DIRS+=	share/doc/maki
 
+# NetBSD PAX MPROTECT blocks switching memory from writable to executable
+# https://man.netbsd.org/mprotect.2, EACCES
+# This is used by wasmtime compiled code.
+# See https://github.com/bytecodealliance/wasmtime/blob/v48.0.12/crates/wasmtime/src/runtime/vm/sys/unix/mmap.rs
+NOT_PAX_MPROTECT_SAFE+=	bin/maki
+
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/README.md ${DESTDIR}${PREFIX}/share/doc/maki
+	${INSTALL_DATA} ${WRKSRC}/README.md \
+		${DESTDIR}${PREFIX}/share/doc/maki
 
 .include "cargo-depends.mk"
 

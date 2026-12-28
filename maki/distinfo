@@ -2679,3 +2679,4 @@ Size (zvariant_derive-5.15.1.crate) = 11028 bytes
 BLAKE2s (zvariant_utils-4.2.0.crate) = 29e05a16d2814fe4272ff7a84f428aa9095025fa1c7bad974d1a8f7895b7faec
 SHA512 (zvariant_utils-4.2.0.crate) = f13c788156483bb57c969e7c2519c66855edc50dd65543e1cb50a7126f6a0908779a4d60c96086968f3eb50a0d89b954ee4ca86872f2a2a8d48ea9237bf7fc9a
 Size (zvariant_utils-4.2.0.crate) = 25869 bytes
+SHA1 (patch-.._vendor_wasmtime-48.0.12_build.rs) = 11cc471738ab5307c105cc7efd6673c006d297d4
