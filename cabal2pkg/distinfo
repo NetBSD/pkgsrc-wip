@@ -1,5 +1,5 @@
 $NetBSD$
 
-BLAKE2s (cabal2pkg-0.1.2.tar.gz) = 8e7869fc617889f25a42179f9ca6d8472c47573e3e09bc549e2661ad5c2e38c5
-SHA512 (cabal2pkg-0.1.2.tar.gz) = 11db341e79bc7c73d7317b1d73f7d1abe3a13de67abdb89702e869c8597e0b9f141ce0da81399f9e4a69acdbf5e1d482d63952d0b63c1ff43671664fb8aa2794
-Size (cabal2pkg-0.1.2.tar.gz) = 99501 bytes
+BLAKE2s (cabal2pkg-0.1.2.1.tar.gz) = ae376580f6303b4998095dde2281f1511151aabbdbd1aec91c3cd295d1f451b9
+SHA512 (cabal2pkg-0.1.2.1.tar.gz) = 04be98f90e160070cd18b438d22e573407069c51b08abbf1e457b612858a0bff79da27e8f41d6bb807e13c50c2daa50f37ab4af86235b4cd5ffe4a7a31403bf4
+Size (cabal2pkg-0.1.2.1.tar.gz) = 100916 bytes

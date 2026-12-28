@@ -1,4 +1,4 @@
-pkgtools/cabal2pkg: import cabal2pkg-0.1.0.1
+pkgtools/cabal2pkg: import cabal2pkg-0.1.2.1
 
 cabal2pkg is a tool to automate importing Haskell packages to pkgsrc and
 updating existing Haskell packages in pkgsrc. cabal2pkg is similar
