@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- chrome/browser/headless/headless_mode_init.cc.orig	2026-12-22 18:37:26.765733677 +0000
+--- chrome/browser/headless/headless_mode_init.cc.orig	2026-12-29 16:56:40.942909156 +0000
 +++ chrome/browser/headless/headless_mode_init.cc
 @@ -25,6 +25,7 @@
  #include "content/public/common/content_switches.h"

@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/api/electron_api_web_contents.h.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/api/electron_api_web_contents.h.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/api/electron_api_web_contents.h
-@@ -855,7 +855,7 @@ class WebContents final : public Exclusi
+@@ -857,7 +857,7 @@ class WebContents final : public Exclusi
  #if defined(TOOLKIT_VIEWS) && !BUILDFLAG(IS_MAC)
    ui::ImageModel GetDevToolsWindowIcon() override;
  #endif

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/api/electron_api_web_contents.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/api/electron_api_web_contents.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/api/electron_api_web_contents.cc
 @@ -201,11 +201,11 @@
  #include "ui/base/cocoa/defaults_utils.h"
@@ -47,7 +47,7 @@ $NetBSD$
    // Update font settings.
    static const gfx::FontRenderParams params(
        gfx::GetFontRenderParams(gfx::FontRenderParamsQuery(), nullptr));
-@@ -3788,7 +3788,7 @@ void WebContents::ForcefullyCrashRendere
+@@ -3807,7 +3807,7 @@ void WebContents::ForcefullyCrashRendere
      rph->CrashHungProcess();
  #else
      // Try to generate a crash report for the hung process.
@@ -56,7 +56,7 @@ $NetBSD$
      CrashDumpHungChildProcess(rph->GetProcess().Handle());
  #endif
      rph->Shutdown(content::RESULT_CODE_HUNG);
-@@ -4512,7 +4512,7 @@ void WebContents::CopyImageAt(int x, int
+@@ -4531,7 +4531,7 @@ void WebContents::CopyImageAt(int x, int
  void WebContents::Focus() {
    // Focusing on WebContents does not automatically focus the window on macOS
    // and Linux, do it manually to match the behavior on Windows.
@@ -65,7 +65,7 @@ $NetBSD$
    if (owner_window())
      owner_window()->Focus(true);
  #endif
-@@ -5685,7 +5685,7 @@ ui::ImageModel WebContents::GetDevToolsW
+@@ -5709,7 +5709,7 @@ ui::ImageModel WebContents::GetDevToolsW
  }
  #endif
  

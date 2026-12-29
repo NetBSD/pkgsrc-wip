@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/api-utility-process.spec.ts.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/spec/api-utility-process.spec.ts.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/spec/api-utility-process.spec.ts
 @@ -703,7 +703,7 @@ describe('utilityProcess module', { retr
        expect(output).toContain(result);

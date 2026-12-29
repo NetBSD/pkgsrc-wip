@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/common/api/electron_api_shared_texture.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/common/api/electron_api_shared_texture.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/common/api/electron_api_shared_texture.cc
 @@ -34,7 +34,7 @@
  #include "third_party/blink/renderer/platform/graphics/gpu/shared_gpu_context.h"  // nogncheck

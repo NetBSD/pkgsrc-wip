@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/common/gin_converters/std_converter.h.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/common/gin_converters/std_converter.h.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/common/gin_converters/std_converter.h
 @@ -58,7 +58,7 @@ struct Converter<std::array<T, N>> {
    }

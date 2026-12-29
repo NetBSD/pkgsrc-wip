@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/ui/views/menu_bar.cc
 @@ -19,7 +19,7 @@
  #include "ui/views/background.h"

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/common/gin_converters/osr_converter.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/common/gin_converters/osr_converter.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/common/gin_converters/osr_converter.cc
 @@ -13,7 +13,7 @@
  

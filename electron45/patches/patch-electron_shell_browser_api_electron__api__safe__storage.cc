@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/api/electron_api_safe_storage.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/api/electron_api_safe_storage.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/api/electron_api_safe_storage.cc
 @@ -88,7 +88,7 @@ gin::ObjectTemplateBuilder SafeStorage::
        .SetMethod("decryptString", &SafeStorage::DecryptString)

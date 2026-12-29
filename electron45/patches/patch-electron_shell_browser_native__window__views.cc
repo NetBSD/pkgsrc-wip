@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/native_window_views.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/native_window_views.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/native_window_views.cc
 @@ -55,7 +55,7 @@
  #include "ui/views/window/non_client_view.h"

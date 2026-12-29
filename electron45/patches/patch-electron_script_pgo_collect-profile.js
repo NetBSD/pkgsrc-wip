@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/script/pgo/collect-profile.js.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/script/pgo/collect-profile.js.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/script/pgo/collect-profile.js
 @@ -74,7 +74,7 @@ function log(...args) {
  // network workload coverage degrades but collection still succeeds.

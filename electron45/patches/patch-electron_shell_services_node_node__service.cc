@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/services/node/node_service.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/services/node/node_service.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/services/node/node_service.cc
 @@ -27,7 +27,7 @@
  #include "shell/common/v8_util.h"

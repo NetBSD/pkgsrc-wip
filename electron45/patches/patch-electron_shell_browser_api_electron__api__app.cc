@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/api/electron_api_app.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/api/electron_api_app.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/api/electron_api_app.cc
 @@ -120,7 +120,7 @@
  #include "ui/base/resource/resource_bundle.h"

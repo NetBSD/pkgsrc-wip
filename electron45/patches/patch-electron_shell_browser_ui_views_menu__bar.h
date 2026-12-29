@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/ui/views/menu_bar.h.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/ui/views/menu_bar.h.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/ui/views/menu_bar.h
 @@ -82,7 +82,7 @@ class MenuBar : public views::Accessible
    View* FindAccelChild(char16_t key);

@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/electron_browser_main_parts_posix.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/electron_browser_main_parts_posix.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/electron_browser_main_parts_posix.cc
 @@ -189,6 +189,9 @@ void ElectronBrowserMainParts::InstallSh
    g_pipe_pid = getpid();

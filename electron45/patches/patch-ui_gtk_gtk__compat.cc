@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- ui/gtk/gtk_compat.cc.orig	2026-11-30 22:16:15.000000000 +0000
+--- ui/gtk/gtk_compat.cc.orig	2026-12-16 20:37:32.000000000 +0000
 +++ ui/gtk/gtk_compat.cc
 @@ -155,10 +155,18 @@ bool LoadGtkImpl(ui::LinuxUiBackend back
    // If GTK3 or GTK4 is somehow already loaded, then the preloaded library must

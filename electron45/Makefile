@@ -16,11 +16,11 @@ DISTFILES+=			${NODE_MODULES}
 DISTFILES+=			${DEFAULT_DISTFILES}
 
 # See ${WRKSRC}/electron/DEPS for versions
-CHROMIUM_VERSION=		156.0.8078.129
+CHROMIUM_VERSION=		156.0.8078.159
 AUDIOIO_VERSION=		154.0
 EB_DISTNAME=			${MAKE} -C ../../www/esbuild -V DISTNAME
 ESBUILD_VERSION=		${EB_DISTNAME:sh:C/^.*-//}
-NODE_VERSION=			24.23.0
+NODE_VERSION=			24.24.0
 TS_VERSION=			7.0.2
 NAN_VERSION=			675cefebca42410733da8a454c8d9391fcebfbc2
 SQUIRREL_VERSION=		fffea30e4a339a7f7d69a3391314b72548d209bd
@@ -314,6 +314,51 @@ PKG_CC=			clang
 PKG_CXX=		clang++
 
 UNLIMIT_RESOURCES=	datasize
+
+.if defined(ELECTRON_MAINTAINER)
+# Steps to generate node modules cache tarball for electron:
+# 0) Define ELECTRON_MAINTAINER variable
+# 1) Update electron version in electron.mk
+# 2) make clean
+# 3) make cache-tarball
+# 4) Copy/upload the node modules tarball from WRKDIR to distfiles/url
+# 5) make makesum
+# 6) make clean package
+
+.  if make(cache-tarball)
+DISTFILES=		${DEFAULT_DISTFILES}
+.  endif
+
+# For create yarn cache tarball
+USE_TOOLS+=		bsdtar mtree sed gzip
+
+.PHONY: cache-tarball
+cache-tarball: makesum
+	${MKDIR} ${WRKDIR}/electron-tmp/${ELECTRON}-node_modules-${ELECTRON_VER}
+	${TOOLS_PATH.bsdtar} -zxf ${DISTDIR}/${DISTNAME}.tar.gz \
+		--strip-components=1 -C ${WRKDIR}/electron-tmp
+	cd ${WRKDIR}/electron-tmp && ${SETENV} \
+		HOME=${WRKDIR}/.home XDG_CACHE_HOME=${WRKDIR}/.cache \
+		YARN_GLOBAL_FOLDER=${WRKDIR}/.home/.yarn-global \
+		YARN_CACHE_FOLDER=${WRKDIR}/electron-tmp/${ELECTRON}-node_modules-${ELECTRON_VER} \
+		YARN_ENABLE_GLOBAL_CACHE=false \
+		YARN_ENABLE_TELEMETRY=0 \
+		YARN_ENABLE_SCRIPTS=false \
+		yarn install --immutable --mode=skip-build
+	cd ${WRKDIR}/electron-tmp && ${SETENV} \
+		${TOOLS_PATH.mtree} -cbnSp "${ELECTRON}-node_modules-${ELECTRON_VER}" | \
+		${TOOLS_PATH.mtree} -C | ${SED} \
+		-e 's:time=[0-9.]*:time=61171200.000000000:' \
+		-e 's:\([gu]id\)=[0-9]*:\1=0:g' \
+		-e 's:mode=\([0-9]\)7[0-9][0-9]:mode=\1755:' \
+		-e 's:mode=\([0-9]\)6[0-9][0-9]:mode=\1644:' \
+		-e 's:flags=.*:flags=none:' \
+		-e "s:^\.:./${ELECTRON}-node_modules-${ELECTRON_VER}:" > \
+		"${ELECTRON}-node_modules-${ELECTRON_VER}.mtree"
+	cd ${WRKDIR}/electron-tmp && \
+		${TOOLS_PATH.bsdtar} -cf - "@${ELECTRON}-node_modules-${ELECTRON_VER}.mtree" | \
+		${TOOLS_PATH.gzip} -9n > ${WRKDIR}/${ELECTRON}-node_modules-${ELECTRON_VER}.tar.gz
+.endif
 
 post-extract:
 	# Make source tree

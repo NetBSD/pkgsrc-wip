@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/app/electron_main_delegate.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/app/electron_main_delegate.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/app/electron_main_delegate.cc
 @@ -65,7 +65,7 @@
  #include "chrome/child/v8_crashpad_support_win.h"

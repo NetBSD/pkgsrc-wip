@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/api-screen.spec.ts.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/spec/api-screen.spec.ts.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/spec/api-screen.spec.ts
 @@ -97,7 +97,7 @@ describe('screen module', { tags: ['seri
  

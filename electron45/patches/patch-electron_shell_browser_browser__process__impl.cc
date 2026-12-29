@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/browser/browser_process_impl.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/browser/browser_process_impl.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/browser/browser_process_impl.cc
 @@ -56,7 +56,7 @@
  #include "chrome/browser/printing/print_job_manager.h"

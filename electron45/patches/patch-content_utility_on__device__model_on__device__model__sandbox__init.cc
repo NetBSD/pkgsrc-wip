@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-22 18:37:26.883402160 +0000
+--- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-29 16:56:41.002554826 +0000
 +++ content/utility/on_device_model/on_device_model_sandbox_init.cc
 @@ -19,10 +19,20 @@
  #endif

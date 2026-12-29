@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/lib/browser/api/power-monitor.ts.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/lib/browser/api/power-monitor.ts.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/lib/browser/api/power-monitor.ts
 @@ -18,7 +18,7 @@ class PowerMonitor extends EventEmitter 
        pm = createPowerMonitor();

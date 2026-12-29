@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/spec/api-content-tracing.spec.ts.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/spec/api-content-tracing.spec.ts.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/spec/api-content-tracing.spec.ts
 @@ -156,7 +156,7 @@ const getTraceMetadata = (filePath: stri
    );

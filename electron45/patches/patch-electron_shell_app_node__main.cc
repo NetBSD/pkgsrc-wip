@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- electron/shell/app/node_main.cc.orig	2026-12-09 04:21:13.000000000 +0000
+--- electron/shell/app/node_main.cc.orig	2026-12-18 01:47:37.000000000 +0000
 +++ electron/shell/app/node_main.cc
-@@ -54,7 +54,7 @@
+@@ -55,7 +55,7 @@
  #include "shell/common/mac/codesign_util.h"
  #endif
  
@@ -15,7 +15,7 @@ $NetBSD$
  #include "components/crash/core/app/crashpad.h"  // nogncheck
  #include "shell/app/electron_crash_reporter_client.h"
  #include "shell/common/crash_keys.h"
-@@ -106,14 +106,14 @@ bool UnsetHijackableEnvs(base::Environme
+@@ -107,14 +107,14 @@ bool UnsetHijackableEnvs(base::Environme
  }
  #endif
  
@@ -32,7 +32,7 @@ $NetBSD$
    electron::crash_keys::GetCrashKeys(&keys);
  #endif
    return gin::ConvertToV8(isolate, keys);
-@@ -339,7 +339,7 @@ int NodeMain() {
+@@ -367,7 +367,7 @@ int NodeMain() {
        // Setup process.crashReporter in child node processes
        auto reporter = gin_helper::Dictionary::CreateEmpty(isolate);
        reporter.SetMethod<&GetParameters>("getParameters");

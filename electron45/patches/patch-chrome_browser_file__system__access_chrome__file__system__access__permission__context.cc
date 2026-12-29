@@ -4,9 +4,9 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc.orig	2026-12-22 18:37:26.911633074 +0000
+--- chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc.orig	2026-12-29 16:56:41.013393506 +0000
 +++ chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
-@@ -407,319 +407,10 @@ bool IsAllowedWslHomePath(const base::Fi
+@@ -408,319 +408,10 @@ bool IsAllowedWslHomePath(const base::Fi
  }
  #endif
  

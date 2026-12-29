@@ -4,7 +4,7 @@ $NetBSD$
 * Based on OpenBSD's chromium patches, 
   FreeBSD's electron patches, and pkgsrc's nodejs patches
 
---- content/browser/child_process_launcher_helper_linux.cc.orig	2026-12-22 18:37:24.725928661 +0000
+--- content/browser/child_process_launcher_helper_linux.cc.orig	2026-12-29 16:56:40.247764997 +0000
 +++ content/browser/child_process_launcher_helper_linux.cc
 @@ -74,7 +74,25 @@ bool ChildProcessLauncherHelper::BeforeL
        options->fds_to_remap.emplace_back(sandbox_fd, GetSandboxFD());
