@@ -7,7 +7,7 @@ cargo neither builds nor installs it.
 
 --- Cargo.toml.orig
 +++ Cargo.toml
-@@ -103,6 +103,7 @@
+@@ -119,6 +119,7 @@
  [[bin]]
  name = "test_api"
  path = "src/bin/test_api.rs"

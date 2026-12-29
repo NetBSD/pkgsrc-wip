@@ -1,23 +1,15 @@
 $NetBSD$
 
-Remove git source entries for vendored agentgrep and mermaid-rs-renderer
-dependencies so that Cargo treats them as local path dependencies.
+Remove the git source entry for the vendored agentgrep dependency so that
+Cargo treats it as a local path dependency.
 
---- Cargo.lock.orig	2026-12-03 11:57:55.586984637 +0000
+--- Cargo.lock.orig
 +++ Cargo.lock
-@@ -68,7 +68,6 @@ version = "0.2.0"
+@@ -68,7 +68,6 @@
  [[package]]
  name = "agentgrep"
  version = "0.2.0"
--source = "git+https://github.com/1jehuang/agentgrep.git?rev=ff7ba82913f4c3a1d69062767d7661de7de80e4b#ff7ba82913f4c3a1d69062767d7661de7de80e4b"
+-source = "git+https://github.com/1jehuang/agentgrep.git?rev=5148afeadb03b2642e2e86861b0450c32df801b7#5148afeadb03b2642e2e86861b0450c32df801b7"
  dependencies = [
   "clap",
   "globset",
-@@ -5561,7 +5560,6 @@ version = "0.3.1"
- [[package]]
- name = "mermaid-rs-renderer"
- version = "0.3.1"
--source = "git+https://github.com/1jehuang/mermaid-rs-renderer.git?tag=v0.3.1#2f993bd79a55235eb59a34d807852276ba25bea7"
- dependencies = [
-  "anyhow",
-  "clap",

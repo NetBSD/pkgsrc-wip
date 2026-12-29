@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	jcode-1.11.7
+DISTNAME=	jcode-1.12.0
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=1jehuang/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
@@ -40,9 +40,9 @@ MAKE_ENV+=	JCODE_BUILD_GIT_DIRTY=0
 MAKE_ENV+=	JCODE_BUILD_GIT_DATE=
 MAKE_ENV+=	JCODE_BUILD_CHANGELOG_RAW=
 
-DISTFILES=					${DEFAULT_DISTFILES} agentgrep-v0.2.0.tar.gz mermaid-rs-renderer-v0.3.1.tar.gz
-SITES.agentgrep-v0.2.0.tar.gz=			-${MASTER_SITE_GITHUB:=1jehuang/}agentgrep/archive/v0.2.0.tar.gz
-SITES.mermaid-rs-renderer-v0.3.1.tar.gz=	-${MASTER_SITE_GITHUB:=1jehuang/}mermaid-rs-renderer/archive/v0.3.1.tar.gz
+AGENTGREP_REV=	5148afeadb03b2642e2e86861b0450c32df801b7
+DISTFILES=					${DEFAULT_DISTFILES} agentgrep-${AGENTGREP_REV}.tar.gz
+SITES.agentgrep-${AGENTGREP_REV}.tar.gz=	-${MASTER_SITE_GITHUB:=1jehuang/}agentgrep/archive/${AGENTGREP_REV}.tar.gz
 
 .include "cargo-depends.mk"
 
@@ -51,17 +51,11 @@ SITES.mermaid-rs-renderer-v0.3.1.tar.gz=	-${MASTER_SITE_GITHUB:=1jehuang/}mermai
 post-extract:
 	${MKDIR} ${WRKDIR}/vendor/agentgrep-0.2.0
 	cd ${WRKDIR} && \
-		${TAR} -xzf ${_DISTDIR}/agentgrep-v0.2.0.tar.gz \
+		${TAR} -xzf ${_DISTDIR}/agentgrep-${AGENTGREP_REV}.tar.gz \
 		--strip-components=1 -C ${WRKDIR}/vendor/agentgrep-0.2.0
 	${RUN} cd ${WRKDIR}/vendor/agentgrep-0.2.0 && \
 		printf '{"package":null,"files":{}}' > .cargo-checksum.json
-	${MKDIR} ${WRKDIR}/vendor/mermaid-rs-renderer-0.3.1
-	cd ${WRKDIR} && \
-		${TAR} -xzf ${_DISTDIR}/mermaid-rs-renderer-v0.3.1.tar.gz \
-		--strip-components=1 -C ${WRKDIR}/vendor/mermaid-rs-renderer-0.3.1
-	${RUN} cd ${WRKDIR}/vendor/mermaid-rs-renderer-0.3.1 && \
-		printf '{"package":null,"files":{}}' > .cargo-checksum.json
-# rquickjs-sys 0.14.0 ships pre-generated bindings per target triple and has no
+# rquickjs-sys 0.15.0 ships pre-generated bindings per target triple and has no
 # NetBSD ones.  Without the `bindgen` feature its build.rs does not fall back to
 # generating them: it prints a cargo:warning and writes a stub that defines only
 # bindings_env!(), so every FFI item is missing and the crate fails to compile.
@@ -71,9 +65,9 @@ post-extract:
 # glibc bindings are correct on NetBSD; alias them to the matching NetBSD triples
 # rather than carry a patch per architecture.  Remove this once rquickjs ships
 # NetBSD bindings upstream.
-	${RUN} for f in ${WRKDIR}/vendor/rquickjs-sys-0.14.0/src/bindings/*-linux-gnu.rs; do \
+	${RUN} for f in ${WRKDIR}/vendor/rquickjs-sys-0.15.0/src/bindings/*-linux-gnu.rs; do \
 		target=`${BASENAME} "$$f" | ${SED} 's/-linux-gnu/-netbsd/'`; \
-		dest="${WRKDIR}/vendor/rquickjs-sys-0.14.0/src/bindings/$$target"; \
+		dest="${WRKDIR}/vendor/rquickjs-sys-0.15.0/src/bindings/$$target"; \
 		if [ ! -f "$$dest" ]; then \
 			${CP} "$$f" "$$dest"; \
 		fi; \
