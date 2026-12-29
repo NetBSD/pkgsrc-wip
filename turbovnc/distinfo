@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (turbovnc-3.3.3.tar.gz) = 925fccfb9877078c7f5140c3eaa863a22cfde6cf751dd0e2f6c0fe0d845be4dd
+SHA512 (turbovnc-3.3.3.tar.gz) = 6fab9f0e629489fed2cf28952d56191f9e3c7778b5934dbc54cc5c8be2453e723b060e122955ae9150614ca266c5f1cd9499cbb5912a222ad17c856ab249e333
+Size (turbovnc-3.3.3.tar.gz) = 5561269 bytes
