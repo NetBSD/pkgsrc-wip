@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (foochr/v0.5.2.tar.gz) = 926cfc933932d610f0ce75fc2d54ad56f948404d2235992e1a7d038125621ab4
+SHA512 (foochr/v0.5.2.tar.gz) = 56b326e895ef277f33f7b19baea77d976129ce0c938dab00766e43dca9cc6e44fcba727665bcf0c9e02037bbc38f628592ce21c1372e7af0ece36793acdb0412
+Size (foochr/v0.5.2.tar.gz) = 30093 bytes
