@@ -1,0 +1,10 @@
+@comment $NetBSD$
+bin/rcheckbook
+man/man1/rcheckbook-add.1
+man/man1/rcheckbook-export.1
+man/man1/rcheckbook-import.1
+man/man1/rcheckbook-list.1
+man/man1/rcheckbook-remove.1
+man/man1/rcheckbook-summary.1
+man/man1/rcheckbook-update.1
+man/man1/rcheckbook.1
