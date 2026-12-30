@@ -1,11 +1,11 @@
 # $NetBSD$
 
-DISTNAME=	ntfy-2.39.0
+DISTNAME=	ntfy-2.40.0
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=binwiederhier/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
 
-MAINTAINER=	tallirishllama@gmail.com
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/binwiederhier/ntfy/
 COMMENT=	Push notification service
 LICENSE=	apache-2.0
@@ -13,6 +13,7 @@ LICENSE=	apache-2.0
 WRKSRC=	${WRKDIR}/${DISTNAME}
 
 MAKE_ENV+=	"CGO_ENABLED=1"
+MAKE_ENV+=	"CGO_LDFLAGS=-lm"
 
 pre-build:
 	mkdir -p ${WRKSRC}/dist/ntfy_server ${WRKSRC}/server/docs ${WRKSRC}/server/site
