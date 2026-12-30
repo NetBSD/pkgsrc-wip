@@ -3,4 +3,4 @@ $NetBSD$
 BLAKE2s (ft8_lib-2.0.tar.gz) = 5fd5b4dcfab1a503b3fe16f34cfcfaf805cb74b8160daa9ed6fc2506a6d45ee2
 SHA512 (ft8_lib-2.0.tar.gz) = 53c81cca7755ddcf10743a59a4d225e6182d55e9064ce15fe7bdc124fd37f420259d2434e5d09ef0cf22a29281ba59bfb44af8fcfbf1b7feb3224ccc9e7b1302
 Size (ft8_lib-2.0.tar.gz) = 22505270 bytes
-SHA1 (patch-Makefile) = 0b1992e34506902cd95379b0c64265c90851000e
+SHA1 (patch-Makefile) = 2eb9b9d3d43e1c26df0345777558e195d30b2459

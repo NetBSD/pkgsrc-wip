@@ -9,7 +9,7 @@ Fix DESTDIR problem
  CFLAGS   = -fsanitize=address -O3 -ggdb3
  CPPFLAGS = -std=c11 -I.
 -LDFLAGS  = -fsanitize=address -lm
-+LDFLAGS  = -fsanitize=address -lm -Wl,-z,relro
++LDFLAGS  += -fsanitize=address -lm
  
  # Optionally, use Portaudio for live audio input
  ifdef PORTAUDIO_PREFIX
