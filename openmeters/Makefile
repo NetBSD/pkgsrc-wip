@@ -1,13 +1,13 @@
 # $NetBSD$
 
-DISTNAME=	openmeters-1.18.0
+DISTNAME=	openmeters-1.21.1
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_GITHUB:=httpsworldview/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
 
-MAINTAINER=	INSERT_YOUR_MAIL_ADDRESS_HERE # or use pkgsrc-users@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/httpsworldview/openmeters/
-COMMENT=	TODO: Short description of the package
+COMMENT=	Fast and professional audio metering/visualizing for Linux
 LICENSE=	gnu-gpl-v3
 
 # This package depends on a fork of the khronos-egl crate because it was not
