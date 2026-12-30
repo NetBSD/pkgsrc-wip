@@ -3,8 +3,8 @@
 # Upstream master; needs LLVM 23 (wip/llvm) while lang/zig follows lang/llvm.
 # When bumping GIT_REVISION, update ZIG_DEV to match `git describe --tags`
 # (0.17.0-<ZIG_DEV>-g<hash>) of that commit.
-ZIG_DEV=	2034
-GIT_REVISION=	ae71867f62aa0c2e560cb6480ab16098bd1eaa4d
+ZIG_DEV=	2073
+GIT_REVISION=	818f34e07a97758802c6955d58198e364910c067
 
 DISTNAME=	zig-git-0.18.0pre${ZIG_DEV}
 CATEGORIES=	lang
