@@ -1,4 +1,4 @@
-wip/photocraft: Update to 0.24.6
+wip/photocraft: Update to 0.25.0
 
 Git deps are replaced via per-revision Cargo directory sources (as in
 wip/lightcraft) instead of patching Cargo.toml; regenerate

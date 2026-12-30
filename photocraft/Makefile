@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	photocraft-0.24.6
+DISTNAME=	photocraft-0.25.0
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=storytold/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
@@ -21,12 +21,13 @@ WRKSRC=		${WRKDIR}/${DISTNAME}
 # keeps working.  Cargo.toml and Cargo.lock stay untouched.
 # Update: list the git sources with
 #   grep -o 'git+https://github.com/storytold/[^#"]*' Cargo.lock | sort -u
-GIT_CRATES=	craft-libs		5645472602bd6021c93542c3706c83d58ee1795d
+GIT_CRATES=	craft-libs		a7a019e1a4b923a2cd3d75f367214e3d56f92c6f
 GIT_CRATES+=	craft-ai-integrations	d94a3593adcff504eaaad9e5aee4c84fd2f07a72
-GIT_CRATES+=	egui.git		c4550042e06a4bb43b2c453464b21e247e295dff
-GIT_CRATES+=	winit.git		3fd7ae64762f82a73b78bd24f453f82c4291067d
-GIT_CRATES+=	winprint.rs		64e7afd4d1483512385012c340ecaaaf0f3beb7f
-GIT_CRATES+=	winprint.rs		96e4a323c54622a05e907c27cb90feb36fb380c7
+GIT_CRATES+=	egui.git		3825167ffcd80f99c1c72993f084d7cd86c50ba9
+GIT_CRATES+=	harfbuzz.git		cc507829e86aaddaefaf7087a6399dfe76204e77
+GIT_CRATES+=	wgpu			d8d7971acc8cf7b42f2f45c0bbea5b089b00274e
+GIT_CRATES+=	winit.git		60d49bec0ab21a0f085dd0f89587771d42fdeda4
+GIT_CRATES+=	winprint.rs		bedb1ab87a049abb64f3dd1c2f904138f97d2183
 .for repo rev in ${GIT_CRATES}
 GITHUB_SUBMODULES+=	storytold ${repo:S/.git$//} ${rev} ../git/${repo:S/.git$//}-${rev}
 .endfor
