@@ -101,6 +101,7 @@ SUBDIR+=	R-tuneR
 SUBDIR+=	R-urltools
 SUBDIR+=	R-wellknown
 SUBDIR+=	Radicale3
+SUBDIR+=	rcheckbook
 SUBDIR+=	ReZound
 SUBDIR+=	RigelEngine
 SUBDIR+=	SDL2_testgamecontroller
