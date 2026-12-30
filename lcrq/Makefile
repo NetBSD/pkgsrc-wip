@@ -1,8 +1,11 @@
 # $NetBSD$
-DISTNAME=	lcrq-0.5.0
-CATEGORIES=	devel
-MASTER_SITES=	-${MASTER_SITE_CODEBERG:=librecast/lcrq/archive/v${DISTNAME:S/^lcrq-//}.tar.gz}
-DISTFILES=	${DISTNAME}.tar.gz
+VERSION=		0.5.0
+DISTNAME=		lcrq-${VERSION}
+CATEGORIES=		devel
+MASTER_SITES=		${MASTER_SITE_CODEBERG:=librecast/}
+CODEBERG_PROJECT=	lcrq
+CODEBERG_TAG=		v${VERSION}
+DISTFILES=		${DISTNAME}.tar.gz
 
 MAINTAINER=	drixter@e-utp.net
 HOMEPAGE=	https://codeberg.org/librecast/lcrq

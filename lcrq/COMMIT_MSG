@@ -1,0 +1,23 @@
+lcrq: Add version 0.5.0
+
+## [0.5.0] - 2026-12-26
+
+See also [BATS Sparse Codes for Librecast](https://librecast.net/2026-09-28-lcrq-bats.html).
+
+### Added
+
+- Random Linear Network Coding (RLNC) API
+- Batched Sparse Codes (BATS) API
+- Galois Field addition and (online) multiplication (GF2, GF4, GF16, GF256)
+- tinymt32 PRNG from RFC 8682
+- LLM policy
+- make targets for release tarballs and signing
+
+### Changed
+
+- Updated Code of Conduct
+
+## Fixed
+
+- Makefile.in: reliably delete config.{log,status}
+- minor test bugfixes

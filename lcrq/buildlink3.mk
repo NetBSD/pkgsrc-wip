@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	lcrq
 LCRQ_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.lcrq+=	lcrq>=0.5.0
-BUILDLINK_PKGSRCDIR.lcrq?=	../../wip/lcrq
+BUILDLINK_PKGSRCDIR.lcrq?=	../../devel/lcrq
 .endif	# LCRQ_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-lcrq

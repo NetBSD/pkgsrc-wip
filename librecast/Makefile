@@ -1,8 +1,11 @@
 # $NetBSD$
-DISTNAME=	librecast-0.12.0
-CATEGORIES=	devel
-MASTER_SITES=	-${MASTER_SITE_CODEBERG:=librecast/librecast/archive/v${DISTNAME:S/^librecast-//}.tar.gz}
-DISTFILES=	${DISTNAME}.tar.gz
+VERSION=		0.12.0
+DISTNAME=		librecast-${VERSION}
+CATEGORIES=		devel
+MASTER_SITES=		${MASTER_SITE_CODEBERG:=librecast/}
+CODEBERG_PROJECT=	librecast
+CODEBERG_TAG=		v${VERSION}
+DISTFILES=		${DISTNAME}.tar.gz
 
 MAINTAINER=	drixter@e-utp.net
 HOMEPAGE=	https://codeberg.org/librecast/librecast
@@ -38,5 +41,5 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/*.7 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man7
 
-.include "../lcrq/buildlink3.mk"
+.include "../devel/lcrq/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

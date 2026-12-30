@@ -1,0 +1,50 @@
+librecast: Add version 0.12.0
+
+Librecast is a C multicast library which aims to make
+working with multicast easier.
+Librecast extends IPv6 multicast to provide a multicast
+communication layer with support for encodings, encryption,
+file syncing, router topologies and overlay multicast.
+
+## [0.12.0] - 2026-12-27
+
+### Added
+
+- Router API callbacks (onready, onstop, onlink, onrecv)
+- add sendmmsg(2) fallback implementation
+- libmld: add definitions of RFC 3542 API functions
+- improved header file annotations
+- missing man pages
+- test for IPv6 UDP fragmentation [Linux kernel bug](see https://lore.kernel.org/stable/aElivdUXqd1OqgMY@karahi.gladserv.com/#r)
+- `lc_ctx_timeout_get()`
+- `lc_ctx_timeout_set()`
+- `lc_socket_timeout_get()`
+- `lc_socket_timeout_set()`
+- Add AI/LLM Policy to CONTRIBUTING.md
+
+### Changed
+
+- Code of Conduct updated to Contributors Covenant v3
+- improvements to Router API
+- configure: change meaning of `--with-blake3` to use the installed (eg. distribution) provided libblake3
+- libs/blake3: update to version 1.8.9
+- `lc_sync(3)`: return information bytes
+- socket receive timeouts
+
+### Fixed
+
+- clean docs directory
+- port librecast to run on systems with musl libc
+- fix build and tests without liblcrq
+- fix build and tests without libmld
+- fix build without libsodium
+- fix reference counting for `lc_share_t` and `mdex_t`
+- fix regression when compiling against lcrq v0.0.1
+- `lc_sync(3)`: do not sync beyond end of data
+- various test bugfixes
+
+### Removed
+
+- autotools: remove generated files from repository
+- tsan test group
+
