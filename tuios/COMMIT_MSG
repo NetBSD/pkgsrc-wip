@@ -1,4 +1,4 @@
-tuios: update to version 0.13.3
+tuios: update to version 0.14.0
 
 TUIOS (Terminal UI Operating System) is a terminal multiplexer and
 window manager written in Go. It provides a vim-like modal interface
