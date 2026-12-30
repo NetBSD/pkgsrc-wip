@@ -2855,7 +2855,6 @@ SUBDIR+=	opensips
 SUBDIR+=	openssl
 SUBDIR+=	openssl110
 SUBDIR+=	opensurge
-SUBDIR+=	opentmux
 SUBDIR+=	opentomb
 SUBDIR+=	opentracker-cvs
 SUBDIR+=	openttd
