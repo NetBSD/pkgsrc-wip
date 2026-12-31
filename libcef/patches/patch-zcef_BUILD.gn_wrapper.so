@@ -1,6 +1,6 @@
 --- cef/BUILD.gn
 +++ cef/BUILD.gn
-@@ -1284,6 +1284,50 @@
+@@ -1284,6 +1284,58 @@
    use_libcxx_modules = false
  }
  
@@ -43,7 +43,15 @@
 +  configs += [ ":libcef_dll_wrapper_config" ]
 +  public_configs = [ ":libcef_dll_wrapper_config" ]
 +
-+  deps = [ ":cef_make_headers", ":libcef" ]
++  deps = [
++    ":cef_make_headers",
++    ":libcef",
++    # Rust rlib members pulled into the wrapper (gimli, addr2line, object)
++    # reference the Rust allocator shims (__rust_alloc & co). Those symbols
++    # are hidden inside libcef.so, so they cannot be resolved from it at
++    # runtime; link the allocator rlib into the wrapper itself.
++    "//build/rust/allocator:allocator",
++  ]
 +
 +  use_libcxx_modules = false
 +}

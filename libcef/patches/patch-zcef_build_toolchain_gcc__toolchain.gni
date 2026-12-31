@@ -1,0 +1,21 @@
+$NetBSD$
+
+CEF reconciling patch: NetBSD solink --start-group/--end-group link group for Rust rlibs (applied after the base gcc_toolchain.gni patch).
+
+--- build/toolchain/gcc_toolchain.gni.orig
++++ build/toolchain/gcc_toolchain.gni
+@@ -469,6 +469,14 @@
+       }
+       link_command += "@\"$rspfile\" {{rlibs}}"
+ 
++      # Redefine link_command on NetBSD: the system linker is single-pass and
++      # the Rust rlibs are alpha-sorted (not dependency-ordered), so all
++      # archives must be wrapped in one link group or their symbols remain
++      # undefined in the shared object. Mirrors the executable link rule below.
++      if (is_netbsd) {
++        link_command = "$ld -shared $soname_flag -Wl,--start-group {{ldflags}}${extra_ldflags} -o \"$main_so_file\" @\"$rspfile\" {{rlibs}} -Wl,--end-group"
++      }
++
+       # Generate a map file to be used for binary size analysis.
+       # Map file adds ~10% to the link time on a z620.
+       # With target_os="android", libchrome.so.map.gz is ~20MB.

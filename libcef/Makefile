@@ -415,12 +415,24 @@ do-build: do-cargo-build
 
 BUILDDIR=		${WRKSRC}/out/${BUILDTYPE}
 INSTALLATION_DIRS+=	lib/cef
+INSTALLATION_DIRS+=	lib/cef/locales
 INSTALLATION_DIRS+=	include/cef
 INSTALLATION_DIRS+=	share/doc/${PKGNAME}
 
 do-install:
 	${INSTALL_LIB} ${BUILDDIR}/libcef.so ${DESTDIR}${PREFIX}/lib/cef
 	${INSTALL_LIB} ${BUILDDIR}/libcef_dll_wrapper_so.so ${DESTDIR}${PREFIX}/lib/cef
+	# CEF runtime resources.  CEF resolves resources.pak, the percent paks,
+	# the locale paks and the v8 context snapshot from base::DIR_ASSETS,
+	# which resource_util::OverrideAssetPath() pins to the directory holding
+	# libcef.so (enabled on NetBSD by
+	# patch-zcef_cef_libcef_common_chrome_chrome__main__delegate__cef.cc).
+	# All of them are built as dependencies of //cef:libcef.
+	${INSTALL_DATA} ${BUILDDIR}/resources.pak ${DESTDIR}${PREFIX}/lib/cef
+	${INSTALL_DATA} ${BUILDDIR}/chrome_100_percent.pak ${DESTDIR}${PREFIX}/lib/cef
+	${INSTALL_DATA} ${BUILDDIR}/chrome_200_percent.pak ${DESTDIR}${PREFIX}/lib/cef
+	${INSTALL_DATA} ${BUILDDIR}/v8_context_snapshot.bin ${DESTDIR}${PREFIX}/lib/cef
+	${INSTALL_DATA} ${BUILDDIR}/locales/*.pak ${DESTDIR}${PREFIX}/lib/cef/locales
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/include/cef
 	cd ${WRKSRC}/cef/include && \
 		${FIND} . -type f -name '*.h' -print | pax -rw -pmp ${DESTDIR}${PREFIX}/include/cef

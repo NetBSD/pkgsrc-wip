@@ -1,0 +1,26 @@
+$NetBSD$
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- services/device/usb/BUILD.gn.orig
++++ services/device/usb/BUILD.gn
+@@ -120,7 +120,7 @@
+     ]
+   }
+ 
+-  if (is_linux || is_chromeos) {
++  if ((is_linux || is_chromeos) && !is_bsd) {
+     sources += [
+       "usb_device_linux.cc",
+       "usb_device_linux.h",
+@@ -128,7 +128,7 @@
+   }
+ 
+   if (use_udev) {
+-    if (is_linux || is_chromeos) {
++    if ((is_linux || is_chromeos) && !is_bsd) {
+       sources += [
+         "usb_service_linux.cc",
+         "usb_service_linux.h",
