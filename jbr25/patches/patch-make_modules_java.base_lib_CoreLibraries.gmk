@@ -1,0 +1,15 @@
+$NetBSD$
+
+Add LIBS_bsd entry for libjli following the battleblow jdk25u fork
+(pthread on *BSD).
+
+--- make/modules/java.base/lib/CoreLibraries.gmk.orig
++++ make/modules/java.base/lib/CoreLibraries.gmk
+@@ -191,6 +191,7 @@
+     DISABLED_WARNINGS_clang_java_md_macosx.m := unused-variable, \
+     LIBS_unix := $(LIBZ_LIBS), \
+     LIBS_linux := $(LIBDL) $(LIBPTHREAD), \
++    LIBS_bsd := $(LIBPTHREAD), \
+     LIBS_macosx := \
+         -framework ApplicationServices \
+         -framework Cocoa \

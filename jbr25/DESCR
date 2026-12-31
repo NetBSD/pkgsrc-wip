@@ -1,0 +1,7 @@
+JetBrains Runtime (JBR) 25 is a runtime based on OpenJDK 25, built by
+JetBrains for use in JetBrains IDEs such as IntelliJ IDEA.
+
+This package provides JBR 25 for NetBSD; it is the bundled runtime
+expected by IntelliJ IDEA (intellij-ce-git).  It carries the BSD/NetBSD
+port of the java.base and hotspot platform layers (kqueue, PaX MPROTECT
+exemption, libjvm version script) so the IDE's JVM runs on NetBSD.

@@ -1,0 +1,15 @@
+$NetBSD$
+
+Add LIBS_bsd entry for libdt_socket (-lpthread) following the battleblow
+jdk25u fork.
+
+--- make/modules/jdk.jdwp.agent/Lib.gmk.orig
++++ make/modules/jdk.jdwp.agent/Lib.gmk
+@@ -39,6 +39,7 @@
+         include \
+         libjdwp/export, \
+     LIBS_linux := $(LIBPTHREAD), \
++    LIBS_bsd := $(LIBPTHREAD), \
+     LIBS_windows := iphlpapi.lib ws2_32.lib, \
+ ))
+ 

@@ -1,0 +1,17 @@
+$NetBSD$
+
+On NetBSD <sys/socket.h> does not pull in <netinet/in.h>, so
+struct sockaddr_in/sockaddr_in6 in SOCKETADDRESS were incomplete
+types (Inet4Address.c failed to compile). Same one-line fix as
+jdk25u (lang/openjdk25).
+
+--- src/java.base/unix/native/libnet/net_util_md.h.orig
++++ src/java.base/unix/native/libnet/net_util_md.h
+@@ -29,6 +29,7 @@
+ #include <netdb.h>
+ #include <poll.h>
+ #include <sys/socket.h>
++#include <netinet/in.h>
+ 
+ /************************************************************************
+  * Macros and constants

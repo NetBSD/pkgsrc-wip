@@ -1,0 +1,15 @@
+$NetBSD$
+
+Route jdk.net PlatformSocketOptions to jdk.net.BsdSocketOptions on *BSD
+(jdk25u), matching the new OperatingSystem.Family.BSD constant.
+
+--- src/jdk.net/share/classes/jdk/net/ExtendedSocketOptions.java.orig
++++ src/jdk.net/share/classes/jdk/net/ExtendedSocketOptions.java
+@@ -406,6 +406,7 @@
+                 case MACOS -> newInstance("jdk.net.MacOSXSocketOptions");
+                 case WINDOWS -> newInstance("jdk.net.WindowsSocketOptions");
+                 case AIX -> newInstance("jdk.net.AIXSocketOptions");
++                case BSD -> newInstance("jdk.net.BsdSocketOptions");
+                 default -> new PlatformSocketOptions();
+             };
+         }

@@ -1,0 +1,34 @@
+$NetBSD$
+
+Add the BSD family constant and isBsd() to jdk.internal.util.OperatingSystem
+(jdk25u).  Without Family.BSD, Family.valueOf("BSD") from
+PlatformProps.CURRENT_OS_STRING throws ExceptionInInitializerError on *BSD.
+
+--- src/java.base/share/classes/jdk/internal/util/OperatingSystem.java.orig
++++ src/java.base/share/classes/jdk/internal/util/OperatingSystem.java
+@@ -81,6 +81,10 @@
+      * The AIX Operating system.
+      */
+     AIX,
++    /**
++     * The BSD Operating system.
++     */
++    BSD,
+     ;
+ 
+     // The current OperatingSystem
+@@ -119,6 +123,14 @@
+     }
+ 
+     /**
++     * {@return {@code true} if built for a BSD based operating system}
++     */
++    @ForceInline
++    public static boolean isBsd() {
++        return PlatformProps.TARGET_OS_IS_BSD;
++    }
++
++    /**
+      * {@return the current operating system}
+      */
+     public static OperatingSystem current() {

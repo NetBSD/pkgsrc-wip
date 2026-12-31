@@ -1,0 +1,30 @@
+$NetBSD$
+
+Gate the libsctp build behind SCTP_SUPPORTED (linux and bsd.freebsd only), so NetBSD does not try to build it; add LIBS_bsd for FreeBSD (jdk25u).
+
+--- make/modules/jdk.sctp/Lib.gmk.orig	2025-08-12 20:15:36.000000000 +0300
++++ make/modules/jdk.sctp/Lib.gmk	2026-07-24 20:22:09.000000000 +0300
+@@ -27,7 +27,15 @@
+ 
+ include LibCommon.gmk
+ 
++SCTP_SUPPORTED=
+ ifeq ($(call isTargetOs, linux), true)
++  SCTP_SUPPORTED=true
++endif
++ifeq ($(OPENJDK_TARGET_OS_ENV), bsd.freebsd)
++  SCTP_SUPPORTED=true
++endif
++
++ifeq ($(SCTP_SUPPORTED), true)
+   ##############################################################################
+   ## Build libsctp
+   ##############################################################################
+@@ -42,6 +50,7 @@
+           java.base:libnio/ch, \
+       JDK_LIBS := java.base:libjava java.base:libnet, \
+       LIBS_linux := $(LIBDL) $(LIBPTHREAD), \
++      LIBS_bsd := $(LIBDL) $(LIBPTHREAD), \
+   ))
+ 
+   TARGETS += $(BUILD_LIBSCTP)

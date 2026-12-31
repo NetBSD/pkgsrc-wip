@@ -1,0 +1,15 @@
+$NetBSD$
+
+Add LIBS_bsd entry for libsplashscreen (X11 libraries) following the
+battleblow jdk25u fork.
+
+--- make/modules/java.desktop/lib/ClientLibraries.gmk.orig	2026-12-22 08:37:35.731078134 +0300
++++ make/modules/java.desktop/lib/ClientLibraries.gmk	2026-12-22 08:37:35.734610534 +0300
+@@ -275,6 +275,7 @@
+       LIBS := $(LIBSPLASHSCREEN_LIBS) $(ICONV_LIBS), \
+       LIBS_unix := $(LIBM) $(LIBPTHREAD), \
+       LIBS_linux := $(LIBDL) $(X_LIBS) -lX11 -lXext, \
++      LIBS_bsd := $(X_LIBS) -lX11 -lXext, \
+       LIBS_macosx := \
+           -framework ApplicationServices \
+           -framework Cocoa \

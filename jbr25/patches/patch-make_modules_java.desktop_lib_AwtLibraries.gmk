@@ -1,0 +1,52 @@
+$NetBSD$
+
+Exclude awt_Font.c/CUPSfuncs.c/fontpath.c/X11Color.c from libawt on bsd,
+matching the linux/macosx/aix treatment (and the battleblow jdk25u fork):
+these files need a CUPS link that the build system does not provide on
+*BSD, and CUPS printing is unavailable there anyway.  The Linux-only
+screencast_pipewire.c/screencast_portal.c are excluded the same way (on
+linux they are built into libawt_xawt, not libawt).  Also add the LIBS_bsd
+entries for libawt_headless (-lm) and libawt_xawt (-lpthread), following
+the battleblow jdk25u fork.
+
+Do not build libawt_wlawt (JBR 25.0.2's Wayland AWT peer) on bsd: it is
+Linux-only (pipewire/screencast, vulkan java2d; the battleblow port has
+no Wayland support), and the runtime never dlopens it unless
+awt.toolkit.name is set to WLToolkit (PlatformGraphicsInfo defaults to
+the X11 toolkit).
+
+--- make/modules/java.desktop/lib/AwtLibraries.gmk.orig	2026-12-22 09:09:00.123449493 +0300
++++ make/modules/java.desktop/lib/AwtLibraries.gmk	2026-12-22 09:09:00.126970479 +0300
+@@ -65,7 +65,7 @@
+   LIBAWT_EXCLUDE_FILES += dbus_interface.c dbus_interface.h
+ endif
+ 
+-ifeq ($(call isTargetOs, linux macosx aix), true)
++ifeq ($(call isTargetOs, linux macosx aix bsd), true)
+   LIBAWT_EXCLUDE_FILES += \
+   	awt_Font.c \
+   	CUPSfuncs.c \
+@@ -310,6 +310,7 @@
+       DISABLED_WARNINGS_clang_X11SurfaceData.c := unused-function, \
+       JDK_LIBS := libawt java.base:libjava, \
+       LIBS_linux := $(LIBDL) $(LIBM), \
++      LIBS_bsd := $(LIBM), \
+       STATIC_LIB_EXCLUDE_OBJS := $(LIBAWT_HEADLESS_STATIC_EXCLUDE_OBJS), \
+   ))
+ 
+@@ -423,13 +424,14 @@
+       LIBS_unix := $(LIBDL) $(LIBM) $(X_LIBS) -lX11 -lXext -lXi -lXrender \
+           -lXtst, \
+       LIBS_linux := $(LIBPTHREAD), \
++      LIBS_bsd := $(LIBPTHREAD), \
+       STATIC_LIB_EXCLUDE_OBJS := $(LIBAWT_XAWT_STATIC_EXCLUDE_OBJS), \
+   ))
+ 
+   TARGETS += $(BUILD_LIBAWT_XAWT)
+ endif
+ 
+-ifeq ($(call isTargetOs, windows macosx), false)
++ifeq ($(call isTargetOs, windows macosx bsd), false)
+   ifeq ($(ENABLE_HEADLESS_ONLY), false)
+ 
+     LIBAWT_WLAWT_EXTRA_SRC := \

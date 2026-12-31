@@ -1,0 +1,44 @@
+$NetBSD$
+
+On *BSD the link recipe never created the separate debug-info files: the
+objcopy --only-keep-debug and --add-gnu-debuglink steps were gated on
+linux only, so the build failed with "libjvm.debuginfo was not created".
+Enable both steps on bsd and run paxctl +m on NetBSD link targets
+(executable stack marker), matching the battleblow jdk25u fork used by
+lang/openjdk25.
+
+The paxctl line is TAB-indented like the other recipe lines: jdk25u has
+it space-indented, which GNU make rejects with "missing separator" once
+OPENJDK_TARGET_OS_ENV really is bsd.netbsd (the block only gets parsed
+when the platform.m4 patch makes the ifeq true).
+
+--- make/common/native/Link.gmk.orig
++++ make/common/native/Link.gmk
+@@ -165,7 +165,7 @@
+ 	        $$($1_SYSROOT_LDFLAGS) -o $$($1_TARGET) $$($1_LD_OBJ_ARG) \
+ 	        $$($1_LIBS) $$($1_EXTRA_LIBS))
+         ifeq ($$($1_CREATE_DEBUGINFO), true)
+-          ifeq ($(call isTargetOs, linux), true)
++          ifeq ($(call isTargetOs, linux bsd), true)
+             # This cannot be run separately since it updates the original target
+             # file.
+ 	    $$(call ExecuteWithLog, $$($1_OBJECT_DIR)/$$($1_SAFE_NAME)_create_debuginfo, \
+@@ -186,7 +186,7 @@
+ 	      $$($1_STRIP) $$($1_STRIPFLAGS) $$($1_TARGET))
+         endif
+         ifeq ($$($1_CREATE_DEBUGINFO), true)
+-          ifeq ($(call isTargetOs, linux), true)
++          ifeq ($(call isTargetOs, linux bsd), true)
+             # Run this after strip is called, since strip can sometimes mangle
+             # the embedded debuglink, which we want to avoid.
+ 	    $$(call ExecuteWithLog, $$($1_OBJECT_DIR)/$$($1_SAFE_NAME)_add_debuginfo_link, \
+@@ -194,6 +194,9 @@
+ 	            $$($1_OBJCOPY) --add-gnu-debuglink=$$($1_DEBUGINFO_FILES) $$($1_TARGET))
+           endif
+         endif
++        ifeq ($(OPENJDK_TARGET_OS_ENV), bsd.netbsd)
++	    /usr/sbin/paxctl +m $$@
++        endif
+         ifneq ($(MACOSX_CODESIGN_MODE), disabled)
+           # Remove signature explicitly first to avoid warnings if the linker
+           # added a default adhoc signature.

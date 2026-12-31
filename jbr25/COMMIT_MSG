@@ -1,0 +1,11 @@
+wip/jbr25: Add JetBrains Runtime (JBR) 25.0.0
+
+JetBrains Runtime 25 is an OpenJDK 25-based runtime environment used by
+JetBrains IDEs (IntelliJ IDEA). The package is needed as the bundled
+runtime for intellij-ce-git.
+
+Build strategy: JBR 25 GA sources + BSD/NetBSD porting work from the
+battleblow jdk25u fork (vendored via files/src and patches/). Key ports:
+BSD platform layer (kqueue) for java.base/hotspot, PaX MPROTECT exemption
+for NetBSD 10.1 (paxctl +m), version script for libjvm on bsd, disabling
+the serviceability agent on NetBSD (INCLUDE_SA=false — see TODO_sa.md).

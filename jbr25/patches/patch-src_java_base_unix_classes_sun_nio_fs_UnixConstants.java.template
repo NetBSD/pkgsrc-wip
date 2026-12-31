@@ -1,0 +1,25 @@
+$NetBSD$
+
+NetBSD has neither <sys/attr.h> nor <sys/clonefile.h>; the
+clonefile/attrlist constants are macOS-only.
+
+--- src/java.base/unix/classes/sun/nio/fs/UnixConstants.java.template.orig	2026-12-15 12:21:08.447971165 +0300
++++ src/java.base/unix/classes/sun/nio/fs/UnixConstants.java.template	2026-12-15 12:23:50.712137217 +0300
+@@ -30,7 +30,7 @@
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/stat.h>
+-#ifdef _ALLBSD_SOURCE
++#ifdef __APPLE__
+ #include <sys/attr.h>
+ #include <sys/clonefile.h>
+ #endif
+@@ -152,7 +152,7 @@
+     static final int PREFIX_AT_REMOVEDIR = 00;
+ #endif
+ 
+-#ifdef _ALLBSD_SOURCE
++#ifdef __APPLE__
+     // flags used with clonefile
+     static final int PREFIX_CLONE_NOFOLLOW = CLONE_NOFOLLOW;
+     static final int PREFIX_CLONE_NOOWNERCOPY = CLONE_NOOWNERCOPY;

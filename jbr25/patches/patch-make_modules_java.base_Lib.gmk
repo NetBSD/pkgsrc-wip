@@ -1,0 +1,31 @@
+$NetBSD$
+
+Add LIBS_bsd entries for libnet, libnio and libsyslookup following the
+battleblow jdk25u fork (pthread/libm on *BSD).
+
+--- make/modules/java.base/Lib.gmk.orig
++++ make/modules/java.base/Lib.gmk
+@@ -57,6 +57,7 @@
+         -delayload:winhttp.dll, \
+     JDK_LIBS := libjava libjvm, \
+     LIBS_linux := $(LIBDL), \
++    LIBS_bsd := $(LIBPTHREAD), \
+     LIBS_aix := $(LIBDL), \
+     LIBS_windows := advapi32.lib delayimp.lib iphlpapi.lib secur32.lib \
+         winhttp.lib ws2_32.lib, \
+@@ -82,6 +83,7 @@
+     DISABLED_WARNINGS_clang_UnixNativeDispatcher.c := unused-variable, \
+     JDK_LIBS := libjava libnet, \
+     LIBS_linux := $(LIBDL) $(LIBPTHREAD), \
++    LIBS_bsd := $(LIBPTHREAD), \
+     LIBS_aix := $(LIBDL), \
+     LIBS_macosx := \
+         -framework CoreFoundation \
+@@ -164,6 +166,7 @@
+     LDFLAGS_aix := -brtl -bexpfull, \
+     LIBS_linux := $(LIBDL) $(LIBM), \
+     LIBS_aix := -ldecNumber $(LIBM), \
++    LIBS_bsd := $(LIBDL) $(LIBM), \
+ ))
+ 
+ TARGETS += $(BUILD_LIBSYSLOOKUP)

@@ -1,0 +1,23 @@
+$NetBSD$
+
+On *BSD the HotSpot libjvm.so was linked without the symbol version
+script, so libjvm.so carried no SUNWprivate_1.1 version node while
+every library linked against it (libnet, libnio, ...) did.  With the
+boot JDK's versioned libraries reachable through LD_LIBRARY_PATH the
+build then died at the interim-jmod step with
+  "version SUNWprivate_1.1 required by <bootjdk>/lib/libnet.so not defined".
+Enable the version script on bsd as well, matching the battleblow
+jdk25u fork used by lang/openjdk25 (its CompileJvm.gmk uses
+isTargetOs linux bsd for exactly this block).
+
+--- make/hotspot/lib/CompileJvm.gmk.orig
++++ make/hotspot/lib/CompileJvm.gmk
+@@ -159,7 +159,7 @@
+   JVM_LDFLAGS += -def:$(WIN_EXPORT_FILE)
+ endif
+ 
+-ifeq ($(call isTargetOs, linux), true)
++ifeq ($(call isTargetOs, linux bsd), true)
+   HOTSPOT_VERSION_SCRIPT := $(TOPDIR)/make/data/hotspot-symbols/version-script-$(TOOLCHAIN_TYPE).txt
+ 
+   JVM_LDFLAGS += -Wl,-version-script=$(HOTSPOT_VERSION_SCRIPT)
