@@ -2752,7 +2752,6 @@ SUBDIR+=	nsc2ke
 SUBDIR+=	nscde
 SUBDIR+=	nsp
 SUBDIR+=	nspr-hg
-SUBDIR+=	nss
 SUBDIR+=	nss-pam-ldapd
 SUBDIR+=	ntfy
 SUBDIR+=	ntimed-git
