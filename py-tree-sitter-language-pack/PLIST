@@ -1,0 +1,23 @@
+@comment $NetBSD$
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/tree_sitter_language_pack/__init__.py
+${PYSITELIB}/tree_sitter_language_pack/__init__.pyc
+${PYSITELIB}/tree_sitter_language_pack/__init__.pyo
+${PYSITELIB}/tree_sitter_language_pack/_native.abi3.so
+${PYSITELIB}/tree_sitter_language_pack/_native.pyi
+${PYSITELIB}/tree_sitter_language_pack/_supported_languages.py
+${PYSITELIB}/tree_sitter_language_pack/_supported_languages.pyc
+${PYSITELIB}/tree_sitter_language_pack/_supported_languages.pyo
+${PYSITELIB}/tree_sitter_language_pack/api.py
+${PYSITELIB}/tree_sitter_language_pack/api.pyc
+${PYSITELIB}/tree_sitter_language_pack/api.pyo
+${PYSITELIB}/tree_sitter_language_pack/exceptions.py
+${PYSITELIB}/tree_sitter_language_pack/exceptions.pyc
+${PYSITELIB}/tree_sitter_language_pack/exceptions.pyo
+${PYSITELIB}/tree_sitter_language_pack/options.py
+${PYSITELIB}/tree_sitter_language_pack/options.pyc
+${PYSITELIB}/tree_sitter_language_pack/options.pyo
+${PYSITELIB}/tree_sitter_language_pack/py.typed
