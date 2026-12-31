@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	lightcraft-0.23.0
+DISTNAME=	lightcraft-0.24.0
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=storytold/}
 GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
@@ -21,16 +21,12 @@ WRKSRC=		${WRKDIR}/${DISTNAME}
 # keeps working.  Cargo.toml and Cargo.lock stay untouched.
 # Update: list the git sources with
 #   grep -o 'git+https://github.com/storytold/[^#"]*' Cargo.lock | sort -u
-GIT_CRATES=	craft-libs		5f82a8131760d1ba737aa519436e14e346518ec3
-GIT_CRATES+=	craft-libs		8945bdb09b36245a1d442438ce8876377ef430d0
-GIT_CRATES+=	craft-libs		b2d2a1e948c43d95aa769d4f0a06fe6b869edc39
-GIT_CRATES+=	craft-libs		cbb530cb7ab92b65f4d9c684a4f9e82eeb1cd0f4
+GIT_CRATES=	craft-libs		ef61dfcc77558e2c2caea9664c19b35c31a54456
 GIT_CRATES+=	craft-ai-integrations	d94a3593adcff504eaaad9e5aee4c84fd2f07a72
-GIT_CRATES+=	egui.git		07c20531f89717e461c0f387dd1f9649553f9321
-GIT_CRATES+=	vectorcraft.git		6b3a6b8788ebcb420d69449199cbdf323888d27e
-GIT_CRATES+=	winit.git		a517b3846ee8457d84ee4975110bfda6797c44dc
-GIT_CRATES+=	winprint.rs		64e7afd4d1483512385012c340ecaaaf0f3beb7f
-GIT_CRATES+=	winprint.rs		8ae097ef941b432b0e7671b1ec3a506800e65e57
+GIT_CRATES+=	egui.git		f911a070a7083bfb9b470d4aa9fd3497fc48a0ca
+GIT_CRATES+=	harfbuzz.git		f32ed1e548eaa8852bff47e49a90629a013a2faa
+GIT_CRATES+=	winit.git		60d49bec0ab21a0f085dd0f89587771d42fdeda4
+GIT_CRATES+=	winprint.rs		08c5460c2874b07cb05ac77a593db10803ac6b05
 .for repo rev in ${GIT_CRATES}
 GITHUB_SUBMODULES+=	storytold ${repo:S/.git$//} ${rev} ../git/${repo:S/.git$//}-${rev}
 .endfor
@@ -93,9 +89,9 @@ pre-configure:
 	${SED} -i \
 	    -e 's|target_os = "freebsd"), feature = "vulkan")|target_os = "freebsd", target_os = "netbsd"), feature = "vulkan")|' \
 	    -e 's|Emscripten), feature = "gles")|Emscripten, target_os = "netbsd"), feature = "gles")|' \
-	    ${WRKDIR}/vendor/wgpu-30.0.1/build.rs
+	    ${WRKDIR}/vendor/wgpu-30.0.2/build.rs
 	${SED} -i 's/"files":{[^}]*}/"files":{}/' \
-	    ${WRKDIR}/vendor/wgpu-30.0.1/.cargo-checksum.json
+	    ${WRKDIR}/vendor/wgpu-30.0.2/.cargo-checksum.json
 	${SED} -i \
 	    -e 's|target_os = "freebsd") }|target_os = "freebsd", target_os = "netbsd") }|' \
 	    ${WRKDIR}/vendor/wgpu-core-30.0.1/build.rs
