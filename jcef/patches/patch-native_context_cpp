@@ -1,0 +1,20 @@
+$NetBSD$
+
+Add OS_NETBSD to the message pump configuration block so that
+external_message_pump_ is set to false and multi_threaded_message_loop
+is enabled on NetBSD (same as Linux/Windows). Without this, CEF uses
+the default external_message_pump_=true on NetBSD, which causes
+CefDoMessageLoopWork() to silently reject all EDT calls due to thread
+mismatch — the browser never processes UI tasks and never renders.
+
+--- native/context.cpp.orig	2026-12-28 10:00:00.000000000 +0300
++++ native/context.cpp	2026-12-28 10:00:00.000000000 +0300
+@@ -189,7 +189,7 @@
+ 
+   CefSettings settings = GetJNISettings(env, jsettings);
+ 
+-#if defined(OS_WIN) || defined(OS_LINUX)
++#if defined(OS_WIN) || defined(OS_LINUX) || defined(OS_NETBSD)
+   // Use external message pump with OSR.
+   // [tav] use the same settings for the windowed and OSR modes
+   external_message_pump_ = false; //!!settings.windowless_rendering_enabled;

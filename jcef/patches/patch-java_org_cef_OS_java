@@ -1,0 +1,34 @@
+$NetBSD$
+
+Add a genuine OSNetBSD platform type and isNetBSD() accessor so that NetBSD is detected as itself instead of falling through to OSUnknown. isLinux() stays false on NetBSD.
+
+--- java/org/cef/OS.java
++++ java/org/cef/OS.java
+@@ -10,6 +10,7 @@
+         OSLinux,
+         OSWindows,
+         OSMacintosh,
++        OSNetBSD,
+         OSUnknown,
+     }
+     ;
+@@ -27,6 +28,10 @@
+         return getOSType() == OSType.OSLinux;
+     }
+ 
++    public static final boolean isNetBSD() {
++        return getOSType() == OSType.OSNetBSD;
++    }
++
+     private static final OSType getOSType() {
+         if (osType == OSType.OSUndefined) {
+             String os = System.getProperty("os.name").toLowerCase();
+@@ -36,6 +41,8 @@
+                 osType = OSType.OSLinux;
+             else if (os.startsWith("mac"))
+                 osType = OSType.OSMacintosh;
++            else if (os.startsWith("netbsd"))
++                osType = OSType.OSNetBSD;
+             else
+                 osType = OSType.OSUnknown;
+         }

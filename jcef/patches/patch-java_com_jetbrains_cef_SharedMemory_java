@@ -1,0 +1,28 @@
+$NetBSD$
+
+Resolve the shared_mem_helper JNI library as an ELF .so on NetBSD.
+
+SharedMemory's static initializer derives ALT_MEM_HELPER_PATH from
+ALT_CEF_SERVER_PATH (the cef_server path) and picks the helper file name per
+OS: on NetBSD OS.isLinux() is false, so without this branch the code falls
+into the macOS case - it walks three directories up from the cef_server path
+(a .app bundle layout) and looks for libshared_mem_helper.dylib, which does
+not exist on NetBSD. The helper never loads, the remote-JCEF render handler
+cannot map the Boost.Interprocess frame buffers sent by cef_server, and every
+off-screen-rendered JCEF view (e.g. the markdown preview) stays blank.
+
+NetBSD uses the same ELF shared-library layout as Linux and wip/jcef installs
+libshared_mem_helper.so next to cef_server, so the NetBSD branch reuses the
+Linux file name and leaves libDir (the cef_server parent directory) as is.
+
+--- java/com/jetbrains/cef/SharedMemory.java
++++ java/com/jetbrains/cef/SharedMemory.java
+@@ -30,7 +30,7 @@
+             String libName;
+             if (OS.isWindows())
+                 libName = "shared_mem_helper.dll";
+-            else if (OS.isLinux())
++            else if (OS.isLinux() || OS.isNetBSD())
+                 libName = "libshared_mem_helper.so";
+             else {
+                 // libshared_mem_helper.dylib is usually place near cef_server.app but ALT_CEF_SERVER_PATH is like cef_server.app/Contents/MacOS/cef_server

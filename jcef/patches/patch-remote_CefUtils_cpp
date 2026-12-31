@@ -1,0 +1,28 @@
+$NetBSD$
+
+NetBSD/JCEF: enable Chrome DevTools Protocol (CDP) remote debugging in the
+remote cef_server process.  CEF emits --remote-debugging-port only from
+CefSettings.remote_debugging_port (chrome_main_delegate_cef.cc); the IDE
+leaves this field at 0 and a bare command-line switch is ignored, so the
+DevTools server never started.  Set the port to 9222 (localhost only) so a
+CDP client can inspect the windowless (OSR) JCEF browsers, e.g. to diagnose
+the blank markdown preview.  Debugging aid only; remove for production.
+--- remote/CefUtils.cpp
++++ remote/CefUtils.cpp
+@@ -110,7 +110,15 @@
+     bool initializeCef() {
+       CefMainArgs main_args;
+       RemoteAppHandler* app = ServerApplication::instance().getCefAppHandler();
+-      const bool isInitialized = CefInitialize(main_args, app->getCefSettings(), app, nullptr);
++      // NetBSD/JCEF debugging: force the Chrome DevTools Protocol on localhost:9222.
++      // CEF's chrome_main_delegate_cef.cc emits --remote-debugging-port ONLY from this
++      // CefSettings field; a bare command-line switch added in OnBeforeCommandLineProcessing
++      // is not honoured, and the IDE leaves this field at 0. This lets a CDP client inspect
++      // the windowless (OSR) JCEF browsers (e.g. to diagnose the blank markdown preview).
++      // Debugging aid only; remove for production builds.
++      CefSettings cefSettings = app->getCefSettings();
++      cefSettings.remote_debugging_port = 9222;
++      const bool isInitialized = CefInitialize(main_args, cefSettings, app, nullptr);
+       if (isInitialized)
+         Log::info("CEF is initialized, version: %s", getVersionWithSha().c_str());
+       else

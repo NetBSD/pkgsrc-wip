@@ -1,0 +1,55 @@
+$NetBSD$
+
+NetBSD/JCEF remote cef_server: suppress the Chromium "New Tab" startup window
+and clean saved session state before CEF initializes.
+
+Without --no-startup-window, Chromium's StartupBrowserCreator creates a
+visible "New Tab" browser window during CefInitialize (LaunchBrowser());
+JCEF browsers are windowless (OSR), so the startup browser must be suppressed
+entirely.  Removing the saved Default/Sessions directory beforehand is kept
+as defense in depth against session-restore recreating windowed browsers.
+Also documents that CDP remote debugging is enabled via CefSettings in
+CefUtils.cpp, not via a command-line switch.
+--- remote/handlers/app/RemoteAppHandler.cpp
++++ remote/handlers/app/RemoteAppHandler.cpp
+@@ -2,7 +2,9 @@
+ #include "../../log/Log.h"
+ #include "../../CefUtils.h"
+ 
++#include <filesystem>
+ #include <fstream>
++#include <system_error>
+ 
+ RemoteAppHandler::RemoteAppHandler(const std::vector<std::string> & switches, const CefSettings & settings, const std::vector<std::pair<std::string, int>> & schemes)
+     : myArgs(switches),
+@@ -63,6 +65,30 @@
+   if (!process_type.empty())
+     return;
+ 
++  // NetBSD/JCEF: without this switch Chromium's StartupBrowserCreator creates
++  // a visible "New Tab" browser window during CefInitialize (LaunchBrowser()).
++  // JCEF browsers are windowless (off-screen rendering), so suppress the
++  // startup browser entirely. This is the real fix; the Sessions deletion below
++  // alone was proven insufficient.
++  command_line->AppendSwitch("no-startup-window");
++
++  // NOTE: Chrome DevTools remote debugging (CDP, port 9222) is intentionally NOT enabled
++  // here. CEF ignores a bare --remote-debugging-port command-line switch and emits it only
++  // from CefSettings.remote_debugging_port — see initializeCef() in CefUtils.cpp.
++
++  // Also drop any saved session state before CEF initializes, as a defense in
++  // depth against session-restore recreating windowed browsers.
++  {
++    const std::string rootPath = getSettingRootPath();
++    if (!rootPath.empty()) {
++      const std::string sessionsPath = rootPath + "/Default/Sessions";
++      std::error_code ec;
++      std::filesystem::remove_all(sessionsPath, ec);
++      if (ec)
++        Log::error("Failed to remove saved Chromium sessions dir '%s': %s", sessionsPath.c_str(), ec.message().c_str());
++    }
++  }
++
+   Log::debug("OnBeforeCommandLineProcessing: original command line:\n%s", command_line->GetCommandLineString().ToString().c_str());
+ 
+   std::string additionalItems;

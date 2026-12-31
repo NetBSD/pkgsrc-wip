@@ -1,0 +1,66 @@
+$NetBSD$
+
+Add an explicit NetBSD branch to both getInstance() variants and to
+getServerExe().  NetBSD uses the same ELF shared-library layout as Linux
+(libjcef.so and libcef.so as .so files, jcef_helper as the browser subprocess),
+but it is detected and handled as NetBSD rather than disguised as Linux, so
+JCEF no longer throws an unsupported-platform error on NetBSD.
+
+Unlike the Linux branch, the NetBSD branch of getInstance(nativeBundlePath)
+deliberately does NOT point resources_dir_path/locales_dir_path at the native
+bundle: on NetBSD libcef.so and the CEF resources (resources.pak, locale paks,
+v8_context_snapshot.bin) are installed by wip/libcef into ${PREFIX}/lib/cef,
+and CEF resolves them from base::DIR_ASSETS, which resource_util::
+OverrideAssetPath() pins to the directory containing libcef.so on BSD as well
+(see the wip/libcef patch on chrome_main_delegate_cef.cc).  Pointing them at
+the natives bundle would make the browser process look for the locale paks in
+plugins/jcef/jcef/, where they do not exist.
+
+--- java/com/jetbrains/cef/JCefAppConfig.java
++++ java/com/jetbrains/cef/JCefAppConfig.java
+@@ -101,6 +101,20 @@
+                     System.load(libname);
+                 }
+             };
++        } else if (OS.isNetBSD()) {
++            if (!outOfProcess) {
++                appConfig.cefSettings.browser_subprocess_path = Utils.pathOf(nativeBundlePath, "jcef_helper");
++            }
++            // Unlike Linux, the NetBSD native bundle does not contain libcef.so
++            // or CEF resources; they are installed next to libcef.so and
++            // resolved from base::DIR_ASSETS, so leave both dirs unset.
++            appConfig.loader = new SystemBootstrap.Loader() {
++                @Override
++                public void loadLibrary(String libname) {
++                    libname = Utils.pathOf(nativeBundlePath, "lib" + libname + ".so");
++                    System.load(libname);
++                }
++            };
+         } else if (OS.isWindows()) {
+             if (!outOfProcess) {
+                 appConfig.cefSettings.browser_subprocess_path = Utils.pathOf(nativeBundlePath, "jcef_helper.exe");
+@@ -155,6 +169,15 @@
+             double scale = getDeviceScaleFactor(null);
+             appConfig.appArgs.add("--force-device-scale-factor=" + scale);
+             appConfig.appArgs.add("--disable-features=SpareRendererForSitePerProcess");
++        } else if (OS.isNetBSD()) {
++            String libPath = Utils.pathOf(System.getProperty("java.home"), "lib");
++            appConfig.cefSettings.resources_dir_path = libPath;
++            appConfig.cefSettings.locales_dir_path = Utils.pathOf(libPath, "locales");
++            appConfig.cefSettings.browser_subprocess_path = Utils.pathOf(libPath, "jcef_helper");
++
++            double scale = getDeviceScaleFactor(null);
++            appConfig.appArgs.add("--force-device-scale-factor=" + scale);
++            appConfig.appArgs.add("--disable-features=SpareRendererForSitePerProcess");
+         } else if (OS.isWindows()) {
+             String binPath = System.getProperty("java.home") + "/bin";
+             appConfig.cefSettings.browser_subprocess_path = binPath + "/jcef_helper.exe";
+@@ -303,6 +326,8 @@
+             return new File(nativeBundlePath, "Frameworks/cef_server.app/Contents/MacOS/cef_server");
+         } else if (OS.isLinux()) {
+             return new File(nativeBundlePath, "cef_server");
++        } else if (OS.isNetBSD()) {
++            return new File(nativeBundlePath, "cef_server");
+         } else if (OS.isWindows()) {
+             return new File(nativeBundlePath, "cef_server.exe");
+         }

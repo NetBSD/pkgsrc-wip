@@ -1,4 +1,6 @@
 @comment $NetBSD$
+lib/jcef/cef_server
 lib/jcef/jcef.jar
 lib/jcef/jcef_helper
 lib/jcef/libjcef.so
+lib/jcef/libshared_mem_helper.so

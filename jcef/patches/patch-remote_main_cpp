@@ -1,0 +1,16 @@
+$NetBSD$
+
+# remote_main_cpp
+
+--- remote/main.cpp.orig
++++ remote/main.cpp
+@@ -114,7 +114,8 @@
+ int main(int argc, char* argv[]) {
+   const boost::posix_time::ptime t0 =  boost::posix_time::microsec_clock::local_time();
+   Log::setThreadName("main");
+-#if defined(OS_LINUX)
++// NetBSD uses the same CefExecuteProcess subprocess path as Linux.
++#if defined(OS_LINUX) || defined(OS_NETBSD)
+   CefRefPtr<CefApp> cefApp = nullptr;
+   CefRefPtr<CefCommandLine> command_line = CefCommandLine::CreateCommandLine();
+   command_line->InitFromArgv(argc, argv);

@@ -1,0 +1,75 @@
+$NetBSD$
+
+Companion of patch-remote_handlers_SharedBufferManager_cpp: the JNI helper opens
+the frame segment and mutex by the uid sent over Thrift. Append the same
+("_s" for the segment, "_m" for the mutex) suffixes the creation side uses, so
+the IDE maps the right files on NetBSD (where both objects otherwise share
+/tmp/boost_interprocess/<name>).
+
+Also wrap both open_only constructions in try/catch: when the segment/mutex
+file is missing, Boost.Interprocess throws, and an uncaught C++ exception
+crossing JNI terminates the JVM (SIGABRT, seen while rendering the markdown
+preview). Convert it into a catchable RuntimeException via JNI ThrowNew and
+return 0/null so the Java side can handle the failure.
+
+--- remote/shared_mem_helper.cpp
++++ remote/shared_mem_helper.cpp
+@@ -1,5 +1,7 @@
+ #include <jni.h>
+ 
++#include <string>
++
+ #ifdef WIN32
+ #include <boost/interprocess/managed_windows_shared_memory.hpp>
+ #else
+@@ -22,12 +24,26 @@
+ 
+   void* segment = nullptr;
+   const char* strSid = env->GetStringUTFChars(sid, nullptr);
+-  if (strSid)
++  if (strSid) {
++    // The creation side (remote/handlers/SharedBufferManager.cpp) appends
++    // "_s" to the buffer uid for the shared memory segment; on NetBSD the
++    // segment and the mutex would otherwise share the same
++    // /tmp/boost_interprocess/<name> file and clobber each other.
++    const std::string segName(std::string(strSid) + "_s");
++    try {
+ #ifdef WIN32
+-    segment = new managed_windows_shared_memory(open_only, strSid);
++      segment = new managed_windows_shared_memory(open_only, segName.c_str());
+ #else
+-    segment = new managed_shared_memory(open_only, strSid);
++      segment = new managed_shared_memory(open_only, segName.c_str());
+ #endif
++    } catch (const interprocess_exception& e) {
++      // A C++ exception crossing the JNI boundary calls std::terminate
++      // (SIGABRT). Turn it into a catchable Java RuntimeException instead,
++      // returning 0 so SharedMemory.java callers see the failure.
++      env->ThrowNew(env->FindClass("java/lang/RuntimeException"), e.what());
++      segment = nullptr;
++    }
++  }
+ 
+   env->ReleaseStringUTFChars(sid, strSid);
+   return (jlong)segment;
+@@ -104,8 +120,18 @@
+     return 0;
+   named_mutex * mutex = nullptr;
+   const char* strSid = env->GetStringUTFChars(uid, nullptr);
+-  if (strSid)
+-    mutex = new named_mutex(open_only, strSid);
++  if (strSid) {
++    // Mutex counterpart of the "_s" segment suffix in openSharedSegment().
++    const std::string mtxName(std::string(strSid) + "_m");
++    try {
++      mutex = new named_mutex(open_only, mtxName.c_str());
++    } catch (const interprocess_exception& e) {
++      // See openSharedSegment(): never let a Boost.Interprocess exception
++      // escape into JNI.
++      env->ThrowNew(env->FindClass("java/lang/RuntimeException"), e.what());
++      mutex = nullptr;
++    }
++  }
+   env->ReleaseStringUTFChars(uid, strSid);
+   return (jlong)mutex;
+ }

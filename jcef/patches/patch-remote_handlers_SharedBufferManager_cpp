@@ -1,0 +1,73 @@
+$NetBSD$
+
+Fix a Boost.Interprocess name collision that breaks remote-JCEF frame delivery on
+NetBSD. The SharedBuffer constructor creates a managed_shared_memory segment and a
+named_mutex under the SAME name. On Linux the two namespaces are distinct
+(/dev/shm/<name> vs /dev/shm/sem.<name>), but on NetBSD Boost.Interprocess stores
+both under /tmp/boost_interprocess/<name>, so the named_mutex::remove() between
+segment creation and mutex creation DELETES the freshly created segment file.
+The IDE side (SharedMemory.java via libshared_mem_helper.so) then cannot open the
+segment and markdown live preview stays blank. Give the segment a "_s" and the
+mutex an "_m" suffix; the matching openSharedSegment()/openSharedMutex() in
+remote/shared_mem_helper.cpp apply the same suffixes.
+
+--- remote/handlers/SharedBufferManager.cpp	2026-12-29 12:19:40.814908694 +0300
++++ remote/handlers/SharedBufferManager.cpp	2026-12-29 12:20:03.525798466 +0300
+@@ -17,6 +17,15 @@
+ 
+ SharedBuffer::SharedBuffer(std::string uid, size_t len)
+     : myUid(uid), myLen(len) {
++  // On NetBSD, Boost.Interprocess stores managed_shared_memory segments and
++  // named_mutexes under the same directory (/tmp/boost_interprocess/<name>),
++  // so a shared name collides: the named_mutex::remove() below would delete
++  // the freshly created segment file, leaving the IDE unable to map frames.
++  // Give the two objects distinct names; the "_s"/"_m" suffixes must match
++  // the ones appended in remote/shared_mem_helper.cpp.
++  const std::string segName = uid + "_s";
++  const std::string mtxName = uid + "_m";
++
+   static int additionalBytes = -1;
+   if (additionalBytes < 0) {
+     const long defVal = 300; // NOTE: 256 isn't enough in Ubuntu24 arm64
+@@ -31,25 +40,25 @@
+   if (doTrace)
+     Log::trace("SharedBuffer: allocate shared buffer '%s' | %.2f Mb", uid.c_str(), len/(1024*1024.f));
+   const std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
+-  shared_memory_object::remove(uid.c_str());
++  shared_memory_object::remove(segName.c_str());
+ 
+   const std::chrono::steady_clock::time_point t1 = std::chrono::steady_clock::now();
+   // TODO: check allocation errors, catch and process exceptions
+ #ifdef WIN32
+-  mySharedSegment = new managed_windows_shared_memory(create_only, uid.c_str(),
++  mySharedSegment = new managed_windows_shared_memory(create_only, segName.c_str(),
+                                               len + additionalBytes);
+ #else
+-  mySharedSegment = new managed_shared_memory(create_only, uid.c_str(),len + additionalBytes);
++  mySharedSegment = new managed_shared_memory(create_only, segName.c_str(),len + additionalBytes);
+ #endif
+   const std::chrono::steady_clock::time_point t2 = std::chrono::steady_clock::now();
+   mySharedMem = mySharedSegment->allocate(len);
+   mySharedMemHandle = mySharedSegment->get_handle_from_address(mySharedMem);
+ 
+   const std::chrono::steady_clock::time_point t3 = std::chrono::steady_clock::now();
+-  named_mutex::remove(myUid.c_str());
++  named_mutex::remove(mtxName.c_str());
+ 
+   const std::chrono::steady_clock::time_point t4 = std::chrono::steady_clock::now();
+-  myMutex = new named_mutex(create_only, myUid.c_str());
++  myMutex = new named_mutex(create_only, mtxName.c_str());
+ 
+   if (doTrace && Log::isTraceEnabled()) {
+     const std::chrono::steady_clock::time_point entTime = std::chrono::steady_clock::now();
+@@ -80,8 +89,8 @@
+     delete myMutex;
+     myMutex = nullptr;
+   }
+-  shared_memory_object::remove(myUid.c_str());
+-  named_mutex::remove(myUid.c_str());
++  shared_memory_object::remove((myUid + "_s").c_str());
++  named_mutex::remove((myUid + "_m").c_str());
+ }
+ 
+ void SharedBuffer::lock() {
