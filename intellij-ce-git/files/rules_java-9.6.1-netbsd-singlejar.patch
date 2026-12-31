@@ -1,0 +1,159 @@
+Apply the NetBSD singlejar patch to the java_tools archive of @remote_java_tools.
+
+# The problem
+
+The `toolchains` module extension of rules_java creates `@remote_java_tools` from `java_tools-v19.0.zip`, and
+//build:idea_community_dist compiles its singlejar C++ tool from source on hosts without a prebuilt binary. The
+platform guards of that code know Linux, macOS, FreeBSD, OpenBSD and Windows only; the fix lives in
+`files/java_tools-v19.0-netbsd-singlejar.patch` of wip/intellij-ce-git, which adds `__NetBSD__` to the guards of
+five files (see the header of that patch for the details).
+
+The patch has to be applied where the extension downloads the archive, and the archive cannot be reached from the
+root MODULE.bazel: a repository created by a root-level `http_archive` - the `override_repo` replacement of the
+first attempt - carries the root repo mapping, in which the `@com_google_protobuf`, `@re2`, `@zlib` and
+`@com_google_absl` labels of the java_tools BUILD file do not resolve. rules_java provides those through its own
+`repo_name` aliases (`bazel_dep(name = "protobuf", repo_name = "com_google_protobuf")` and friends), visible only
+to its own extension repositories.
+
+# The fix
+
+Embed the singlejar patch as `third_party/java_tools-v19.0-netbsd-singlejar.patch` of this module, give the
+`maybe(http_archive, ...)` call of `java_tools_repos()` the `patches`/`patch_strip` attributes for the
+`java_tools` artifact only, and mark `third_party/` as a package through `third_party/BUILD.bazel`: a label in a
+repository rule attribute of a module extension resolves in the extension's own module repository, and a directory
+without a BUILD file is not a package there, so `//third_party:...` fails to load without it. The extension
+repository keeps its own mapping, so every external label resolves as before. The embedded guards are inert on the
+other hosts, so the archive is patched on every build without changing their binaries; the per-OS archives
+(java_tools_linux, java_tools_windows, java_tools_darwin_*) ship prebuilt binaries and stay untouched.diff --git a/java/repositories.bzl b/java/repositories.bzl
+index df95f86..79aeb25 100644
+--- a/java/repositories.bzl
++++ b/java/repositories.bzl
+@@ -62,6 +62,14 @@ JAVA_TOOLS_CONFIG = {
+ def java_tools_repos():
+     """ Declares the remote java_tools repositories """
+     for name, config in JAVA_TOOLS_CONFIG["artifacts"].items():
++        # NetBSD: the generic archive carries the singlejar C++ tool, which //build:idea_community_dist compiles on
++        # hosts without a prebuilt binary; its platform guards do not know NetBSD. The embedded patch adds the
++        # guards - inert on every other host - so the archive can be patched on every build. The per-OS archives
++        # ship prebuilt binaries and need no rebuild. See the patch header.
++        extra = {}
++        if name == "java_tools":
++            extra["patches"] = ["//third_party:java_tools-v19.0-netbsd-singlejar.patch"]
++            extra["patch_strip"] = 1
+         maybe(
+             http_archive,
+             name = "remote_" + name,
+@@ -71,6 +79,7 @@ def java_tools_repos():
+                 config["github_url"],
+             ],
+             build_file = config.get("build_file"),
++            **extra
+         )
+ 
+ def local_jdk_repo():
+diff --git a/third_party/BUILD.bazel b/third_party/BUILD.bazel
+new file mode 100644
+index 0000000..a26f925
+--- /dev/null
++++ b/third_party/BUILD.bazel
+@@ -0,0 +1 @@
++package(default_visibility = ["//visibility:public"])
+\ No newline at end of file
+diff --git a/third_party/java_tools-v19.0-netbsd-singlejar.patch b/third_party/java_tools-v19.0-netbsd-singlejar.patch
+new file mode 100644
+index 0000000..e7ecd35
+--- /dev/null
++++ b/third_party/java_tools-v19.0-netbsd-singlejar.patch
+@@ -0,0 +1,92 @@
++Teach the singlejar tool of @remote_java_tools to build on NetBSD.
++
++# The problem
++
++The `toolchains` module extension of rules_java creates the `@remote_java_tools` repository from the
++`java_tools-v19.0.zip` archive, and the //build:idea_community_dist build compiles its singlejar C++ tool from
++source on hosts without a prebuilt binary. The platform guards of that code know Linux, macOS, FreeBSD, OpenBSD
++and Windows only, so on NetBSD the build fails with `#error Unknown platform` in diag.h (no `<err.h>` wrapper is
++selected), an undefined `off64_t` in port.h (no branch typedefs it), `#error "This platform is not supported."`
++in zip_headers.h (the endian header of NetBSD is never included) and `#error This code for 64 bit Unix.` in
++mapped_file_posix.inc. md5.h of the same tree carries the same endian whitelist and would fail the same way once
++singlejar pulls it in through its `:cpp_util` dependency.
++
++# The fix
++
++Add `__NetBSD__` to the platform guards: diag.h and mapped_file_posix.inc join the `<err.h>` / 64-bit Unix
++whitelist, zip_headers.h and md5.h join the `<sys/endian.h>` branch - NetBSD's sys/endian.h provides the le*toh
++and htole* macros - and port.h gains a NetBSD branch that typedefs `off64_t` as `off_t`, 64-bit on NetBSD amd64,
++which the `static_assert` of the same file checks. The other branches are unchanged, so the patched code compiles
++to the same binaries on every other host. The patch applies to the same archive the extension downloads
++(sha256 d21d4aad...); `rules_java-9.6.1-netbsd-singlejar.patch` embeds it as
++`third_party/java_tools-v19.0-netbsd-singlejar.patch` of the rules_java module and teaches
++`java/repositories.bzl` to apply it to the `remote_java_tools` repository of the `toolchains` extension. A root
++MODULE.bazel `http_archive` + `override_repo` replacement was the first attempt, but the replacing repository
++carries the root repo mapping, in which the `@com_google_protobuf`, `@re2`, `@zlib` and `@com_google_absl`
++labels of the java_tools BUILD file do not resolve - rules_java reaches them through its own `repo_name`
++aliases, which only its extension repositories see.
++diff --git a/java_tools/src/main/cpp/util/md5.h b/java_tools/src/main/cpp/util/md5.h
++index 269c1f5..74e1947 100644
++--- a/java_tools/src/main/cpp/util/md5.h
+++++ b/java_tools/src/main/cpp/util/md5.h
++@@ -26,7 +26,7 @@
++ 
++ #if defined(__linux__)
++ #include <endian.h>
++-#elif defined(__FreeBSD__) || defined(__OpenBSD__)
+++#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
++ #include <sys/endian.h>
++ #elif defined(__APPLE__) || defined(_WIN32)
++ // Hopefully OSX and Windows will keep running solely on little endian CPUs, so:
++diff --git a/java_tools/src/tools/singlejar/diag.h b/java_tools/src/tools/singlejar/diag.h
++index f2e3e24..fe6b584 100644
++--- a/java_tools/src/tools/singlejar/diag.h
+++++ b/java_tools/src/tools/singlejar/diag.h
++@@ -20,7 +20,7 @@
++  * for portability.
++  */
++ #if defined(__APPLE__) || defined(__linux__) || defined(__FreeBSD__) || \
++-    defined(__OpenBSD__)
+++    defined(__OpenBSD__) || defined(__NetBSD__)
++ 
++ #include <err.h>
++ #define diag_err(...) err(__VA_ARGS__)
++diff --git a/java_tools/src/tools/singlejar/mapped_file_posix.inc b/java_tools/src/tools/singlejar/mapped_file_posix.inc
++index 0bf3a95..7025246 100644
++--- a/java_tools/src/tools/singlejar/mapped_file_posix.inc
+++++ b/java_tools/src/tools/singlejar/mapped_file_posix.inc
++@@ -26,7 +26,7 @@
++ 
++ // The implementation is specific to 64-bit Linux / OS X / BSD.
++ #if !((defined(__linux__) || defined(__APPLE__) || defined(__FreeBSD__) || \
++-       defined(__OpenBSD__)) &&                                            \
+++       defined(__OpenBSD__) || defined(__NetBSD__)) &&                     \
++       __SIZEOF_POINTER__ == 8)
++ #error This code for 64 bit Unix.
++ #endif
++diff --git a/java_tools/src/tools/singlejar/port.h b/java_tools/src/tools/singlejar/port.h
++index 1bf71fc..bef04d9 100644
++--- a/java_tools/src/tools/singlejar/port.h
+++++ b/java_tools/src/tools/singlejar/port.h
++@@ -34,6 +34,8 @@ typedef off_t off64_t;
++ typedef __int64 off64_t;
++ #elif defined(__OpenBSD__)
++ typedef int64_t off64_t;
+++#elif defined(__NetBSD__)
+++typedef off_t off64_t;
++ #endif
++ static_assert(sizeof(off64_t) == 8, "File offset type must be 64-bit");
++ 
++diff --git a/java_tools/src/tools/singlejar/zip_headers.h b/java_tools/src/tools/singlejar/zip_headers.h
++index dcb0dbd..73cc7e7 100644
++--- a/java_tools/src/tools/singlejar/zip_headers.h
+++++ b/java_tools/src/tools/singlejar/zip_headers.h
++@@ -27,7 +27,7 @@
++ 
++ #if defined(__linux__)
++ #include <endian.h>
++-#elif defined(__FreeBSD__) || defined(__OpenBSD__)
+++#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
++ #include <sys/endian.h>
++ #elif defined(__APPLE__) || defined(_WIN32)
++ // Hopefully OSX and Windows will keep running solely on little endian CPUs, so:

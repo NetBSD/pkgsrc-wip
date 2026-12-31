@@ -1,0 +1,33 @@
+$NetBSD$
+
+Add the local_netbsd host platform with an explicit @platforms//os:netbsd constraint (Bazel 9.x host detection does not know NetBSD, so the platform would match every OS toolchain), and add netbsd to the OS loop.
+
+--- build/native/platforms/BUILD.bazel
++++ build/native/platforms/BUILD.bazel
+@@ -18,6 +18,18 @@
+     visibility = ["//visibility:public"],
+ )
+ 
++# Bazel 9.x does not recognize NetBSD as a host OS, so `@platforms//host` carries no OS constraint on it (only
++# `@platforms//cpu:x86_64`). Without an explicit `@platforms//os:netbsd` here the platform would match every OS
++# toolchain, so the constraint is stated outright.
++platform(
++    name = "local_netbsd",
++    constraint_values = [
++        "@platforms//os:netbsd",
++    ],
++    parents = ["@platforms//host"],
++    visibility = ["//visibility:public"],
++)
++
+ # That macOS host platform override adds no constraint to `@platforms//host` yet, its current purpose is to gives the
+ # output directory of the host a name that no other platform could conflict with.
+ # `--experimental_platform_in_output_dir` puts a short name of the target platform in the output directory.
+@@ -59,6 +71,7 @@
+     for os in [
+         "linux",
+         "macos",
++        "netbsd",
+         "windows",
+     ]
+     for cpu in [

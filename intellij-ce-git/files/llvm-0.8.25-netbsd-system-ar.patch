@@ -1,0 +1,102 @@
+Provide the base system's ar for the @llvm//tools:llvm-ar alias on NetBSD.
+
+# The problem
+
+The `cargo_build_script` rule of `@rules_rust` (the `:_bs` build-script target of
+every crate with a build script, created by the `rust_crate` macro of `@rules_rs`)
+declares its private `_llvm_ar` attribute with the `@llvm//tools:llvm-ar` alias as
+default and `allow_single_file = True`. On a NetBSD host the alias resolves to the
+empty placeholder of `platform_llvm_binary()`, because hermetic-llvm publishes no
+toolchain for it, and the single-file check of the attribute fails the analysis of
+every such crate - the first being `anyhow` - before the rule implementation runs.
+The implementation only uses the tool when the cc toolchain's archiver is named
+libtool (the Apple case); on NetBSD it never does, and with an empty AR cc-rs falls
+back to the `ar` on PATH, but the attribute check runs regardless.
+
+# The fix
+
+NetBSD ships `ar` in base (`/usr/bin/ar`), so register a `netbsd_system_ar`
+repository that copies the host binary under the expected name (the same lazy
+pattern as the host_bsdtar repository of llvm-0.8.25-netbsd-host-bsdtar.patch),
+and route the `llvm-ar` alias to it on a netbsd host in `platform_llvm_binary()`.
+The other tools keep the empty `//conditions:default` fallback of
+llvm-0.8.25-netbsd-tool-select-default.patch: `llvm-cov` and `llvm-profdata` are
+already routed to `None` by the netbsd patch of `@rules_rs`, and no other tool has
+a single-file attribute check on this host.
+diff --git a/MODULE.bazel b/MODULE.bazel
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -106,6 +106,13 @@
+ # netbsd_amd64 host ever fetches the repository. See the rule for details.
+ host_bsdtar = use_repo_rule("//:http_bsdtar_archive.bzl", "host_bsdtar_repository")
+ host_bsdtar(name = "bsd_tar_toolchains_netbsd_amd64")
++# NetBSD: hermetic-llvm publishes no toolchain for it, so the @llvm//tools:llvm-ar
++# alias resolves to the empty placeholder of platform_llvm_binary() there, and the
++# single-file attribute check of the cargo_build_script rule of @rules_rust fails on
++# that. The base system's ar (/usr/bin/ar) stands in for the tool. Lazy - only a
++# netbsd host ever fetches the repository. See the rule for details.
++system_ar = use_repo_rule("//:netbsd_system_ar.bzl", "system_ar_repository")
++system_ar(name = "netbsd_system_ar")
+ 
+ 
+ musl = use_extension("//runtimes/musl/extension:musl.bzl", "musl")
+diff --git a/toolchain/selects.bzl b/toolchain/selects.bzl
+--- a/toolchain/selects.bzl
++++ b/toolchain/selects.bzl
+@@ -36,6 +36,14 @@
+     # fallback: analysis succeeds on unsupported hosts, and an action that
+     # would really run one of these tools fails at execution instead.
+     binaries["//conditions:default"] = Label("//tools:unsupported_binary")
++    # llvm-ar is the one tool the analysis needs a real file for on NetBSD: the
++    # cargo_build_script rule of @rules_rust declares its _llvm_ar attribute with
++    # the @llvm//tools:llvm-ar alias as default and allow_single_file = True, and
++    # the single-file check fails on the empty placeholder above. The base system's
++    # ar (/usr/bin/ar) stands in for the tool; see netbsd_system_ar.bzl. The other
++    # tools keep the empty fallback.
++    if binary == "llvm-ar":
++        binaries["@platforms//os:netbsd"] = Label("@netbsd_system_ar//:ar")
+     return select(binaries)
+ 
+ def platform_extra_binary(binary):
+diff --git a/netbsd_system_ar.bzl b/netbsd_system_ar.bzl
+new file mode 100644
+--- /dev/null
++++ b/netbsd_system_ar.bzl
+@@ -0,0 +1,37 @@
++"""Repository rule that provides the base system's `ar` on NetBSD hosts.
++
++The `@llvm//tools:llvm-ar` alias resolves to the empty placeholder of
++`platform_llvm_binary()` on a NetBSD host, because hermetic-llvm publishes no
++toolchain for it. The `cargo_build_script` rule of `@rules_rust` declares its
++`_llvm_ar` attribute with that alias as default and `allow_single_file = True`,
++so the single-file check of the attribute fails the analysis of every crate with
++a build script, before the rule implementation runs. The implementation only
++uses the tool when the cc toolchain's archiver is named libtool (the Apple
++case); on NetBSD it never does, and with an empty AR cc-rs falls back to the
++`ar` on PATH - but the attribute check runs regardless.
++
++NetBSD ships `ar` in base (`/usr/bin/ar`), so this rule copies the host binary
++under the expected name. The registration is lazy - no other host ever fetches
++the repository. See the netbsd branch of `platform_llvm_binary()` in
++`toolchain/selects.bzl`.
++"""
++
++def _system_ar_repository_impl(rctx):
++    result = rctx.execute(["/bin/cp", "/usr/bin/ar", "ar"])
++    if result.return_code != 0:
++        fail("could not copy the base system's ar:\n{}".format(result.stderr))
++    rctx.file(
++        "BUILD.bazel",
++        """\
++package(default_visibility = ["//visibility:public"])
++
++exports_files(["ar"])
++""",
++    )
++
++# Stands in for the @llvm//tools:llvm-ar alias on NetBSD, whose base system ships
++# ar (/usr/bin/ar). `platform_llvm_binary()` resolves this repository's name on a
++# netbsd host; MODULE.bazel registers it lazily, so no other host ever fetches it.
++system_ar_repository = repository_rule(
++    implementation = _system_ar_repository_impl,
++)

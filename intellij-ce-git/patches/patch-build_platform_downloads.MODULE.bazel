@@ -1,0 +1,19 @@
+$NetBSD$
+
+Register the jbr_netbsd_x64 and jbr_runtime_netbsd_x64_extracted repositories in use_repo.
+
+--- build/platform_downloads.MODULE.bazel
++++ build/platform_downloads.MODULE.bazel
+@@ -7,10 +7,12 @@
+     "jbr_darwin_x64",
+     "jbr_linux_aarch64",
+     "jbr_linux_x64",
++    "jbr_netbsd_x64",
+     "jbr_runtime_darwin_aarch64_extracted",
+     "jbr_runtime_darwin_x64_extracted",
+     "jbr_runtime_linux_aarch64_extracted",
+     "jbr_runtime_linux_x64_extracted",
++    "jbr_runtime_netbsd_x64_extracted",
+     "jbr_runtime_windows_aarch64_extracted",
+     "jbr_runtime_windows_x64_extracted",
+     "jbr_windows_aarch64",

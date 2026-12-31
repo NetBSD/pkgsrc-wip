@@ -1,0 +1,16 @@
+$NetBSD$
+
+Give host_netbsd_x64 an empty jmod list: the system JBR ships no jmods, and JLinkArtifactBuildTest does not run on a NetBSD host.
+
+--- jps/jps-builders/BUILD.bazel
++++ jps/jps-builders/BUILD.bazel
+@@ -19,6 +19,9 @@
+         "@community//build:host_darwin_x64": ["@remotejbr25_macos//:jdk-jmods"],
+         "@community//build:host_linux_aarch64": ["@remotejbr25_linux_aarch64//:jdk-jmods"],
+         "@community//build:host_linux_x64": ["@remotejbr25_linux//:jdk-jmods"],
++        # The netbsd runtime toolchain is the system JBR; it ships no jmods of its own, so this branch is empty.
++        # JLinkArtifactBuildTest needs real jmods and does not run on a NetBSD host.
++        "@community//build:host_netbsd_x64": [],
+         "@community//build:host_windows_aarch64": ["@remotejbr25_win_arm64//:jdk-jmods"],
+         "@community//build:host_windows_x64": ["@remotejbr25_win//:jdk-jmods"],
+     }),

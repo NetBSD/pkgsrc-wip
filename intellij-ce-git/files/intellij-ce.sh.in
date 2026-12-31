@@ -1,0 +1,10 @@
+#!/bin/sh
+#
+# Wrapper for IntelliJ IDEA Community Edition.
+#
+# The package ships no JetBrains Runtime of its own: the native launcher resolves the JVM in the
+# order IDEA_JDK -> user configuration -> bundled jbr -> JDK_HOME -> JAVA_HOME, so point it at the
+# jbr25 package (wip/jbr25, ${PREFIX}/java/jbr25) here.
+IDEA_JDK="@PREFIX@/java/jbr25"
+export IDEA_JDK
+exec "@PREFIX@/lib/intellij-ce/bin/idea" "$@"

@@ -1,0 +1,39 @@
+$NetBSD$
+
+Enable C++ toolchain autoconfiguration (the hermetic LLVM toolchains cover darwin/linux/windows only), add the netbsd host_platform config line and the output-dir CPU name overrides.
+
+--- common.bazelrc
++++ common.bazelrc
+@@ -159,7 +159,11 @@
+ common --experimental_platform_in_output_dir
+ 
+ # Do not depend on external environment
+-common --repo_env BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
++#
++# NetBSD exception: the hermetic LLVM toolchains of this tree cover darwin/linux/windows exec platforms only, so
++# without autoconfiguration no @bazel_tools//tools/cpp:toolchain_type matches on this host and every cc_* target
++# fails to resolve. rules_cc then autoconfigures the system compiler (base gcc + libstdc++) instead.
++common --repo_env BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0
+ common --repo_env BAZEL_NO_APPLE_CPP_TOOLCHAIN=1
+ startup --noautodetect_server_javabase
+ 
+@@ -302,6 +306,7 @@
+ common:linux --host_platform=//build/native/platforms:local_linux
+ common:macos --host_platform=//build/native/platforms:local_macos
+ common:windows --host_platform=//build/native/platforms:local_windows
++common:netbsd --host_platform=//build/native/platforms:local_netbsd
+ 
+ # One output directory name for the host platform of every operating system: `bazel-out/local-fastbuild` and
+ # `bazel-out/local-opt-exec`. An action of the host configuration then has the same paths on macOS, Linux and Windows,
+@@ -310,9 +315,11 @@
+ common --experimental_override_platform_cpu_name=//build/native/platforms:local_linux=local
+ common --experimental_override_platform_cpu_name=//build/native/platforms:local_macos=local
+ common --experimental_override_platform_cpu_name=//build/native/platforms:local_windows=local
++common --experimental_override_platform_cpu_name=//build/native/platforms:local_netbsd=local
+ common --experimental_override_platform_cpu_name=@community//build/native/platforms:local_linux=local
+ common --experimental_override_platform_cpu_name=@community//build/native/platforms:local_macos=local
+ common --experimental_override_platform_cpu_name=@community//build/native/platforms:local_windows=local
++common --experimental_override_platform_cpu_name=@community//build/native/platforms:local_netbsd=local
+ 
+ # Rust warnings are errors. The flag applies to the target configuration only, and rules_rust caps the lints of
+ # third-party crates.

@@ -1,0 +1,183 @@
+Teach `@bazel_lib` about NetBSD: host OS detection and the coreutils toolchain.
+
+# 1. `lib/private/repo_utils.bzl` — host OS detection
+
+## The problem
+
+`repo_utils.os()` recognizes only darwin, linux, freebsd and windows, and fails with `unrecognized os` on any other
+host. `repo_utils.platform()` builds on it, so every consumer that names a host repository by `<os>_<arch>` —
+`@rules_rs` toolchain setup, `toml2json` selection, and the platform downloads of this tree — fails at module
+resolution on a NetBSD host, before a single target is analyzed.
+
+## The fix
+
+Add `_is_netbsd`, return `"netbsd"` from `_os()` for it, and export `is_netbsd` on the `repo_utils` struct. The
+architecture side of `_platform()` already works: `uname -m` gives `x86_64`, which the existing `arch_map` normalizes
+to `amd64`, so the host platform token is `netbsd_amd64`.
+
+# 2. `lib/private/coreutils_toolchain.bzl` + `lib/repositories.bzl` — the coreutils toolchain
+
+## The problem
+
+The coreutils toolchains are per-platform repositories that download a published uutils/coreutils binary
+(darwin, linux and windows only). `COREUTILS_PLATFORMS` has no NetBSD entry, so on a NetBSD host no registered
+toolchain matches the exec platform (`//build/native/platforms:local_netbsd` states `@platforms//os:netbsd`, and
+`@platforms//host` adds `@platforms//cpu:x86_64`), and every target that uses the toolchain — e.g. the `copy_file`
+of rules_kotlin's `empty.jar` — fails toolchain resolution with "No matching toolchains found".
+
+## The fix
+
+Add a `netbsd_amd64` platform with the netbsd/x86_64 constraints, and route it in
+`register_coreutils_toolchains()` to a new `coreutils_netbsd_repo()` that downloads nothing: it writes a small
+dispatch wrapper as the toolchain binary. The pkgsrc package sysutils/coreutils installs the GNU tools under
+`g`-prefixed names (`gcp`, `gtar`, ...) to keep the base system names free, so the wrapper maps the subcommand the
+actions pass (`cp`, `tar`, `join`, ...) to `${PREFIX}/bin/g<subcommand>`. The prefix comes from
+`COREUTILS_NETBSD_PREFIX` (default `/usr/pkg`; the pkgsrc Makefile sets it to `${PREFIX}`), and the repository is
+marked non-reproducible because the wrapper names a path outside it. The supported platforms keep their published
+binaries; nothing about them changes.
+diff --git a/lib/private/repo_utils.bzl b/lib/private/repo_utils.bzl
+--- a/lib/private/repo_utils.bzl
++++ b/lib/private/repo_utils.bzl
+@@ -12,6 +12,10 @@
+     """Returns true if the host operating system is FreeBSD"""
+     return rctx.os.name.lower().startswith("freebsd")
+ 
++def _is_netbsd(rctx):
++    """Returns true if the host operating system is NetBSD"""
++    return rctx.os.name.lower().startswith("netbsd")
++
+ def _is_windows(rctx):
+     """Returns true if the host operating system is Windows"""
+     return rctx.os.name.lower().find("windows") != -1
+@@ -23,7 +27,7 @@
+         rctx: rctx
+ 
+     Returns:
+-        The string "windows", "linux", "freebsd" or "darwin" that describes the host os
++        The string "windows", "linux", "freebsd", "netbsd" or "darwin" that describes the host os
+     """
+     if _is_darwin(rctx):
+         return "darwin"
+@@ -31,6 +35,8 @@
+         return "linux"
+     if _is_freebsd(rctx):
+         return "freebsd"
++    if _is_netbsd(rctx):
++        return "netbsd"
+     if _is_windows(rctx):
+         return "windows"
+     fail("unrecognized os")
+@@ -111,6 +117,7 @@
+     is_darwin = _is_darwin,
+     is_linux = _is_linux,
+     is_windows = _is_windows,
++    is_netbsd = _is_netbsd,
+     get_env_var = _get_env_var,
+     get_home_directory = _get_home_directory,
+     os = _os,
+diff --git a/lib/private/coreutils_toolchain.bzl b/lib/private/coreutils_toolchain.bzl
+--- a/lib/private/coreutils_toolchain.bzl
++++ b/lib/private/coreutils_toolchain.bzl
+@@ -38,6 +38,15 @@
+             "@platforms//cpu:aarch64",
+         ],
+     ),
++    # NetBSD: uutils/coreutils publishes no NetBSD binary, so this platform has no entry in
++    # COREUTILS_VERSIONS. register_coreutils_toolchains() routes it to coreutils_netbsd_repo(),
++    # which wraps the GNU coreutils of the sysutils/coreutils package instead of downloading.
++    "netbsd_amd64": struct(
++        compatible_with = [
++            "@platforms//os:netbsd",
++            "@platforms//cpu:x86_64",
++        ],
++    ),
+ }
+ 
+ # https://github.com/uutils/coreutils/releases
+@@ -292,3 +301,50 @@
+         "platform": attr.string(mandatory = True, values = COREUTILS_PLATFORMS.keys()),
+     },
+ )
++
++# NetBSD: the toolchain binary of this platform is not downloaded. uutils/coreutils publishes no
++# NetBSD binary and the Linux builds do not run natively on it. The pkgsrc package
++# sysutils/coreutils installs the GNU tools under g-prefixed names (gcp, gtar, ...) to keep the
++# base system names free; the generated `coreutils` is a dispatch wrapper that maps the
++# subcommand the actions pass (cp, tar, join, ...) to ${PREFIX}/bin/g<subcommand>.
++_COREUTILS_NETBSD_PREFIX_DEFAULT = "/usr/pkg"
++
++_COREUTILS_NETBSD_WRAPPER = """#!/bin/sh
++# @generated by @bazel_lib//lib/private:coreutils_toolchain.bzl
++# NetBSD dispatch wrapper: run the GNU coreutils subcommand of the sysutils/coreutils package.
++tool=$1
++shift
++binary="{prefix}/bin/g$tool"
++if [ ! -x "$binary" ]; then
++    echo "coreutils toolchain: $binary not found; install the sysutils/coreutils package or set COREUTILS_NETBSD_PREFIX" >&2
++    exit 127
++fi
++exec "$binary" "$@"
++"""
++
++def _coreutils_netbsd_repo_impl(rctx):
++    prefix = rctx.os.environ.get("COREUTILS_NETBSD_PREFIX", _COREUTILS_NETBSD_PREFIX_DEFAULT)
++    check = rctx.execute(["test", "-x", prefix + "/bin/gcp"])
++    if check.return_code != 0:
++        fail("COREUTILS_NETBSD_PREFIX='%s' has no bin/gcp; install the sysutils/coreutils package or set COREUTILS_NETBSD_PREFIX" % prefix)
++    rctx.file("coreutils", _COREUTILS_NETBSD_WRAPPER.format(prefix = prefix), executable = True)
++    rctx.file("BUILD.bazel", """load("@bazel_lib//lib/private:coreutils_toolchain.bzl", "coreutils_toolchain")
++
++exports_files(["coreutils"])
++
++coreutils_toolchain(
++    name = "coreutils_toolchain",
++    binary = "coreutils",
++    visibility = ["//visibility:public"],
++)
++""")
++
++    # The wrapper names a path outside the repository, so a repo contents cache entry of one
++    # machine must not be handed to another.
++    return rctx.repo_metadata(reproducible = False)
++
++coreutils_netbsd_repo = repository_rule(
++    implementation = _coreutils_netbsd_repo_impl,
++    doc = "Wraps the system GNU coreutils of NetBSD hosts, which have no published uutils binary",
++    environ = ["COREUTILS_NETBSD_PREFIX"],
++)
+diff --git a/lib/repositories.bzl b/lib/repositories.bzl
+--- a/lib/repositories.bzl
++++ b/lib/repositories.bzl
+@@ -4,7 +4,7 @@
+ load("//lib/private:bats_toolchain.bzl", "BATS_ASSERT_VERSIONS", "BATS_CORE_TEMPLATE", "BATS_CORE_VERSIONS", "BATS_FILE_VERSIONS", "BATS_LIBRARY_TEMPLATE", "BATS_SUPPORT_VERSIONS")
+ load("//lib/private:copy_directory_toolchain.bzl", "COPY_DIRECTORY_PLATFORMS", "copy_directory_platform_repo", "copy_directory_toolchains_repo")
+ load("//lib/private:copy_to_directory_toolchain.bzl", "COPY_TO_DIRECTORY_PLATFORMS", "copy_to_directory_platform_repo", "copy_to_directory_toolchains_repo")
+-load("//lib/private:coreutils_toolchain.bzl", "COREUTILS_PLATFORMS", "coreutils_platform_repo", "coreutils_toolchains_repo", _DEFAULT_COREUTILS_VERSION = "DEFAULT_COREUTILS_VERSION")
++load("//lib/private:coreutils_toolchain.bzl", "COREUTILS_PLATFORMS", "coreutils_netbsd_repo", "coreutils_platform_repo", "coreutils_toolchains_repo", _DEFAULT_COREUTILS_VERSION = "DEFAULT_COREUTILS_VERSION")
+ load("//lib/private:expand_template_toolchain.bzl", "EXPAND_TEMPLATE_PLATFORMS", "expand_template_platform_repo", "expand_template_toolchains_repo")
+ load("//lib/private:source_toolchains_repo.bzl", "source_toolchains_repo")
+ load("//lib/private:zstd_toolchain.bzl", "ZSTD_PLATFORMS", "zstd_binary_repo", "zstd_toolchains_repo")
+@@ -147,11 +147,18 @@
+             Should be True for WORKSPACE users, but false when used under bzlmod extension
+     """
+     for [platform, _] in COREUTILS_PLATFORMS.items():
+-        coreutils_platform_repo(
+-            name = "%s_%s" % (name, platform),
+-            platform = platform,
+-            version = version,
+-        )
++        if platform == "netbsd_amd64":
++            # NetBSD: no published uutils/coreutils binary for it; wrap the system GNU
++            # coreutils instead of downloading. See coreutils_toolchain.bzl.
++            coreutils_netbsd_repo(
++                name = "%s_%s" % (name, platform),
++            )
++        else:
++            coreutils_platform_repo(
++                name = "%s_%s" % (name, platform),
++                platform = platform,
++                version = version,
++            )
+         if register:
+             native.register_toolchains("@%s_toolchains//:%s_toolchain" % (name, platform))
+ 

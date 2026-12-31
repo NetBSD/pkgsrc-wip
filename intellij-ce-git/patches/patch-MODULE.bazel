@@ -1,0 +1,159 @@
+$NetBSD$
+
+Teach the root MODULE.bazel about NetBSD: pin @platforms with the host-OS patch, pin @rules_java with the singlejar patch, and bump @protobuf to 36.2 so the Java runtime matches the gencode of the system protoc (PROTOC_NETBSD).
+
+--- MODULE.bazel
++++ MODULE.bazel
+@@ -3,6 +3,16 @@
+ bazel_dep(name = "bazel_features", version = "1.50.0")
+ bazel_dep(name = "bazel_skylib", version = "1.9.0")
+ bazel_dep(name = "platforms", version = "1.1.0")
++# The host platform extension of @platforms does not know NetBSD as a host OS, so HOST_CONSTRAINTS carries no
++# @platforms//os value on this host and every platform derived from @platforms//host misses the OS constraint -
++# the scrubbed_host platform of rules_jvm, through which its jvm worker deploy jars resolve the runtime
++# toolchain, fails toolchain resolution. The patch teaches the extension to report @platforms//os:netbsd. See
++# the patch header.
++single_version_override(
++    module_name = "platforms",
++    patch_strip = 1,
++    patches = ["//:build/platforms-1.1.0-netbsd-host-os.patch"],
++)
+ bazel_dep(name = "rules_kotlin", version = "2.2.2")
+ archive_override(
+     module_name = "rules_kotlin",
+@@ -12,17 +22,32 @@
+ )
+ 
+ bazel_dep(name = "rules_java", version = "9.6.1")
++# NetBSD: the singlejar C++ tool of @remote_java_tools is compiled from source on this host, and its platform
++# guards do not know NetBSD. The patch embeds the fix as third_party/java_tools-v19.0-netbsd-singlejar.patch and
++# teaches java_tools_repos() to apply it to the remote_java_tools repository of the toolchains extension - the
++# repository must keep the extension repo mapping, whose repo_name aliases resolve the @com_google_protobuf and
++# friends labels of the java_tools BUILD file. See the patch header.
++single_version_override(
++    module_name = "rules_java",
++    patch_strip = 1,
++    patches = ["//:build/rules_java-9.6.1-netbsd-singlejar.patch"],
++)
+ bazel_dep(name = "rules_jvm", version = "0.0.1")
+ bazel_dep(name = "rules_pkg", version = "1.2.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.4")
+-bazel_dep(name = "protobuf", version = "33.4")
++# devel/protobuf (the system protoc named through PROTOC_NETBSD) is 36.2 and generates gencode for the
++# protobuf Java 4.36.x runtime, while the upstream pin of 33.4 ships the 4.33.x runtime that rejects that
++# gencode (e.g. a missing extensionsEquals). Bump the module to 36.2 so the runtime matches the system
++# protoc. The upstream win64-for-arm patch targets the 33.4 tree layout and is dropped - Windows ARM
++# toolchains are never selected on this host.
++bazel_dep(name = "protobuf", version = "36.2")
+ single_version_override(
+     module_name = "protobuf",
+     patch_strip = 1,
+     patches = [
+-        "//:build/jvm-rules/protobuf-33.4-reuse-win64-for-arm.patch",
++        "//:build/protobuf-36.2-netbsd-system-protoc.patch",  # NetBSD: system protoc instead of a downloaded release. See the patch header.
+     ],
+-    version = "33.4",
++    version = "36.2",
+ )
+ 
+ # Root registration outranks the dependency order, so the prebuilt protobuf-java
+@@ -122,6 +147,9 @@
+         "//:build/llvm-0.8.25-msvc-legacy-stdio-definitions.patch",  # TODO: remove that once merged to upstream https://github.com/hermeticbuild/hermetic-llvm/issues/811
+         "//:build/llvm-0.8.25-msvc-windows-subsystem.patch",  # TODO: remove that once merged to upstream https://github.com/hermeticbuild/hermetic-llvm/issues/817
+         "//:build/llvm-0.8.25-msvc-setargv.patch",  # TODO: report to upstream https://github.com/hermeticbuild/hermetic-llvm/issues
++        "//:build/llvm-0.8.25-netbsd-host-bsdtar.patch",  # NetBSD: base-system bsdtar for the source extraction. See the patch header.
++        "//:build/llvm-0.8.25-netbsd-tool-select-default.patch",  # NetBSD: default condition for the @llvm//tools selects. See the patch header.
++        "//:build/llvm-0.8.25-netbsd-system-ar.patch",  # NetBSD: base-system ar for the @llvm//tools:llvm-ar alias. See the patch header.
+     ],
+ )
+ 
+@@ -173,6 +201,18 @@
+ 
+ bazel_dep(name = "rules_python", version = "1.8.0")
+ 
++# NetBSD: rules_python registers hermetic interpreters for darwin, linux and windows only, while the native py rules
++# of @bazel_tools - e.g. @bazel_tools//tools/jdk:proguard_allowlister - resolve the same toolchain type
++# (@rules_python//python:toolchain_type aliases @bazel_tools//tools/python:toolchain_type). On a host without a
++# matching hermetic interpreter their analysis fails. The runtime_env toolchain has no platform constraints and
++# locates the interpreter at action time: its wrapper searches PATH for `python3`, which the pkgsrc Makefile stages
++# as a symlink to the python314 interpreter.
++register_toolchains(
++    "@rules_python//python/runtime_env_toolchains:runtime_env_toolchain",
++    "@rules_python//python/runtime_env_toolchains:runtime_env_py_exec_tools_toolchain",
++    "@rules_python//python/runtime_env_toolchains:runtime_env_py_cc_toolchain",
++)
++
+ kotlin_test_deps = use_repo_rule("//plugins/kotlin:kotlin_test_dependencies.bzl", "kotlin_test_deps")
+ 
+ kotlin_test_deps(name = "kotlin_test_deps")
+@@ -185,6 +225,8 @@
+ 
+ jbr_toolchains = use_extension("@community//build:jbr-toolchains.bzl", "jbr_toolchains")
+ 
++# The netbsd entry is not a download: `build/jbr-toolchains.bzl` creates it from the system JBR the pkgsrc package
++# depends on (wip/jbr25), at the path JBR_NETBSD_HOME names.
+ REMOTE_JBR25_REPOS = ["remotejbr25_" + platform for platform in [
+     "linux",
+     "linux_aarch64",
+@@ -192,6 +234,7 @@
+     "macos_aarch64",
+     "win",
+     "win_arm64",
++    "netbsd",
+ ]]
+ 
+ [use_repo(
+@@ -264,6 +307,15 @@
+ 
+ # Rust, for the dev-distribution tools in //build/dev-dist-tools. rules_rs supplies the Rust toolchains and the
+ # `@rules_rust` facade. The ultimate root declares the same `bazel_dep`, override and toolchain tag.
++# bazel_lib is a transitive dependency of rules_rs, resolved to 3.2.2. The patch teaches `repo_utils.os()` about
++# NetBSD; without it every `<os>_<arch>` host repository lookup fails at module resolution on this host. See the
++# patch header.
++single_version_override(
++    module_name = "bazel_lib",
++    patch_strip = 1,
++    patches = ["//:build/bazel_lib-3.2.2-netbsd.patch"],
++)
++
+ # `BazelProjectStructureTest` requires identical dependencies, overrides and patch files in both roots.
+ bazel_dep(name = "rules_rs", version = "0.2.1")
+ single_version_override(
+@@ -271,6 +323,8 @@
+     patch_strip = 1,
+     patches = [
+         "//:build/rules_rs-0.2.1-bootstrap-toolchain-type.patch",  # TODO: remove that once merged to upstream, with rules_rust-bootstrap-toolchain-type.patch
++        # NetBSD: the exec triples and the toml2json repository of rules_rs. See the patch header.
++        "//:build/rules_rs-0.2.1-netbsd.patch",
+     ],
+ )
+ 
+@@ -299,6 +353,10 @@
+ rust_toolchains.toolchain(
+     edition = "2024",
+     version = "1.99.1",
++    # The hermetic rust-redist manifest of 1.99.1 carries only `rust-std` for NetBSD, not the exec archives, and
++    # the extension would look the missing ones up in the manifest and fail. Upstream static.rust-lang.org
++    # publishes every archive the extension declares, NetBSD included.
++    use_rust_redist = False,
+ )
+ use_repo(rust_toolchains, "default_rust_toolchains")
+ 
+@@ -328,6 +386,8 @@
+         "x86_64-pc-windows-msvc",
+         "aarch64-unknown-linux-gnu",
+         "x86_64-unknown-linux-gnu",
++        # The NetBSD host itself: every dev-dist tool builds and runs here.
++        "x86_64-unknown-netbsd",
+         # No dev-dist tool runs on the two Linux musl triples. The guest agent links `dev-launch` and its crates, and
+         # `:vm-guest-agent-linux-*` builds them for both. The closure checks of `vm` and `air-trace` analyze bt-core for
+         # x86_64 Linux musl, and through bt-core `distpath` and its `anyhow`.
+@@ -357,6 +417,8 @@
+         # A Linux host.
+         "aarch64-unknown-linux-gnu",
+         "x86_64-unknown-linux-gnu",
++        # The NetBSD host itself.
++        "x86_64-unknown-netbsd",
+         # x86_64: the closure checks of `vm` and `air-trace`. No target uses the aarch64 triple today.
+         "aarch64-unknown-linux-musl",
+         "x86_64-unknown-linux-musl",

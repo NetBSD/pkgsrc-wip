@@ -1,0 +1,36 @@
+$NetBSD$
+
+Bump protoc_java_version to 4.36.2 with updated sha256s so the rules_jvm protobuf runtime matches the system protoc gencode (the proto_toolchain_guard fails the analysis otherwise).
+
+--- build/jvm-rules/MODULE.bazel
++++ build/jvm-rules/MODULE.bazel
+@@ -78,7 +78,11 @@
+ )
+ use_repo(test_bazel_tool, "test_bazel_tool")
+ 
+-protoc_java_version = "4.33.4"
++# NetBSD: the root module pins the protobuf module to 36.2 so the Java runtime matches the gencode of the
++# system protoc (PROTOC_NETBSD). The prebuilt runtime jar must be the same release - the proto_toolchain_guard
++# of this module fails the analysis otherwise - hence the version bump here and the sha256 updates of the
++# protobuf-java_http repositories below.
++protoc_java_version = "4.36.2"
+ 
+ protobuf_version = ".".join(protoc_java_version.split(".")[-2:])  # Last 2 parts
+ 
+@@ -167,14 +171,14 @@
+ http_file(
+     name = "protobuf-java_http",
+     downloaded_file_path = "protobuf-java-{}.jar".format(protoc_java_version),
+-    sha256 = "3ca892fd6ea8b37d01bb6917dbc0bf2637548b756753f65a28d4f1d4d982347f",
++    sha256 = "0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da",
+     url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/protobuf/protobuf-java/{}/protobuf-java-{}.jar".format(protoc_java_version, protoc_java_version),
+ )
+ 
+ http_file(
+     name = "protobuf-java-sources_http",
+     downloaded_file_path = "protobuf-java-{}-sources.jar".format(protoc_java_version),
+-    sha256 = "ed30fe6a51c7c15a6f123448304c97185f2039f2aeca9d5e3b4f53de3a4c813c",
++    sha256 = "1120b59082bb0a6ab04ab3b0cd8f175f148d5bf5d7e92fab1524820c14cecad2",
+     url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/protobuf/protobuf-java/{}/protobuf-java-{}-sources.jar".format(protoc_java_version, protoc_java_version),
+ )
+ 

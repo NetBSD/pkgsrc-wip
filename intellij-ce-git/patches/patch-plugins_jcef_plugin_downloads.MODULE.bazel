@@ -1,0 +1,17 @@
+$NetBSD$
+
+Register the jcef_netbsd_repository rule instance for the jcef_netbsd_x64 platform.
+
+--- plugins/jcef/plugin/downloads.MODULE.bazel
++++ plugins/jcef/plugin/downloads.MODULE.bazel
+@@ -9,3 +9,10 @@
+     "jcef_windows_aarch64",
+     "jcef_windows_x64",
+ )
++
++# NetBSD hosts: no jcef archive is published, so the row wraps the tarball the pkgsrc package builds from the
++# wip/jcef natives (see `JCEF_NETBSD_TARBALL` in plugins/jcef/plugin/downloads.bzl).
++jcef_netbsd = use_repo_rule("@community//plugins/jcef/plugin:downloads.bzl", "jcef_netbsd_repository")
++jcef_netbsd(
++    name = "jcef_netbsd_x64",
++)

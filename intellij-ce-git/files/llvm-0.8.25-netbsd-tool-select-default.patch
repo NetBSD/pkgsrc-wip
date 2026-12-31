@@ -1,0 +1,49 @@
+Give the @llvm//tools selects a default on hosts without a published toolchain.
+
+platform_llvm_binary() builds a select() from SUPPORTED_EXECS (darwin, linux and
+windows only) plus the bootstrap-stage settings, with no default condition. On a
+NetBSD host the host platform matches none of the conditions, and every alias in
+//tools that rules_rs/rules_rust reference - llvm-profdata and llvm-cov of the
+rust toolchains, llvm-ar of the cargo build scripts - fails analysis with
+"configurable attribute \"actual\" ... doesn't match this configuration".
+
+NetBSD has no published minimal prebuilt toolchain to select from, so route the
+unmatched configurations to an empty filegroup: analysis succeeds, coverage and
+the libtool archive path stay disabled (the rule documents llvm_cov = None as
+"not instrumented"), and an action that would really run one of these tools on
+an unsupported host fails at execution instead of a confusing analysis error.
+The supported hosts keep matching the stage0/bootstrap conditions first; the
+default never fires there.
+diff --git a/toolchain/selects.bzl b/toolchain/selects.bzl
+--- a/toolchain/selects.bzl
++++ b/toolchain/selects.bzl
+@@ -30,6 +30,12 @@
+     binaries["@llvm//toolchain:bootstrap_stage3_lto_and_fdo_applied"] = Label(
+         "@llvm//toolchain/bootstrap/stage3:" + binary,
+     )
++    # NetBSD: hermetic-llvm publishes no prebuilt toolchain for it, so no
++    # condition above matches the NetBSD host config and the select() of every
++    # @llvm//tools alias fails analysis there. The empty filegroup is the
++    # fallback: analysis succeeds on unsupported hosts, and an action that
++    # would really run one of these tools fails at execution instead.
++    binaries["//conditions:default"] = Label("//tools:unsupported_binary")
+     return select(binaries)
+ 
+ def platform_extra_binary(binary):
+diff --git a/tools/BUILD.bazel b/tools/BUILD.bazel
+--- a/tools/BUILD.bazel
++++ b/tools/BUILD.bazel
+@@ -14,6 +14,13 @@
+     for tool in TOOLCHAIN_BINARIES
+ ]
+ 
++# NetBSD: empty default of the platform_llvm_binary() select() on hosts that
++# have no published prebuilt toolchain. See the patch header.
++filegroup(
++    name = "unsupported_binary",
++    tags = ["manual"],
++)
++
+ py_binary(
+     name = "update_osx_sdk",
+     srcs = ["update_osx_sdk.py"],

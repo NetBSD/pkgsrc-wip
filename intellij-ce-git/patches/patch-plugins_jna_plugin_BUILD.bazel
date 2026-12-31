@@ -1,0 +1,14 @@
+$NetBSD$
+
+Add netbsd_x64 to the JNA plugin platform list.
+
+--- plugins/jna/plugin/BUILD.bazel
++++ plugins/jna/plugin/BUILD.bazel
+@@ -27,6 +27,7 @@
+         "darwin_aarch64",
+         "linux_x64",
+         "linux_aarch64",
++        "netbsd_x64",
+     ],
+     remainder_files = {
+         "lib/jna-plugin.jar": ["intellij.jna.plugin"],

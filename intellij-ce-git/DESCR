@@ -1,0 +1,11 @@
+IntelliJ IDEA Community Edition is a cross-platform IDE for Java and
+the JVM languages (Kotlin, Groovy, Scala), developed by JetBrains.
+The Community Edition provides Java, Kotlin, Groovy and Gradle/Maven
+support, a debugger, refactoring, version control integration and
+plugins for many additional technologies.
+
+This package builds the IDE natively on NetBSD from the
+JetBrains/intellij-community source with Bazel (product version 271).
+It ships no JVM of its own: the bin/intellij-ce wrapper runs the IDE on
+the JetBrains Runtime of wip/jbr25, and the bundled JCEF natives come
+from wip/jcef (which links against wip/libcef).

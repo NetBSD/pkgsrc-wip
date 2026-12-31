@@ -1,0 +1,149 @@
+Teach `@rules_rs` about NetBSD hosts.
+
+# The problem
+
+The `toolchains` extension builds the Rust toolchains for the execution triples in `SUPPORTED_EXEC_TRIPLES`
+(`rs/platforms/triples.bzl`). On a NetBSD host, `repo_utils.platform()` returns `netbsd_amd64`, the extension maps
+it to the Rust triple `x86_64-unknown-netbsd`, and then it fails with `Could not find host Cargo repository for
+netbsd-x86_64` because no declared exec triple matches, so `host_cargo_repos` stays empty.
+
+The `crate` extension parses every `.cargo/config.toml` with `toml2json`, through the `@toml2json_<os>_<arch>`
+repositories its `MODULE.bazel` declares. Those download `hermeticbuild/toml2json` v0.0.26 releases that have no
+NetBSD binary, so `@toml2json_netbsd_amd64` does not exist and the extension fails at the label resolution in
+`_crate_impl` before it resolves a single crate.
+
+# The fix
+
+Add `x86_64-unknown-netbsd` to `SUPPORTED_EXEC_TRIPLES`. The extension then creates the per-triple repositories
+from the static.rust-lang.org archives, the host match succeeds, and `@host_cargo` resolves to the native NetBSD
+cargo. The root `MODULE.bazel` of `@community` sets `use_rust_redist = False` on `rust_toolchains.toolchain()` -
+a change in the pkgsrc package, not in this patch - because the hermetic rust-redist manifest of 1.99.1 carries
+only `rust-std` for NetBSD and the extension would look the missing exec archives up in it and fail.
+
+Declare `@toml2json_netbsd_amd64` as a repository rule that wraps the toml2json binary the pkgsrc package of
+`@community` builds with the system Rust, in the `//file:downloaded` layout `http_file` produces. The binary path
+comes from the `TOML2JSON_NETBSD` environment variable.
+
+The `declare_rustc_toolchains` macro sets the `llvm_cov` and `llvm_profdata` attributes of every `rust_toolchain`
+to the `@llvm//tools:llvm-cov` / `llvm-profdata` aliases. On a NetBSD host those aliases resolve to the empty
+placeholder of `platform_llvm_binary()`, because hermetic-llvm publishes no NetBSD toolchain, and the
+single-file attribute check of `rust_toolchain` fails the analysis. Route them to `None` on NetBSD - the value
+the rule documents as "rust code is not instrumented for coverage", and the accurate state on a host without
+those binaries.
+
+diff --git a/MODULE.bazel b/MODULE.bazel
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -54,6 +54,17 @@
+     ]
+ ]
+ 
++# NetBSD hosts. The releases above carry no NetBSD binary, so the pkgsrc package of
++# `@community` builds toml2json v0.0.26 with the system Rust and names it through the
++# TOML2JSON_NETBSD environment variable; this rule wraps it in the same
++# `//file:downloaded` layout that `http_file` produces, so `run_toml2json` works
++# unchanged. See `rs/private/netbsd_toml2json.bzl`.
++toml2json_netbsd = use_repo_rule("//rs/private:netbsd_toml2json.bzl", "toml2json_netbsd_repository")
++
++toml2json_netbsd(
++    name = "toml2json_netbsd_amd64",
++)
++
+ bazel_dep(name = "bazel_lib", version = "3.0.0")
+ bazel_dep(name = "bazel_features", version = "1.45.0")
+ bazel_dep(name = "bazel_skylib", version = "1.4.1")
+
+diff --git a/rs/platforms/triples.bzl b/rs/platforms/triples.bzl
+--- a/rs/platforms/triples.bzl
++++ b/rs/platforms/triples.bzl
+@@ -70,6 +70,10 @@
+     "aarch64-pc-windows-msvc",
+     "x86_64-apple-darwin",
+     "aarch64-apple-darwin",
++    # NetBSD hosts. The triple is a tier-1-and-2 target already; listing it
++    # here lets the toolchain extension create the host rustc/cargo and the
++    # host cargo match `repo_utils.platform()` == "netbsd_amd64".
++    "x86_64-unknown-netbsd",
+ ]
+ 
+ # See https://doc.rust-lang.org/beta/rustc/platform-support.html
+
+diff --git a/rs/private/netbsd_toml2json.bzl b/rs/private/netbsd_toml2json.bzl
+new file mode 100644
+--- /dev/null
++++ b/rs/private/netbsd_toml2json.bzl
+@@ -0,0 +1,49 @@
++"""Repository rule that provides `toml2json` on NetBSD hosts.
++
++The `crate` extension parses every `.cargo/config.toml` with `toml2json` and resolves the
++binary unconditionally to `@toml2json_<os>_<arch>//file:downloaded` (rs/extensions.bzl,
++`_crate_impl`). The `hermeticbuild/toml2json` v0.0.26 releases that the upstream MODULE.bazel
++downloads for the other platforms carry no NetBSD binary, so on a NetBSD host that repository
++does not exist and the extension fails at the label resolution before a single crate resolves.
++
++The pkgsrc package of `@community` therefore builds toml2json v0.0.26 with the system Rust
++(`lang/rust`) as a build dependency and names the binary through the `TOML2JSON_NETBSD`
++environment variable. This rule wraps it in the same `//file:downloaded` layout that
++`http_file` produces, so `run_toml2json` works unchanged.
++"""
++
++def _toml2json_netbsd_impl(repository_ctx):
++    binary = repository_ctx.os.environ.get("TOML2JSON_NETBSD")
++    if not binary:
++        fail(
++            "TOML2JSON_NETBSD must be an absolute path to a toml2json v0.0.26 binary for " +
++            "NetBSD. The hermeticbuild/toml2json releases carry no NetBSD binary; the " +
++            "pkgsrc package of @community builds it from source with the system Rust. " +
++            "See rs/private/netbsd_toml2json.bzl.",
++        )
++
++    # Mirror the layout `http_file` produces: `file/downloaded` plus the BUILD that
++    # exports it. Write the BUILD first so that the `file` package directory exists
++    # before the symlink goes into it.
++    repository_ctx.file(
++        "file/BUILD",
++        """package(default_visibility = ["//visibility:public"])
++
++exports_files(['downloaded'])
++
++filegroup(
++    name = "file",
++    srcs = ['downloaded'],
++)
++""",
++    )
++    repository_ctx.symlink(binary, "file/downloaded")
++    repository_ctx.file("WORKSPACE", 'workspace(name = "{name}")\n'.format(name = repository_ctx.name))
++
++    # The binary lives outside the repository and may be rebuilt by the package.
++    repository_ctx.repo_metadata(reproducible = False)
++
++toml2json_netbsd_repository = repository_rule(
++    implementation = _toml2json_netbsd_impl,
++    environ = ["TOML2JSON_NETBSD"],
++)
+
+diff --git a/rs/toolchains/declare_rustc_toolchains.bzl b/rs/toolchains/declare_rustc_toolchains.bzl
+--- a/rs/toolchains/declare_rustc_toolchains.bzl
++++ b/rs/toolchains/declare_rustc_toolchains.bzl
+@@ -179,8 +179,18 @@
+                 "@llvm//constraints/windows/abi:gnu": "@llvm//tools:llvm-dlltool",
+                 "//conditions:default": None,
+             }),
+-            llvm_cov = "@llvm//tools:llvm-cov",
+-            llvm_profdata = "@llvm//tools:llvm-profdata",
++            # NetBSD: hermetic-llvm publishes no toolchain for it, so the @llvm//tools:llvm-cov and
++            # llvm-profdata aliases resolve there to the empty placeholder of platform_llvm_binary(),
++            # which fails this rule's single-file attribute check. The rule documents None as "rust code
++            # is not instrumented for coverage" - the accurate state on a host without those binaries.
++            llvm_cov = select({
++                "@platforms//os:netbsd": None,
++                "//conditions:default": "@llvm//tools:llvm-cov",
++            }),
++            llvm_profdata = select({
++                "@platforms//os:netbsd": None,
++                "//conditions:default": "@llvm//tools:llvm-profdata",
++            }),
+             linker = select({
+                 # Bare-metal targets link with the bundled rust-lld, as the Rust target specs do.
+                 # The BPF toolchains below set their own linker.

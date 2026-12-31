@@ -1,0 +1,54 @@
+Unpack the llvm-project sources with the NetBSD base system's bsdtar.
+
+The `bsd_tar_toolchains_<platform>` repositories that `_host_bsdtar_label` resolves
+come from tar.bzl, which ships prebuilt bsdtar binaries for darwin, linux and windows
+only. On a NetBSD host the label points at a repository that was never created and
+the fetch of the llvm-project sources fails during analysis. NetBSD ships bsdtar in
+base (`/usr/bin/tar`, libarchive), so register `bsd_tar_toolchains_netbsd_amd64` as
+a repository rule that copies the host binary under the expected name. The
+registration is lazy - no other host ever fetches the repository.
+diff --git a/MODULE.bazel b/MODULE.bazel
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -101,6 +101,12 @@
+     "bsd_tar_toolchains_windows_amd64",
+     "bsd_tar_toolchains_windows_arm64",
+ )
++# NetBSD: tar.bzl ships prebuilt bsdtar binaries for darwin, linux and windows only;
++# the base system's bsdtar (/usr/bin/tar, libarchive) stands in for it. Lazy - only a
++# netbsd_amd64 host ever fetches the repository. See the rule for details.
++host_bsdtar = use_repo_rule("//:http_bsdtar_archive.bzl", "host_bsdtar_repository")
++host_bsdtar(name = "bsd_tar_toolchains_netbsd_amd64")
++
+ 
+ musl = use_extension("//runtimes/musl/extension:musl.bzl", "musl")
+ use_repo(musl, "musl_libc")
+diff --git a/http_bsdtar_archive.bzl b/http_bsdtar_archive.bzl
+--- a/http_bsdtar_archive.bzl
++++ b/http_bsdtar_archive.bzl
+@@ -243,3 +243,25 @@
+     attrs = _http_bsdtar_archive_attrs,
+     environ = [DEFAULT_CANONICAL_ID_ENV],
+ )
++
++
++def _host_bsdtar_repository_impl(rctx):
++    result = rctx.execute(["/bin/cp", "/usr/bin/tar", "tar"])
++    if result.return_code != 0:
++        fail("could not copy the base system's bsdtar:\n{}".format(result.stderr))
++    rctx.file(
++        "BUILD.bazel",
++        """\
++package(default_visibility = ["//visibility:public"])
++
++exports_files(["tar"])
++""",
++    )
++
++# Stands in for the tar.bzl prebuilt toolchains on NetBSD, whose base system ships
++# bsdtar (/usr/bin/tar, libarchive). `_host_bsdtar_label` resolves this repository's
++# name on a netbsd_amd64 host; MODULE.bazel registers it lazily, so no other host
++# ever fetches it.
++host_bsdtar_repository = repository_rule(
++    implementation = _host_bsdtar_repository_impl,
++)

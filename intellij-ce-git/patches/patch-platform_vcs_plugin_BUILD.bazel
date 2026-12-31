@@ -1,0 +1,14 @@
+$NetBSD$
+
+Add netbsd_x64 to the VCS plugin platform list.
+
+--- platform/vcs/plugin/BUILD.bazel
++++ platform/vcs/plugin/BUILD.bazel
+@@ -61,6 +61,7 @@
+         "darwin_aarch64",
+         "linux_x64",
+         "linux_aarch64",
++        "netbsd_x64",
+     ],
+     remainder_files = {
+         "lib/platform-vcs-plugin.jar": ["intellij.platform.vcs.plugin"],

@@ -1,0 +1,16 @@
+$NetBSD$
+
+Include the netbsd/amd64 binaries the package stages before the build (the sysutils/intellij-fsnotifier fsnotifier and the cargo-built xplat launcher) in the //bin filegroup.
+
+--- bin/BUILD.bazel
++++ bin/BUILD.bazel
+@@ -18,6 +18,9 @@
+     glob([
+         "linux/*/*",
+         "mac/*",
++        # The pkgsrc package of wip/intellij-ce-git copies the NetBSD fsnotifier (sysutils/intellij-fsnotifier) and
++        # the cargo-built xplat launcher (native/XPlatLauncher) into this directory before the build.
++        "netbsd/*/*",
+         "win/*",
+         "win/*/*",
+     ]),

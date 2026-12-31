@@ -1,0 +1,17 @@
+$NetBSD$
+
+Restrict the native-dialog dependency to Linux: NetBSD has no GTK dialog backend, src/ui.rs prints the alert to the console instead.
+
+--- native/XPlatLauncher/Cargo.toml
++++ native/XPlatLauncher/Cargo.toml
+@@ -48,7 +48,9 @@
+ [target.'cfg(target_os = "macos")'.dependencies]
+ core-foundation = "0.10.1"
+ 
+-[target.'cfg(not(any(target_os = "windows", target_os = "macos")))'.dependencies]
++# NetBSD has no GTK dialog backend wired up here; `src/ui.rs` prints the error to the console instead, so the
++# dependency stays Linux-only.
++[target.'cfg(target_os = "linux")'.dependencies]
+ native-dialog = "0.9.7"
+ 
+ [build-dependencies]

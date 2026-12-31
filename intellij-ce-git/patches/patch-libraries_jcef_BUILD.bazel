@@ -1,0 +1,38 @@
+$NetBSD$
+
+NetBSD: bundle the jcef jar built from source by wip/jcef (genuine NetBSD support in OS and
+JCefAppConfig) instead of the JetBrains prebuilt maven jar, whose JCefAppConfig rejects NetBSD.
+The Makefile stages that jar as libraries/jcef/netbsd/jcef.jar; the jvm_library still compiles
+against the maven jar.
+
+--- libraries/jcef/BUILD.bazel
++++ libraries/jcef/BUILD.bazel
+@@ -1,13 +1,27 @@
++load("@rules_java//java:defs.bzl", "java_import")
+ load("@rules_jvm//:jvm.bzl", "jvm_library")
+ load("//platform/build-scripts/bazel-rules:content_module_jar.bzl", "content_module_jar")
+ 
+ ### auto-generated section `dev intellij.libraries.jcef` start
+ content_module_jar(
+-    libraries = ["@lib//:libraries-jcef-jcef"],
++    libraries = [":jcef_netbsd_jar"],
+     module = ":jcef",
+ )
+ ### auto-generated section `dev intellij.libraries.jcef` end
+ 
++### NetBSD port: the dev-dist bundles JetBrains' prebuilt maven jar for intellij.libraries.jcef
++# (org.jetbrains.intellij.deps.jcef:jcef), whose JCefAppConfig rejects NetBSD with "JCEF is not
++# supported on this platform". wip/jcef builds the same JCEF from source with a genuine NetBSD
++# branch (OS.isNetBSD plus NetBSD handling in JCefAppConfig), so the Makefile stages that jar as
++# netbsd/jcef.jar and content_module_jar packs it instead. The jvm_library below still compiles
++# against the maven jar; the NetBSD changes are purely additive, so both jars stay API-compatible.
++java_import(
++    name = "jcef_netbsd_jar",
++    jars = ["netbsd/jcef.jar"],
++    visibility = ["//visibility:public"],
++)
++### end NetBSD port
++
+ ### auto-generated section `build intellij.libraries.jcef` start
+ jvm_library(
+     name = "jcef",

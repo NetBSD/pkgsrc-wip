@@ -1,0 +1,17 @@
+$NetBSD$
+
+Add the netbsd_x64 entry (@platforms//os:netbsd, @platforms//cpu:x86_64) to the platform map of build/BUILD.bazel.
+
+--- build/BUILD.bazel
++++ build/BUILD.bazel
+@@ -145,6 +145,10 @@
+             "@platforms//os:linux",
+             "@platforms//cpu:x86_64",
+         ],
++        "netbsd_x64": [
++            "@platforms//os:netbsd",
++            "@platforms//cpu:x86_64",
++        ],
+         "windows_aarch64": [
+             "@platforms//os:windows",
+             "@platforms//cpu:arm64",

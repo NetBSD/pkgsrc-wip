@@ -1,0 +1,22 @@
+$NetBSD$
+
+Add netbsd_x64 to the JCEF plugin platform list and to the downloaded natives list.
+
+--- plugins/jcef/plugin/BUILD.bazel
++++ plugins/jcef/plugin/BUILD.bazel
+@@ -21,6 +21,7 @@
+         "darwin_x64",
+         "linux_aarch64",
+         "linux_x64",
++        "netbsd_x64",
+         "windows_aarch64",
+         "windows_x64",
+     ],
+@@ -48,6 +49,7 @@
+         "darwin_aarch64",
+         "linux_x64",
+         "linux_aarch64",
++        "netbsd_x64",
+     ],
+     remainder_files = {
+         "lib/jcef-plugin.jar": ["intellij.jcef.plugin"],

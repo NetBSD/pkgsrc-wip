@@ -1,0 +1,63 @@
+$NetBSD$
+
+NetBSD port: merge the NetBSD jnidispatch into the jna jar the content module packs (the packer picks the native source by jar file name), referencing the maven jars by their public copy_file out-file labels - the grouping jvm_import targets are package-private in @lib.
+
+--- libraries/jna/BUILD.bazel
++++ libraries/jna/BUILD.bazel
+@@ -1,15 +1,55 @@
++load("@rules_java//java:defs.bzl", "java_import")
+ load("@rules_jvm//:jvm.bzl", "jvm_library", "jvm_provided_library")
+ load("//platform/build-scripts/bazel-rules:content_module_jar.bzl", "content_module_jar")
+ 
+ ### auto-generated section `dev intellij.libraries.jna` start
+ content_module_jar(
+-    libraries = ["@lib//:libraries-jna-jna"],
++    libraries = [
++        # do not sort,
++        ":jna_platform_jar",
++        ":jna_netbsd_jar",
++    ],
+     module = ":jna",
+     native_lib = "jna",
+     native_lib_dir = "jna",
+ )
+ ### auto-generated section `dev intellij.libraries.jna` end
+ 
++### NetBSD port: the maven jna jar carries no NetBSD jnidispatch, and the dev-dist packer selects the native
++# source of a content module jar by the jar FILE NAME (natives.rs `native_source_index`, via nativelib::
++# `lib_name_from_file`), so the native has to live inside a jar named `jna-*.jar`. `:jna_patched_jar` copies
++# the maven jna jar and appends the NetBSD jnidispatch this package builds from the JNA source -
++# `netbsd/libjnidispatch.so`, staged by the pkgsrc Makefile - as `com/sun/jna/netbsd-x86-64/libjnidispatch.so`.
++# The maven jars are referenced by their `copy_file` OUT-FILE labels - the form `lib.kt libraryJarTargets`
++# records as jarTargets; the `jvm_import` targets grouping them are package-private in @lib, so the platform
++# jar is wrapped in a local `java_import` to hand content_module_jar a visible target that provides JavaInfo.
++# The merge order matches the `@lib//:libraries-jna-jna` export order (platform first), which the packer's
++# first-wins entry resolution sees. The output name pins the JNA version - keep it in sync with JNA_VERSION
++# and the jna distfile of the Makefile.
++java_import(
++    name = "jna_platform_jar",
++    jars = ["@lib//:net.java.dev.jna/jna-platform-5.19.1.jar"],
++    visibility = ["//visibility:public"],
++)
++
++genrule(
++    name = "jna_patched_jar",
++    srcs = [
++        "@lib//:net.java.dev.jna/jna-5.19.1.jar",
++        "netbsd/libjnidispatch.so",
++    ],
++    outs = ["jna-5.19.1.jar"],
++    cmd = "python3 $(location :jna-patch.py) $(location @lib//:net.java.dev.jna/jna-5.19.1.jar) $(location netbsd/libjnidispatch.so) $@",
++    tools = ["jna-patch.py"],
++)
++
++java_import(
++    name = "jna_netbsd_jar",
++    jars = ["jna-5.19.1.jar"],
++    visibility = ["//visibility:public"],
++)
++### end NetBSD port
++
+ ### auto-generated section `build intellij.libraries.jna` start
+ jvm_provided_library(
+     name = "platform_util_provided",
