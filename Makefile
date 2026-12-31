@@ -1435,6 +1435,7 @@ SUBDIR+=	gokrazy-rsync
 SUBDIR+=	goldendict
 SUBDIR+=	golly
 SUBDIR+=	gonepass-git
+SUBDIR+=	gonn
 SUBDIR+=	google-perftools
 SUBDIR+=	googlecl
 SUBDIR+=	goon-linux
