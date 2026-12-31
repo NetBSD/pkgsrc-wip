@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (doggo-1.5.0.tar.gz) = fc9f4e6b85db149e153548b82e8cab7d0e9117716bc91289026da7ab76adc228
-SHA512 (doggo-1.5.0.tar.gz) = 6e02c9befec4381f73183e44c71b42981f8a18874983661806ee82bc172a90e204b9a48e258e68e3a5f7287cfef704f68d093106904d019009d0c8bcb19dcf55
-Size (doggo-1.5.0.tar.gz) = 2544635 bytes
+BLAKE2s (doggo-1.5.1.tar.gz) = 0a735a42064639f4951e7372a128bf7d0e1fc0fc8b9929c8c5934548b3fc2d94
+SHA512 (doggo-1.5.1.tar.gz) = b60e31c48cc1279ace81016d7bfdb4f5668d0c7ecec194f025ad4f3a204beffce1821478840f5c716a8c8942518adb9d685168b63875b5240b45db6566f468c2
+Size (doggo-1.5.1.tar.gz) = 2551190 bytes
 BLAKE2s (github.com__adguard_team_golibs_@v_v0.35.17.mod) = 3cf587903abf76b174506b941ac96cf899ff50478fe6f18038b12f36a7042412
 SHA512 (github.com__adguard_team_golibs_@v_v0.35.17.mod) = 6787ad7369c7026927ce7ab46e0d7799b2da63e5999aa0309d1f3db6c14da29399784a0c1c90b25685efb237718a6191fb26f0d5c76d4401b157df13e6fbc40d
 Size (github.com__adguard_team_golibs_@v_v0.35.17.mod) = 5504 bytes
