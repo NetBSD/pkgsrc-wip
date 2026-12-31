@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.148 2023/04/09 07:28:27 wiz Exp $
 
 DISTNAME=	ocaml-5.5.0
+PKGREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	https://caml.inria.fr/pub/distrib/ocaml-${PKGVERSION_NOREV:R}/
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -62,7 +63,17 @@ INSTALL_MAKE_FLAGS+=	SHELL=${SH:Q}
 INSTALL_UNSTRIPPED=	yes
 .endif
 
-INSTALLATION_DIRS=	share/doc/ocaml
+INSTALLATION_DIRS+=	share/doc/ocaml
+INSTALLATION_DIRS+=	share/examples/ocaml
+
+# this file is changed when packages are installed - it is not user-editable, but
+# its checksum changes when ocaml packages are installed, because their search paths
+# get added there. So treat it as a config file.
+CONF_FILES+=		${PREFIX}/share/examples/ocaml/ld.conf ${PREFIX}/lib/ocaml/ld.conf
+.PHONY: ocaml-ld-conf
+post-install: ocaml-ld-conf
+ocaml-ld-conf:
+	${MV} ${DESTDIR}${PREFIX}/lib/ocaml/ld.conf ${DESTDIR}${PREFIX}/share/examples/ocaml
 
 PRINT_PLIST_AWK+=	{ gsub(/lib\/ocaml\/${PKGMANDIR:S|/|\\/|}/, "lib/ocaml/$${PKGMANDIR}"); }
 PRINT_PLIST_AWK+=	{ if (/\.opt$$/) $$0 = "$${PLIST.ocaml-opt}" $$0 }

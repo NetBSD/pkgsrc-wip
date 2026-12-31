@@ -1673,7 +1673,6 @@ lib/ocaml/int64.ml
 lib/ocaml/int64.mli
 lib/ocaml/lazy.ml
 lib/ocaml/lazy.mli
-lib/ocaml/ld.conf
 lib/ocaml/lexing.ml
 lib/ocaml/lexing.mli
 ${PLIST.ocaml-opt}lib/ocaml/libasmrun-${MACHINE_GNU_PLATFORM}-a100.so
@@ -2680,3 +2679,4 @@ share/doc/ocaml/Changes
 share/doc/ocaml/LICENSE
 share/doc/ocaml/README.adoc
 share/doc/ocaml/README.win32.adoc
+share/examples/ocaml/ld.conf
