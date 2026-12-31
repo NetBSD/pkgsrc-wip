@@ -1,0 +1,6 @@
+$NetBSD$
+
+BLAKE2s (VTK/master.zip) = 5f978d6da8c7139f093c2e4a73b1f31c74f772fb1f2b432c2d93fc07dac423c3
+SHA512 (VTK/master.zip) = d409201af6a24ebae0a441a7bdf2a7ede433e98534e8a79f9f436c8b32f2ba1a727752d4a8151e01a731f48cceaa79045fcdb8a92938c0cdd606dbde5798505b
+Size (VTK/master.zip) = 84638116 bytes
+SHA1 (patch-ThirdParty_freetype_vtkfreetype_include_vtk__freetype__mangle.h) = 886a79dd719ebb1100079d593988c3900485a3f3

@@ -1,0 +1,22 @@
+Packaging  not completed yet
+with at least following issue
+
+
+[ 10%] Building C object ThirdParty/theora/vtktheora/CMakeFiles/vtktheora.dir/lib/mcenc.c.o
+[ 10%] Generating the wrap hierarchy for VTK::CommonCore
+/tmp/wip/vtk-kitware/work/VTK-master/cmake-pkgsrc-build/Common/Core/../../bin/vtkWrapHierarchy-9.7: Shared object "libvtkWrappingTools-9.7.so.1" not found
+--- lib/vtk-9.7/hierarchy/VTK/vtkCommonCore-hierarchy.txt ---
+*** [lib/vtk-9.7/hierarchy/VTK/vtkCommonCore-hierarchy.txt] Error code 1
+
+make[2]: stopped making "Common/Core/CMakeFiles/vtkCommonCore-hierarchy.dir/build" in /tmp/wip/vtk-kitware/work/VTK-master/cmake-pkgsrc-build
+make[2]: 1 error
+
+
+Ref:
+~
+~
+tc145@makoto 20:32:54/261231(~)% find /tmp/wip/vtk-kitware/ -name libvtkWrappingTools-9.7\*
+/tmp/wip/vtk-kitware/work/VTK-master/cmake-pkgsrc-build/lib/libvtkWrappingTools-9.7.so.9.7
+/tmp/wip/vtk-kitware/work/VTK-master/cmake-pkgsrc-build/lib/libvtkWrappingTools-9.7.so.1
+/tmp/wip/vtk-kitware/work/VTK-master/cmake-pkgsrc-build/lib/libvtkWrappingTools-9.7.so
+
