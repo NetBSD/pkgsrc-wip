@@ -1,0 +1,10 @@
+$NetBSD$
+
+BLAKE2s (soie/0.3.1.tar.gz) = 1efbae185dac4fa93e7a98f2197233d2d4fa948a0a6533ac166bcaabe94e1efa
+SHA512 (soie/0.3.1.tar.gz) = f74aa4070c07f1a5dea2a976c026fc3349f7bfc88a5e7298f12261f492313cc10b1ac8b695a85126f8f5bf5424f758dfef92311369e81419ec07c87376ac3e35
+Size (soie/0.3.1.tar.gz) = 3544697 bytes
+SHA1 (patch-browser_wsoie.c) = a3de8730cc162c842b03828365a3f1ad607609f0
+SHA1 (patch-lib_digest.c) = e12edf561fc175fe28c44d27dde5b70cf00ae797
+SHA1 (patch-lib_digest.h) = 5aa617ca97812202e91fbece2202864aa7ccb1a7
+SHA1 (patch-po_Makefile) = f92fb551cb39c91e11902b08e9caedf8eac52d4c
+SHA1 (patch-shell_net.c) = 64b716640bd1655611e0e67fb6acf8503ccb8cfa

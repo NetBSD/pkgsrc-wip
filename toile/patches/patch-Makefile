@@ -1,0 +1,35 @@
+$NetBSD$
+
+NetBSD's install -D is for destdir support.
+
+--- Makefile.orig	2026-12-20 22:41:51.000000000 +0000
++++ Makefile
+@@ -37,18 +37,22 @@ install: all
+ -include $(DEPS)
+ 
+ install: all
+-	install -Dm755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/$(TARGET)
+-	install -Dm644 data/toile.desktop \
++	install -d $(DESTDIR)$(PREFIX)/bin
++	install -m755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/$(TARGET)
++	install -d $(DESTDIR)$(PREFIX)/share/applications
++	install -m644 data/toile.desktop \
+ 		$(DESTDIR)$(PREFIX)/share/applications/toile.desktop
+-	install -Dm644 data/toile.svg \
++	install -d $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps
++	install -m644 data/toile.svg \
+ 		$(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/toile.svg
+-	install -Dm644 data/style.css \
++	install -d $(DESTDIR)$(PREFIX)/share/toile
++	install -m644 data/style.css \
+ 		$(DESTDIR)$(PREFIX)/share/toile/style.css
+-	install -Dm644 data/homepage.html \
++	install -m644 data/homepage.html \
+ 		$(DESTDIR)$(PREFIX)/share/toile/homepage.html
+ 	for l in `cat po/LINGUAS`; do \
+ 		[ -f data/homepage.$$l.html ] || continue; \
+-		install -Dm644 data/homepage.$$l.html \
++		install -m644 data/homepage.$$l.html \
+ 			$(DESTDIR)$(PREFIX)/share/toile/homepage.$$l.html; \
+ 	done
+ 	$(MAKE) -C po install DESTDIR=$(DESTDIR) PREFIX=$(PREFIX)

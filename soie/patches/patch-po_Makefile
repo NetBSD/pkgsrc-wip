@@ -1,0 +1,16 @@
+$NetBSD$
+
+NetBSD's install uses -D for destdir.
+
+--- po/Makefile.orig	2026-12-31 11:14:38.646087025 +0000
++++ po/Makefile
+@@ -14,7 +14,8 @@ install: all
+ 
+ install: all
+ 	for l in $(LINGUAS); do \
+-		install -Dm644 $$l.mo \
++		install -d $(DESTDIR)$(LOCALEDIR)/$$l/LC_MESSAGES; \
++		install -m644 $$l.mo \
+ 			$(DESTDIR)$(LOCALEDIR)/$$l/LC_MESSAGES/$(GETTEXT_PACKAGE).mo; \
+ 	done
+ 

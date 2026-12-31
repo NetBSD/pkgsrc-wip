@@ -1,0 +1,12 @@
+@comment $NetBSD$
+bin/toile
+share/applications/toile.desktop
+share/icons/hicolor/scalable/apps/toile.svg
+share/locale/fr/LC_MESSAGES/toile.mo
+share/locale/ko/LC_MESSAGES/toile.mo
+share/locale/tr/LC_MESSAGES/toile.mo
+share/locale/zh_CN/LC_MESSAGES/toile.mo
+share/toile/homepage.fr.html
+share/toile/homepage.html
+share/toile/homepage.tr.html
+share/toile/style.css

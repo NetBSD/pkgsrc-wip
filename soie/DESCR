@@ -1,0 +1,3 @@
+A lightweight HTML/CSS rendering engine in C99 with a small reference
+browser. No toolkit, no JavaScript in the core, built to render
+modern pages on old machines.

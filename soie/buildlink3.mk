@@ -1,0 +1,12 @@
+# $NetBSD$
+
+BUILDLINK_TREE+=	soie
+
+.if !defined(SOIE_BUILDLINK3_MK)
+SOIE_BUILDLINK3_MK:=
+
+BUILDLINK_API_DEPENDS.soie+=	soie>=0.3.1
+BUILDLINK_PKGSRCDIR.soie?=	../../wip/soie
+.endif	# SOIE_BUILDLINK3_MK
+
+BUILDLINK_TREE+=	-soie

@@ -1,0 +1,7 @@
+$NetBSD$
+
+BLAKE2s (1.6.tar.gz) = 5fe597b2ac4ac8fa258743874363354a04ccea3262bcf848e5bd6ef45fdc8f8b
+SHA512 (1.6.tar.gz) = 88cf724c1b4d59362f17462b79dd77cd9c15ec411bc3c2710ca1b739aa519942ff06be955297fad928a0f9d4cab41292e2fe146f629707c092ea09d92017bd41
+Size (1.6.tar.gz) = 101690 bytes
+SHA1 (patch-Makefile) = 8652d755a12cec9a3d0944fd99bf7c8ef784b09f
+SHA1 (patch-po_Makefile) = b1193b432aeec9bfd1d1ab1727dc20b278af255e

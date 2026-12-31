@@ -1,0 +1,7 @@
+Lightweight Web Browser for SliTaz GNU/Linux
+
+Toile is built on GTK 3 and WebKitGTK 4.1, written in C99, and
+follows the suckless philosophy:  minimal, single binary, compile-time
+configuration.
+
+"Toile" is French for "web" / "canvas".
