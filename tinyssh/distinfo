@@ -1,6 +1,6 @@
 $NetBSD$
 
-BLAKE2s (tinyssh-20261101.tar.gz) = 2e5bebc32803b912db8e73bbfcf92603998fe041324ee7f033783c874314151f
-SHA512 (tinyssh-20261101.tar.gz) = 862d53225f28b5c9f4af9dbd182557abc9da5d5083843302c5c08e415de8ec09212273d35fd069ba7ce305d096a90cf22f0f449f0f295d790c223ce66a924a8c
-Size (tinyssh-20261101.tar.gz) = 319417 bytes
+BLAKE2s (tinyssh-20261229.tar.gz) = 5161bf5de0c04a4f6f1fbd8ff50f651fd1044efb0e0b3687f2b78df70a1082ab
+SHA512 (tinyssh-20261229.tar.gz) = b2dbba25b38dadca134e33fd4e845073297fd93ef83c0c764920abd0e4e746f6df2b33cab95d8db8c71cfbd6efa228e17e183082de53cb3dfb1cfdf20bbb1be2
+Size (tinyssh-20261229.tar.gz) = 338886 bytes
 SHA1 (patch-Makefile) = d9a306ce62d0b21d8ae751321affce1e6b514069
