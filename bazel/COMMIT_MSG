@@ -1,4 +1,4 @@
-Update wip/bazel from 6.4.0 to 9.3.2 for NetBSD.
+Update devel/bazel from 6.4.0 to 9.3.2 for NetBSD.
 
 Regenerate all NetBSD patches against the upstream 9.3.2 source tree and
 retune the self-host bootstrap so it builds on NetBSD amd64:
