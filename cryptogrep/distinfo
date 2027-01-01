@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (cryptogrep-1.3.0.tar.gz) = dab4315be5ae262512b515e0f3ccb7d7cafbeda02b6992d39aa0f1d63bd9348d
+SHA512 (cryptogrep-1.3.0.tar.gz) = 568fd035fddc0d4574fc29559103fff492001f291e4d611608a304b818dc0b729918166dbd6a64c16f114aade1d8679518ee44e2f73700e97348f747855279e1
+Size (cryptogrep-1.3.0.tar.gz) = 6191032 bytes
