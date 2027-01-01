@@ -1,8 +1,0 @@
-Build problem on NetBSD.
-
-# gonn/internal/faults
-internal/faults/faults.go:52:17: undefined: unix.Statfs
-internal/faults/faults.go:55:19: st.Bavail undefined (type "golang.org/x/sys/unix".Statfs_t has no field or method Bavail)
-internal/faults/faults.go:55:39: st.Bsize undefined (type "golang.org/x/sys/unix".Statfs_t has no field or method Bsize)
-
-https://github.com/isotopp/gonn/issues/4
