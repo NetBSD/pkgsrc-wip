@@ -1,5 +1,4 @@
 # $NetBSD: Makefile,v 1.1 2024/07/18 12:19:48 ryoon Exp $
-#
 
 DISTNAME=	apache-tomcat-${TOMCAT_VER}
 CATEGORIES=	www
@@ -9,14 +8,6 @@ MAINTAINER=	ryoon@NetBSD.org
 HOMEPAGE=	https://tomcat.apache.org/
 COMMENT=	Implementation of Java Servlet and JavaServer Pages technologies
 LICENSE=	apache-2.0
-
-CONFLICTS+=	apache-tomcat55-[0-9]*
-CONFLICTS+=	apache-tomcat6-[0-9]*
-CONFLICTS+=	apache-tomcat7-[0-9]*
-CONFLICTS+=	apache-tomcat8-[0-9]*
-CONFLICTS+=	apache-tomcat85-[0-9]*
-CONFLICTS+=	apache-tomcat9-[0-9]*
-CONFLICTS+=	apache-tomcat10-[0-9]*
 
 NO_BUILD=	yes
 USE_LANGUAGES=	# none
