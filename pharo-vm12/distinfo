@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (PharoVM-v12.0.3-beta+33.23e5a5a-Linux-x86_64-c-src.zip) = 362d548ac59a92f00d517808c8a141812a50c618ce35124f7862ba41f556bac2
-SHA512 (PharoVM-v12.0.3-beta+33.23e5a5a-Linux-x86_64-c-src.zip) = e8834abc78330a2c1f4802864cd225a973623d11ca59d1d8ac6c609c477a6ed6e22a098c249e5177b03d4beacb671965432365607ff8a5ff3755019c56dced03
-Size (PharoVM-v12.0.3-beta+33.23e5a5a-Linux-x86_64-c-src.zip) = 4487823 bytes
+BLAKE2s (PharoVM-v12.0.8-beta+0.58b42c9-Linux-x86_64-c-src.zip) = f8ed65635646faebd79d0b8572c70ade04ad1dd956a500ec2ea768aa05ad5b3d
+SHA512 (PharoVM-v12.0.8-beta+0.58b42c9-Linux-x86_64-c-src.zip) = 10523d1c23c8216b0cbb4fc23ea56f102a6ed5217ad2970df069b4d3bdd09cfd5cc97033b307b4666593479be11b8e50ea3334c6fa992f12fb240773bb5afc57
+Size (PharoVM-v12.0.8-beta+0.58b42c9-Linux-x86_64-c-src.zip) = 4509194 bytes
 SHA1 (patch-CMakeLists.txt) = e2e2f12c7195ed2cdc16fedd009c19bae8c04edb
 SHA1 (patch-cmake_OpenBSD.cmake) = 192a285ba8baeb3dd609123792fa990ae1321169
 SHA1 (patch-cmake_importCairo.cmake) = 2985bc5d3af82068d3ff50849dd15650040d2938
