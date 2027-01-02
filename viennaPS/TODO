@@ -1,0 +1,44 @@
+This package claims that ViennaPS asks for following source to download from github
+
+
+ make distinfo && make clean && make |& grep Adding 
+
+will show following lines:
+
+-- CPM: Adding package ViennaCore@2.4.0 (v2.4.0)
+-- CPM: Adding package PackageProject@1.13.0 (v1.13.0)
+-- CPM: Adding package ViennaRay@4.5.0 (v4.5.0)
+-- CPM: Adding package ViennaLS@5.11.0 (v5.11.0)
+-- CPM: Adding package ViennaCS@2.1.2 (v2.1.2)
+
+
+
+now manually downloaded following files: (by GITHUB conversion by pkgsrc framework)
+-rw-r--r--  1 makoto  wheel  3795015 Jan  2 16:59 ../../distfiles/viennaCS-2.1.2.tar.gz
+-rw-r--r--  1 makoto  wheel   231419 Jan  2 17:26 ../../distfiles/viennaCore-2.4.0.tar.gz
+-rw-r--r--  1 makoto  wheel   164264 Jan  2 17:28 ../../distfiles/viennaLS-4.5.0.tar.gz
+-rw-r--r--  1 makoto  wheel  8045594 Jan  2 17:16 ../../distfiles/viennaPS-4.8.0.tar.gz
+-rw-r--r--  1 makoto  wheel  1415291 Jan  2 17:04 ../../distfiles/viennaRay-4.5.0.tar.gz
+-rw-r--r--  1 makoto  wheel   617120 Jan  2 21:14 ../../distfiles/nanoflann-2.1.1.tar.gz
+-rw-r--r--  1 makoto  wheel     9061 Jan  2 21:04 ../../distfiles/PackageProject.cmake-1.13.0.tar.gz
+
+
+https://github.com/TheLartians/PackageProject.cmake/
+
+https://github.com/jlblancoc/nanoflann/
+-rw-r--r--  1 makoto  wheel  617120 Jan  2 21:14 ../../distfiles/nanoflann-2.1.1.tar.gz
+
+
+(above are 'make upload-distfiles' for debug)
+
+to be populated respectively
+
+    /tmp/wip/viennaPS-proto/work/ViennaPS-4.8.0/cmake-pkgsrc-build/_deps/viennacore-src
+    /tmp/wip/viennaPS-proto/work/ViennaPS-4.8.0/cmake-pkgsrc-build/_deps/packageproject-src
+    /tmp/wip/viennaPS-proto/work/ViennaPS-4.8.0/cmake-pkgsrc-build/_deps/viennaray-src
+    /tmp/wip/viennaPS-proto/work/ViennaPS-4.8.0/cmake-pkgsrc-build/_deps/viennals-src
+    /tmp/wip/viennaPS-proto/work/ViennaPS-4.8.0/cmake-pkgsrc-build/_deps/viennacs-src
+
+the correct directory where nanoflann is located (populated) is not unknwon yet
+
+

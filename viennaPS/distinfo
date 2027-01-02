@@ -1,0 +1,27 @@
+$NetBSD$
+
+BLAKE2s (PackageProject.cmake-1.13.0.tar.gz) = 8bf81c48c95f3dbc2bc554a993edfbb73e67f22596b92b332a58b75b38ddb755
+SHA512 (PackageProject.cmake-1.13.0.tar.gz) = 3cf0523bddc213f206ed0ca57803550cb7db9e293392d3741138be47f49d9027ef517e1656235a349a62b492d35c3fc677714dc00afe59e2d36144a9689cfa8f
+Size (PackageProject.cmake-1.13.0.tar.gz) = 9061 bytes
+BLAKE2s (ViennaPS-4.8.0.tar.gz) = 3a11785bc560d29b56a5803e5e4f6e88c2198e8473e1c2d4eae6efb24d834ab9
+SHA512 (ViennaPS-4.8.0.tar.gz) = fb58796cff157199f3b89974316dfe0cd1c06a8972249a6d14579cce42108150ffdc802569ce25fc3bc6bd12c954fc169e53924cb9a0f7322df05a828a084e7c
+Size (ViennaPS-4.8.0.tar.gz) = 8045594 bytes
+BLAKE2s (nanoflann-2.1.1.tar.gz) = 050d40e15c26f763ba2dfa62a10731ad6e73cdfd1a47a920a755faa05f45b3bd
+SHA512 (nanoflann-2.1.1.tar.gz) = 86b46fb8de98583061ec08fac763344ebea8fbd858be6b95c2820172ecc5d0672cc52552a8c8122f3e148db735eb0501f7690e6fa590b87ff362c0c2c7eb8ef6
+Size (nanoflann-2.1.1.tar.gz) = 617120 bytes
+BLAKE2s (viennaCS-2.1.2.tar.gz) = bb882ecc774755d6a1fd1074c28354787e12dce131cd28e30cd0e9587f60a8db
+SHA512 (viennaCS-2.1.2.tar.gz) = 55c10e84229f110297372c1553517d611921a58d5f7a55fdc114e2d0c569d8ab4cfa8641b42f63ad9a55e7214a856de6089f71c9ec7a9d14eb86f3b1b44ba9fb
+Size (viennaCS-2.1.2.tar.gz) = 3795015 bytes
+BLAKE2s (viennaCore-2.4.0.tar.gz) = 59d3b57d798cff159b8e9345373a1677ea0687a8fbfa4a30872f690278a5bb15
+SHA512 (viennaCore-2.4.0.tar.gz) = 6259a041c8ac9cb1b9e89496ea0dee5b450aafaf7854b2d67e00d5519c08f86e4c26be5107ad262a0af359daf7f13787ac3634b3e1a3b544157290b7b277bcf1
+Size (viennaCore-2.4.0.tar.gz) = 231419 bytes
+BLAKE2s (viennaLS-4.5.0.tar.gz) = 6a509dd8a683f546b6b3952fec22c03a8016c5545be820bc41161fd79b1c077e
+SHA512 (viennaLS-4.5.0.tar.gz) = 0a69fd918ff7d5193760f7deac30e0f0e7839416eb5ecfe2271144372aea01a3f68221b9e7b46c3f292007f4f8d0fe494439c78799cb33a3ff386a8d8e62b2f0
+Size (viennaLS-4.5.0.tar.gz) = 164264 bytes
+BLAKE2s (viennaPS-4.8.0.tar.gz) = 3a11785bc560d29b56a5803e5e4f6e88c2198e8473e1c2d4eae6efb24d834ab9
+SHA512 (viennaPS-4.8.0.tar.gz) = fb58796cff157199f3b89974316dfe0cd1c06a8972249a6d14579cce42108150ffdc802569ce25fc3bc6bd12c954fc169e53924cb9a0f7322df05a828a084e7c
+Size (viennaPS-4.8.0.tar.gz) = 8045594 bytes
+BLAKE2s (viennaRay-4.5.0.tar.gz) = dc49a21bc1d5b86d44e6b14cb78613c32b89b2d562eca365a1b886ff2ff1a5aa
+SHA512 (viennaRay-4.5.0.tar.gz) = c53939d820c20d83eb88bb106d09d0d52b3f078b336c995f5e60692019771b3dd50bd28a7764b7ee0fa0e113cd1f33b305298d4b15df01959001fe486658fcc2
+Size (viennaRay-4.5.0.tar.gz) = 1415291 bytes
+SHA1 (patch-cmake_cpm.cmake) = 96bc3da6af44c20b35c525c798acaa5e2f162b12
