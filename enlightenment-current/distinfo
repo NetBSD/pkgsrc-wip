@@ -1,8 +1,8 @@
 $NetBSD$
 
-BLAKE2s (enlightenment-0.28.0.tar.xz) = a1835529114923dc824820b2374029a1f1654d4500dc209c83ba822950e03c5c
-SHA512 (enlightenment-0.28.0.tar.xz) = 5b9e4ad90943ceec985b48f4befb59e5311d23e388eab0ff860470184f40e0ad00eab29aebe18b4a106163bbd626af058704132d14878d26705260ea2209df51
-Size (enlightenment-0.28.0.tar.xz) = 410531124 bytes
+BLAKE2s (enlightenment-0.28.1.tar.xz) = 6d6fd6d69bf1c279c91fc677280de424bde5e4f3b366d9205175844906ce1c08
+SHA512 (enlightenment-0.28.1.tar.xz) = f04a2c93a274875ca878d7dd05b1e6627a0d6f045b50a75ef94878f21937b2b45bf6c3bb6d27724749020ce4b7e9269e228b6f28f3d3e928cdc08508c15f23b9
+Size (enlightenment-0.28.1.tar.xz) = 410535336 bytes
 SHA1 (patch-data_etc_meson.build) = da003d08faf0634549a264799313be6382956068
 SHA1 (patch-meson.build) = b753950d9ab5aa6d8b596fc7bba0f9dc54a7c197
 SHA1 (patch-src_bin_e__ckpasswd__main.c) = 4819d97cd4fc15197db31524a1bfea0c8fb2f1b9

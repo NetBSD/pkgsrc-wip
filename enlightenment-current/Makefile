@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 0.2 2018/09/06 16:15:10 andyb Exp $
 
-DISTNAME=	enlightenment-0.28.0
+DISTNAME=	enlightenment-0.28.1
 PKGNAME=	${DISTNAME:S/enlightenment/enlightenment-current/}
 PKGREVISION=	1
 CATEGORIES=	wm
