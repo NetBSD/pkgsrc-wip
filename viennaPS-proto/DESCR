@@ -1,0 +1,21 @@
+(this package is only for debug viennaPS, github downloading)
+
+ViennaPS is a header-only C++ library for process and
+topography simulation in microelectronic fabrication. It
+models the evolution of 2D and 3D surfaces during etching,
+deposition, oxidation, and related steps, combining advanced
+level-set methods for surface evolution with Monte Carlo ray
+tracing for flux calculation and physics-based solvers for
+coupled processes. The oxidation model couples
+stress-dependent oxidant diffusion and interface reaction with
+the viscoelastic flow of the oxide and the deformation of the
+nitride mask.
+
+ViennaPS supports both physics-based process models and fast
+emulation approaches, enabling flexible and efficient
+development of semiconductor processes. It can be easily
+integrated into existing C++ projects and also provides Python
+bindings for use in Python-based workflows. The library is
+actively developed and continuously improved to address the
+needs of process and topography simulation in
+microelectronics.

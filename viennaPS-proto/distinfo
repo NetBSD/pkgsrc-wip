@@ -1,0 +1,6 @@
+$NetBSD$
+
+BLAKE2s (ViennaPS/ViennaPS-4.8.0.tar.gz) = 3a11785bc560d29b56a5803e5e4f6e88c2198e8473e1c2d4eae6efb24d834ab9
+SHA512 (ViennaPS/ViennaPS-4.8.0.tar.gz) = fb58796cff157199f3b89974316dfe0cd1c06a8972249a6d14579cce42108150ffdc802569ce25fc3bc6bd12c954fc169e53924cb9a0f7322df05a828a084e7c
+Size (ViennaPS/ViennaPS-4.8.0.tar.gz) = 8045594 bytes
+SHA1 (patch-cmake_cpm.cmake) = 96bc3da6af44c20b35c525c798acaa5e2f162b12
