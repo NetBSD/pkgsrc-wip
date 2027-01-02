@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (CPM.cmake-0.43.2.tar.gz) = e84527757940c00711ed2b3ab23a34ffa6a7c40a9b63d1630353627b6f5a960e
+SHA512 (CPM.cmake-0.43.2.tar.gz) = 2e68dbed1f73d151a9dd5d1134d5a6ef7ccc18984d6daf47c4ed60acd775424430044a764670edcfab04e00ac8449a1dc9268fb0d4a32d7af08bafc375cfe1bd
+Size (CPM.cmake-0.43.2.tar.gz) = 112153 bytes
