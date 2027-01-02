@@ -1,5 +1,13 @@
-cad/kicad-packages3d: Update to 10.0.6
+cad/kicad-packages3d: Update to 10.0.9
 
-changes since 8.0.6:
-518 new 3D models
-switch to .step format, dramatically reducing the install size of the 3D models
+10.0.9 (2026-12-12)
+
+3 changes, includes 2 new models.
+
+10.0.8 (2026-10-30):
+
+4 change, includes 4 new models.
+
+10.0.7 (2026-10-07):
+
+1 change, includes 1 new model.

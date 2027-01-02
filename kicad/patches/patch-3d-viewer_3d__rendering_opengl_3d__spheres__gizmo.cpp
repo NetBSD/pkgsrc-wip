@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-3d-viewer_3d__rendering_opengl_3d__spheres__gizmo.cpp,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 no match for 'operator*' (operand types are 'double' and 'const glm::vec3'
 {aka 'const glm::vec<3, float, glm::packed_highp>'})

@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-common_api_api__handler__common.cpp,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 Avoid conflict with major()/minor() macro from sys/types.h.
 

@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-common_spacenav_libspnav__driver.h,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 Add NetBSD support.
 

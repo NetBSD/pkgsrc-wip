@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-3d-viewer_dialogs_panel__preview__3d__model.h,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 Add NetBSD support.
 

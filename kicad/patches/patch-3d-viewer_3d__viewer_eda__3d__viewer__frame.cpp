@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-3d-viewer_3d__viewer_eda__3d__viewer__frame.cpp,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 Add NetBSD support.
 

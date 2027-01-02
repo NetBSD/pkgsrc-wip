@@ -1,4 +1,4 @@
-$NetBSD: patch-eeschema_sim_sim_model_tline.cpp,v 1.1 2023/06/06 10:20:58 bouyer Exp $
+$NetBSD: patch-eeschema_sim_sim_model_tline.cpp,v 1.2 2026/09/29 16:11:56 bouyer Exp $
 
 Needs isnan in scope on NetBSD.
 

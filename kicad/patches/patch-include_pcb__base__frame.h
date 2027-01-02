@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-include_pcb__base__frame.h,v 1.1 2026/09/29 16:11:56 bouyer Exp $
 
 Add NetBSD support.
 

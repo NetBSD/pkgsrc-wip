@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.15 2024/11/23 10:11:58 mef Exp $
+$NetBSD: distinfo,v 1.16 2026/09/29 16:14:06 bouyer Exp $
 
-BLAKE2s (kicad-symbols-10.0.6.tar.bz2) = 520f8c5eb91b9aa1e5f6bf82007f97395d414fd3498978cf2a1e4e7b09ae274a
-SHA512 (kicad-symbols-10.0.6.tar.bz2) = 18780c17f0218edf1d743f7a945a3726d365713b150d60571f5a7ca8e3dfa9fd2c010aa05557330de56eab86143d9e3464b606eba4672a067ae2e7b42774a675
-Size (kicad-symbols-10.0.6.tar.bz2) = 4253898 bytes
+BLAKE2s (kicad-symbols-10.0.9.tar.bz2) = 0895e953b78727aeb49dcc885b6e44666af1155af2e49b394a4af694e7d7582f
+SHA512 (kicad-symbols-10.0.9.tar.bz2) = 1556ce22a7e9310d20992605f212d56ef4c54c5579f400daa51c4559cda40090df08c318d4832f8c9c8081c1ed8a23667997662c36ae514c4e9a627b1603eb88
+Size (kicad-symbols-10.0.9.tar.bz2) = 4377595 bytes

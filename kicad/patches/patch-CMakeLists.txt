@@ -1,4 +1,4 @@
-$NetBSD: $
+$NetBSD: patch-CMakeLists.txt,v 1.9 2026/09/29 16:11:56 bouyer Exp $
 
 export Protobuf_INCLUDE_DIR from protobuf::libprotobuf, for use in
 api/CMakeLists.txt

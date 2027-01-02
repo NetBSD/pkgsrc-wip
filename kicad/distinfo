@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.29 2024/11/20 01:29:49 mef Exp $
+$NetBSD: distinfo,v 1.31 2026/09/29 16:11:56 bouyer Exp $
 
-BLAKE2s (kicad-10.0.6.tar.bz2) = 3724d0ea4490077a06219cc5b603cf05fe3aeab5a11b9d0f03080f06301095ea
-SHA512 (kicad-10.0.6.tar.bz2) = 5fd23c26c36d39ce7b58ba224bbce843b708e945806e3c303707a4216b644a8993a6d956078b5f4edb029bcb70e5489411daee23ae471386109cf631ce1d8201
-Size (kicad-10.0.6.tar.bz2) = 232821863 bytes
+BLAKE2s (kicad-10.0.9.tar.bz2) = cfdb94f9912f1bfe69b8888d646bbd7cf13626a554dd5ccee334e4d4d7433820
+SHA512 (kicad-10.0.9.tar.bz2) = 5d3bb191b93643f32a3a7c27973e2ca9d212cde29c5cd6932ccf9680052b28f77f252d07e0fa06c5377ea988be395b844f71f16d2d3b2120ef083212f7fbf0e1
+Size (kicad-10.0.9.tar.bz2) = 235262401 bytes
 SHA1 (patch-3d-viewer_3d__rendering_opengl_3d__spheres__gizmo.cpp) = c78959f9f10de3f9884ab64bf26f4c4f5f813cde
 SHA1 (patch-3d-viewer_3d__viewer_eda__3d__viewer__frame.cpp) = ec756e9952b2e3614384b86782e28c5bc8c42c1b
 SHA1 (patch-3d-viewer_3d__viewer_eda__3d__viewer__frame.h) = 41dfce6f955d6af543ae3536f3105727db86c7bf

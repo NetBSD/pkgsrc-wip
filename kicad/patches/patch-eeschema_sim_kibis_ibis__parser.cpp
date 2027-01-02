@@ -1,4 +1,4 @@
-$NetBSD: patch-eeschema_sim_kibis_ibis__parser.cpp,v 1.1 2023/02/13 07:59:01 tnn Exp $
+$NetBSD: patch-eeschema_sim_kibis_ibis__parser.cpp,v 1.2 2026/09/29 16:11:56 bouyer Exp $
 
 Needs isnan in scope on NetBSD.
 

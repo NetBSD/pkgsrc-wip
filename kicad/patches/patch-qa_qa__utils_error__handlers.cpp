@@ -1,4 +1,4 @@
-$NetBSD$
+$NetBSD: patch-qa_qa__utils_error__handlers.cpp,v 1.1 2026/09/29 16:11:57 bouyer Exp $
 
 Add NetBSD support.
 

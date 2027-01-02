@@ -1,4 +1,4 @@
-@comment $NetBSD$
+@comment $NetBSD: PLIST,v 1.10 2026/09/29 16:14:34 bouyer Exp $
 share/kicad/template/A2_ISO5457-1999_ISO7200-2004-compact_ASMEY1435-2014_EN.kicad_wks
 share/kicad/template/A2_ISO5457-1999_ISO7200-2004-compact_DE.kicad_wks
 share/kicad/template/A2_ISO5457-1999_ISO7200-2004-compact_EN.kicad_wks

@@ -1,49 +1,505 @@
-cad/kicad: Update to 10.0.6
+cad/kicad: Update to 10.0.9
 
-important changes since 8.0.6:
-see https://www.kicad.org/blog/2025/02/Version-9.0.0-Released/
-and https://www.kicad.org/blog/2026/03/Version-10.0.0-Released/
-for details, with screen captures and video
+10.0.9 (2026-12-12)
 
-Global:
-  Jobsets (predefined output jobs)
-  Embedded files
-  Bezier curve tool in all editors
-  Multi-channel design support
-  Component classes
-  Table editing in schematic, symbol, and footprint editors
-  Custom ERC/DRC errors, warnings, and exclusion comments
-  Mouse scroll wheel actions
-  Customizable toolbars
-  Undo/redo support in dialogs
-  Lasso selection
-  New importers
+General
+- Override a project lock in place instead of recreating it.
+- Refit after a resize while the view is still at its zoom to fit.
+- Fix unhandled base64 decode failure of size data in embedded files.
+- Prevent infinite diameter arcs from causing UI glitches and
+  inconsistent/corrupt fabrication output.
+- Size DXF point storage by the points read, not the count declared.
+- Keep group membership through undo and redo.
+- Unwind every tool context on shutdown.
+- Don't nest a handler under its own live reactivation.
+- Don't free a re-activated tool's node mid-dispatch.
 
-Schematic and Symbol Editors
-  Selection filtering
-  Sheet pin/hierarchical label synchronization tool
-  Net class rule areas
-  Design blocks
-  Net class color highlighting
-  Variants
-  Hop-over display
-  Jumper support
-  Grouping support
-  Pin table CSV support
+Schematic Editor
+- Fix ERC false positive when ground pin is connected to local power
+  symbol.
+- Prevent a multi-cell table edit overwriting the cell text.
+- Prevent a multi-cell table edit overwriting the cell text in table
+  properties dialog.
+- Prevent column width increases each time the symbol fields table
+  dialog is opened when using multiple displays.
+- Correctly remove fields from BOM presets.
+- Keep the net class wire width on hop-over plot.
+- Keep a symbol's value when a field name differs only in case.
+- Fix crash when importing settings from another project.
+- Place all units for remote multi-unit symbols.
+- Open flat top-level sheets in the project from the tree.
+- Keeps a wire from joining a pin or wire end of another net that lies
+  on it on Eagle import.
+- Detour wires around other nets' pins on CADSTAR import.
+- Fix crash opening the symbol chooser while a background job is
+  running.
+- Use global labels for named nets spanning sheets on CADSTAR import.
+- Prevent duplicate pin numbers when symbol terminal numbers differ
+  from part pin identifiers on CADSTAR import.
+- Fix schematic hang from stale connectivity subgraph links.
+- Skip symbol graphics with fewer than two points on PADS import.
+- Accept unquoted decal font lines on PADS import.
+- Prevent connectivity merges on unrelated nets.
+- Prevent shorted nets on CADSTAR import.
+- Preserve child identities when duplicating symbols.
+- Fix crash caused by null ERC tree node (Sentry KICAD-1C13).
+- Clear stale rule-area back links during refresh (Sentry KICAD-15AJ).
+- Update field positions even when fields were autoplaced.
+- Fix false symbol library mismatch for duplicate-pin jumpers.
+- Fix crash after dragging an item into another sheet.
+- Fix moving a group onto a sheet symbol.
+- Fix crash on editor close (Sentry KICAD-6VD).
+- Restore dragged wires trimmed at drag end on undo.
 
-PCB and Footprint Editors
-  IPC API
-  Zone manager
-  Improved via tenting control
-  Layer pair presets
-  Shape modification tool
-  Pad stacks
-  Interactive positioning tool
-  Multiple track drag
-  Creepage design rule check
-  3D model export improvements
-  Time-domain tuning
-  PCB Design Blocks
-  inner-layer objects in footprints
-  Pin and gate swap
-  Graphical DRC Rule editor
+Symbol Editor
+- Fix crash when canceling a drag.
+- Make "Save All" save a symbol opened from the schematic.
+- Fix incorrect symbol deleted with a base symbol in the library
+  buffer.
+
+Simulator
+- Fix default reference for noise simulation.
+
+Board Editor
+- Fix malformed DRC JSON schemas.
+- Fix barcode position display origin.
+- Store the best creepage DRC segment to arc path by value.
+- Correctly export solder mask for pad stacks with custom pads.
+- Keep root sheet groups nested when updating the PCB.
+- Un-nest a board group when the schematic un-nests it.
+- Keep every island of an unconnected copper zone.
+- Reuse the pad's copper layer list in the drill table.
+- Only measure each track pair once in board statistics.
+- Load legacy file format pads whose net name lexes as a number.
+- Apply a solder mask expansion rule to vias.
+- Keep the board solder mask expansion when no rule matches.
+- Check DRC text mirroring on hidden layers.
+- Add missing footprint type to properties panel.
+- Write the lock on footprint fields.
+- Keep automatic text thickness on custom footprint fields.
+- Inform user when a barcode properties dialog has no text to encode.
+- Import tuning profiles against the incoming layer count.
+- Prevent active PCB layer from resetting on reopen.
+- Fix the solder mask gap around vias and tracks.
+- Fix rounded corner outline DRC error.
+- Keep solder mask overrides of a reworked track.
+- Clear zones from a backdrill bore by copper clearance.
+- Skip backdrilled copper in the creepage graph.
+- Ensure custom width and clearance rules with a fromTo() condition
+  are set on the first DRC run.
+- Do not enlarge rounded-rectangle pads on every side on Specctra DSN
+  export.
+- Resolve constraint set names and assign them to nets on Allegro
+  import.
+- Skip rule areas allowing tracks and vias on Specctra export.
+- Ensure bottom silkscreen / solder mask / paste / glue put on the
+  front when listed before the bottom copper layer on CADSTAR import.
+- Drop the deferred via from V pressed while router is idle.
+- Ensure DRC run from GUI and command line return same results.
+- Name footprint pads by identifier when symbol pin count differs on
+  CADSTAR import.
+- Don't pair footprint fields with different names on library update.
+- Drop orphan nets after applying a design block.
+- Keep the knockout flag when importing Altium TrueType text.
+- Read the Pulsonix SIG route header on PADS import.
+- Drop repeated track segments from shared trunks on PADS import.
+- Keep mechanical footprints unreferenced on Allegro import.
+- Fix bogus copper zones and zones losing their net on Allegro import.
+- Fix layer names and artwork landing on copper on Allegro import.
+- Add missing drc rule stack overflow check.
+
+Footprint Editor
+- Keep pad display settings separate from board editor settings.
+- Fix crash caused by null library tree node (Sentry KICAD-1BR3).
+
+3D Viewer
+- Add hotkey for show model bounding boxes.
+
+Calculator Tools
+- Fix coupled stripline odd-mode impedance in a dielectric.
+
+Job Sets
+- Fix broken variant variable path substitutions.
+
+Linux
+- Defer Wayland pan confinement while a warp lock is pending.
+- Defer focus changes until activation on Wayland.
+- Keep EGL canvases at swap interval 0.
+
+macOS
+- Prevent dialog windows briefly appearing on other desktops with
+  rendering artifacts when switching Spaces.
+- Type a hotkey letter into the text box the menu took it from.
+
+Windows
+- Update vcpkg baseline and wxWidgets to 3.3.4a and wxPython to 4.3.2.
+- Update ngspice to version 47.
+
+Python Scripting
+- Prevent crash in scripting console when configuring toolbar
+  preferences.
+
+
+10.0.8 (2026-10-30)
+
+General
+- Fix preferences dialog crash selecting schematic editor color panel.
+- Fix error renaming temporary file when saving to Samba/SMB share
+  mapped as network drive.
+- Properly resolve variables in links that use backslash separators.
+- Fix library table right-click menu changing the wrong checkbox.
+- Use the hotkey bindings for find keys in the find dialogs.
+- Keep composite netclass constituents alive.
+- Read RKM (3k3) values in text expressions.
+- Highlight selected item on long LMB press.
+- Scroll grid cells into view before editing library tables.
+- Fix over-sized thick circles in PDF plots.
+- Remember formulas between dialog instances.
+- Evaluate formulas in fields that ignored them.
+- Fix crash importing JLCEDA Pro project.
+- Don't log an error when saving a new library table.
+- Don't clear modified flag on save-as or save-copy-as.
+- Prevent OpenGL from falling back to software rendering on AMD
+  integrated GPUs for large boards.
+- Fix hang on exit when HTTP symbol library is configured.
+
+Schematic Editor
+- Fix LTspice symbol pin parsing issues.
+- Prevent toolbar icons from being clipped on a 150% monitor.
+- Preserve allowed explicit junctions during cleanup.
+- Fix opaque backgrounds on re-annotate icons.
+- Prevent false "No connect" flags on Altium import.
+- Make in-flight database symbol libraries load set per thread.
+- Fix select type toolbar fly out and lasso select cursor.
+- Match sub-sheet label casing to preserve connectivity.
+- Automatically place fields after rotating a selection.
+- Label single-file plot job outputs as files.
+- Inherit the footprint field on derived symbols.
+- Import LTSpice symbol texts.
+- Keep a polygon that is dragged onto its own corner.
+- Allow an edge drag to pass through a triangle's opposite corner.
+- Rebuild HTTP and database libraries once their sources load.
+
+Board Editor
+- Keep Altium component copper with its footprint.
+- Fix crash with opening a board containing a via padstack.
+- Only list the footprints a PDF page shows in its property popups.
+- Add missing dimension line thickness in properties panel.
+- Don't cut locked items when locks block the selection.
+- Update the editor and the infobar when the system theme changes.
+- Fix display issue in pad properties dialog canvas.
+- Merge custom-shape region pad into pad on Altium import.
+- Don't box-select items on hidden footprints.
+- Skip zone-joined pads in router "Attempt Finish".
+- Allow the Find dialog's "Match case" option to turn off.
+- Invalidate footprint keep out bounding box cache on transform.
+- Allow saving copper sliver warning DRC ignore setting.
+- Show net names.
+- Fix crash when assigning a duplicate netclass name.
+- Don't format length tuner popup time-domain min/max as a
+  distance.
+- Prompt before discarding unsaved custom rules in "Board Setup".
+- Fix ODB++ imperial copper weight output.
+- Prevent a minimum skew reporting an error that cannot be cleared.
+- Keep a crossing teardrop on its track.
+- Fix bad input handling in the via style rule editor.
+
+Footprint Editor
+- Give imported Altium footprints a custom stack up.
+- Fix relative 3D model path resolution when opening 3D viewer.
+
+Gerber Viewer
+- Hide empty infobar at startup.
+- Honor clear polarity when exporting regions to the PCB editor.
+
+Job Sets
+- Allow relative destination paths.
+- Resolve relative paths against the project path.
+
+Command Line Interface
+- Prevent spurious error message on BOM export with "--preset"
+  parameter.
+
+Linux
+- Crash at startup.
+- Don't poll non-modifier keys in the view switcher on Wayland.
+
+macOS
+- Use HTTP scheme for HTTPS system proxy.
+- Fix print preview rendering issues.
+
+Windows
+- Make selection filter flash visible.
+
+IPC API
+- Support footprint unit information.
+- Read an unset stroke style as the default.
+
+
+10.0.7 (2026-10-07)
+
+General
+- Keep the search text when the find dialog is reopened.
+- Show the context menu when right clicking a pasted object.
+- Fix self-deadlock in database.
+- Validate archive file names before extraction.
+- Don't automatically close the PCM install from file dialog if
+  plugin extraction fails.
+- Fix pasted and newly placed items not appearing until an undo.
+- Keep embedded fonts when appending a board or importing a sheet.
+- update toolbar group icon when a tool starts from a menu or hotkey.
+- Reuse a curl handle across HTTP library queries.
+- Guard multiple libraries referencing others during load.
+- Keep git background work off the shared compute thread pool.
+- Don't drop HTTP library descriptions.
+- open list picker dialogs with an empty filter.
+- Wrap text in the text, text box, and table editing dialogs.
+- Fix misaligned toolbar flyout palettes.
+- Create a writable project from a read only template.
+- Don't warn that a newly created project is already open.
+- Don't lose files from local history after trimming it.
+- Allow editing an arc's angle in the properties panel.
+- Ignore invalid custom toolbars.
+- Seed the default project template with a loadable project file.
+- Reload all design block libraries after creating a new one.
+- Stop libpng color profile warnings popping up.
+- Fall back to software rendering before a fatal GPU out of memory
+  error occurs.
+- Fix OpenGL canvas freeze.
+- Handle orphaned OpenGL objects and contexts.
+- Allow the git credentials dialog accept an SSH key passphrase.
+- Offer a passphrase for every git encrypted SSH key format.
+- Allow changing scaling value to be aborted.
+- Prevent crash during PCM auto-load of library tables (Sentry
+  KICAD-17T5).
+- Don't lose Board Setup changes when restoring from local history.
+- Use correct grid style when first opening editors.
+- Prevent long hang on close.
+- Fix git pull with rebase leaving the repository mid-rebase.
+- Fix cloning git projects via a proxy.
+- Fix broken text selection highlighting.
+- Fix crash when plugin library table entry is missing.
+- Ensure create project from Git repository / login credentials are
+  enabled.
+- Restore browsing for arbitrary template folders.
+- Regenerate plugin bitmaps using target size.
+- Match PDF super and subscript text to on-screen rendering.
+- Give selection filter panes an explicit minimum height.
+- Implement atomic save for user files.
+
+Schematic Editor
+- Ignore invalid size keys in corrupt Altium libraries.
+- Don't nest groups when updating from a bigger design block
+  selection.
+- Promote pins to symbols for dragging.
+- Do not create hidden/unnamed schematic files in stand alone mode.
+- Plot every top-level sheet of a multi-root schematic.
+- move to background refreshing of HTTP symbol libraries.
+- Improve how stacked pin numbers are drawn.
+- Fix sheet name highlight in the hierarchy pane.
+- Apply saved pin table filters when the dialog reopens.
+- Fix pin table ALL filter showing an empty table.
+- Make used references deterministic to prevent project file churn.
+- Prevent loss of local/global label with same name ERC test
+  exclusions.
+- Prevent loss of similar label names ERC test exclusions.
+- Don't crash when pressing ctrl-Q in the symbol library browser.
+- Apply numeric sort to symbol library browser.
+- Fix crash when closing the "Simulation Model" dialog.
+- Do not ignore BOM output filename stored in project file.
+- Allow unannotated pins to drive nets to prevent all "no net" nets
+  from being highlighted.
+- Warn when local and global power symbols share the same name.
+- Place design blocks on grid.
+- Duplicate design blocks on grid.
+- Keep sheet pin spacing when dragging a group across edges.
+- Create the remote symbol library before the first save.
+- Fix use after free crash.
+- Load sheet pins with empty names.
+- Fix net navigator rows on a DPI change.
+- Unhide the symbol browser panels.
+- Merge buses connected on several sheets.
+- Prevent intermittent assignment of an unrelated/previous symbol
+  footprint to symbols with no default footprint.
+- Fix ERC JSON report using wrong unit scale.
+- Allow a DRC length tolerance as large as the optimum length.
+- Fix board area shadow left behind when a shape leaves the edge cuts
+  layer.
+- Keep net classes linked to a tuning profile when it is renamed.
+- Reject duplicate tuning profile names in board setup.
+- Drop stale netclass assignments from the project file on save.
+- Prevent text unit setting from changing back to all units upon
+  saving.
+
+Symbol Editor
+- Use custom property editor polygon name.
+- Resolve derived symbol body styles through the root symbol.
+- Don't fetch remote libraries to validate them.
+- Fix crash when opening symbols in a library on a network drive.
+- Fix crash cutting symbols from the library tree.
+- Fill the DXF units in graphics import dialog.
+- Fix crash when adding "${INTERSHEET_REFS}" to a global label.
+
+Board Editor
+- Don't measure creepage to a rule area.
+- Keep length tuning segments with their trace when swapping layers.
+- Show the solder mask opening on a through hole pad without copper.
+- Keep both halves of a split track in the track's group when
+  routing.
+- Handle complex padstacks in DRC via checker.
+- Implement complex padstacks for outset tool.
+- Sort net inspector stably on net names even when sorting on other
+  columns.
+- Keep DRC exclusions that cover several markers.
+- Import Altium's relative origin instead of the sheet corner.
+- Resolve creepage constraints per path from real conductors.
+- Keep arcs the walk around never touched.
+- Fix zone fill error that shorts through hole pins.
+- End PARTTYPE records on the declared counts on PADS import.
+- Number power port references across all sheets on PADS import.
+- Embed a shared component-body model once on Altium import.
+- Keep imported schematic geometry on grid on Altium import.
+- Stop teardrops bridging nets on zone-connected thermal pads.
+- Resync Import Settings button with restored check box state.
+- Use zone's fill only for keep outs not intersect areas.
+- Fix SWIG API iterators usage.
+- Ensure text variables get updated.
+- Add "Automatically update via nets" checkbox to properties panel,
+ 
+- Reset generator UUIDs on multi-channel copy.
+- Repair logic for router constraint resolution.
+- Fix ODB++ export drill tool sizes and numbering.
+- Keep solder mask relief on copper regions on Altium import.
+- Ignore unused internal plane slots on Altium import.
+- Preserve physical stack up on Altium import.
+- Correctly parse dimension bold property on Altium import.
+- Preserve connected full-circle arcs on Altium import.
+- Preserve unsupported slot dimensions on Altium import.
+- Import board outline clearance on Altium import.
+- Fix tuning pattern naming on Altium import.
+- Derive the footprint mounting style from pad types on Altium import.
+- Mark free-standing pads as board-only on Altium import.
+- preserve keep out restrictions on Altium import.
+- Preserve connected copper nets on Altium import.
+- Name unnamed nets on Altium import.
+- Preserve rules and netclass defaults on Altium import.
+- Report unresolved netclass rules on Altium import.
+- Honor disabled polygon rules on Altium import.
+- Correctly classify inner-layer pads by their own size on Altium
+  import.
+- Preserve component copper orientation on Altium import.
+- Discard polygon vertices that cannot be represented on Altium
+  import.
+- Take net name case from the schematic when importing an Altium
+  project.
+- Fix incorrect via size on Altium import.
+- Prevent time domain tuning divide by zero crash.
+- Fix snapping guideline color and line style.
+- Fix incorrect corner smoothing shown in "Zone Manager" dialog.
+- Fix creepage across fully rounded overlapping cutouts.
+- Don't leave partially loaded items after a canceled append.
+- Keep edge cuts layer active when clicking edge clearance violations.
+- Prevent zones in design blocks from losing their pad connection type
+  properties.
+- Prevent a small copper spur where a teardrop ends on an arc track.
+- Map layers when appending a board or design block.
+- Show edit points on locked items when overriding locks.
+- Restore rotated table's resize handles.
+- Prevent the DRC rule editor from breaking time domain rules.
+- Allow the DRC rule editor edit picosecond length rules.
+- Keep commented out rules commented in the DRC rule editor.
+- Prevent unexpected via from being automatically included while
+  placing tracks.
+- Write IPC-D-356A blind and buried vias.
+- Fix sporadic malformed courtyard error.
+- Flag unnamed pads as midpoints on IPC-D-356A export.
+- Fix crash when changing projects during drag.
+- Fix skew error inconsistency on an unchanged board.
+- Fix crashes when placing footprints.
+- Prevent zone manager from changing parameters when changing zone
+  priority.
+- Keep drill marks out of gerber export.
+- Prevent box select from accepting hidden footprints.
+- Improve canvas performance on boards with large number of air wires.
+- Prevent the via tool placing a via into a mounting hole.
+- Remove a deleted pad from the ratsnest.
+- Reject a negative width or gap in a differential pair custom rule
+  editor.
+- Catch rule area cutout changes in the library parity check.
+- Fix crash and undo buffer corruption while changing track width in
+  inspector.
+- Fix footprint placement transforms and custom pad shapes on Allegro
+  import.
+- Fixed 'Keep upright' footprint text being flipped after update from
+  library.
+- Add support for importing Allegro 24.1 board files.
+- Add support for importing Allegro 25.1 board files.
+- Set shape offset in Allegro padstacks.
+- Do not emit a board body without thickness.
+- Correctly merge overlapping zones with a higher priority zone of a
+  different net.
+- Keep the default board body opaque on STEP export.
+- Stop a locked footprint vanishing when rotating it.
+- Keep a channel's own group when repeating a multi-channel layout.
+- Prevent zone fill shorts other-net pads with iterative refill.
+
+Footprint Editor
+- Stop THT pads blocking custom footprint layers.
+- Keep the footprint when a rename only changes its case.
+- Fix crash when applying footprint properties after changing the 3D
+  model path.
+- Highlight library save failures.
+
+3D Viewer
+- Ensure hidden navigator gizmo reacts to clicks.
+- Keep click and hover picking synchronized with model visibility.
+- Keep different STEP face colors apart.
+
+Page Layout Editor
+- Keep repeated copies when the item sits in the page margin.
+- Don't duplicate repeated items when copying.
+- Fix blind text placement in the drawing sheet editor.
+- Make select all work correctly.
+
+Gerber Viewer
+- Fix crash after deleting a gerber layer.
+- Fix crash after reordering layers.
+- Fix crash when opening zip file from read only network drive.
+
+Job Sets
+- Show expanded command line passed to execute command.
+- Handle unknown job types without crashing.
+
+Command Line Interface
+- Offer project text variables auto completion.
+- Make git back end available.
+
+Plugin Manager
+- Automatically recreate Python virtual environments when needed.
+
+macOS
+- Fix pin properties not highlighting when changing pin to a different
+  type.
+
+Windows
+- Bump vcpkg for patched wxWidgets 3.3.3.
+- Fix silently failing ACL copy on save.
+- Work around OpenGL canvases that stop presenting.
+
+IPC API
+- Support board table and table cell objects.
+- Add explicit solder mask for copper shapes and tracks.
+- Add support for reference points.
+- Expand support for text boxes.
+- Support locked and library identifiers for board groups.
+- Add pad/via teardrop settings.
+- Support round-tripping zone layer overrides.
+- Add support for embedded files.
+- Support pad fabrication property.
+- Expose zone corner settings.
+- Fix missing parent handling for footprint groups.
+- Support expanding environment variables.
+- Add board variant handlers.
+- Support footprint variant data.
+- Fix handling of net classes.
+- Correctly mark deserialized zones as unfilled.
